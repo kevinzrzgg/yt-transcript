@@ -8,6 +8,7 @@ import { uiStringsFor } from "../../lib/ui-strings";
 /** Pricing as a rate card: the plans first, the comparison after, questions last. */
 export default function PricingPage({ config, content }: { config: SiteConfig; content: any }) {
   const ui = uiStringsFor(config.language || "en");
+  const updated = config.routes.find((r) => r.path === "/pricing/")?.lastModified;
   const prices: Record<string, [string, string | null]> = {
     Free: ["$0", null], Pro: ["$1.39", "/mo first month"], "Pro (yearly)": ["$5.83", "/mo"],
     Studio: ["$18", "/mo"], "Studio (yearly)": ["$15", "/mo"], "31-Day Pass": ["$15", "once"],
@@ -19,6 +20,7 @@ export default function PricingPage({ config, content }: { config: SiteConfig; c
       <div className="ss-lines pricing-hero">
         <h1>{content.h1}</h1>
         <p><RichText text={content.heroText} /></p>
+        {updated ? <p className="policy-updated">{ui.lastUpdated} <time dateTime={updated}>{updated}</time></p> : null}
       </div>
       <Section id="plans" title={planSection?.title}>
         <RichText text={planSection?.body ?? ""} />
