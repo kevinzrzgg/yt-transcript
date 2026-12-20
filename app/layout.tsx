@@ -7,6 +7,7 @@
 // every look.
 import "./frame.css";
 import "./globals.css";
+import { SiteEvents } from "@/components/SiteEvents";
 
 export const metadata = {
   title: "Shipsite Generated Site",
@@ -14,5 +15,12 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return (
+    <>
+      {children}
+      {/* The measurement kit: this site's chrome and tool are its own components (not the kit's
+          Header/Footer/ToolFrame), so the shared layout mounts the watcher for every page. */}
+      <SiteEvents />
+    </>
+  );
 }

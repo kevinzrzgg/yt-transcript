@@ -7,8 +7,7 @@
     {
       "label": "Sign in",
       "href": "/login/",
-      "primary": true,
-      "action": "google_login"
+      "primary": true
     },
     {
       "label": "Use the free transcript tool",

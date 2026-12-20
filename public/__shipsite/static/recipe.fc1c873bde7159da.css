@@ -1,0 +1,20 @@
+:root{--background:#dfe6d8;--surface:#ffffff;--surface-alt:#eef2ea;--text:#182019;--muted:#4a5851;--accent:#9b2f24;--on-accent:#ffffff;--secondary:#3c6152;--line:#6f8072;--radius:16px;--heading-font:'Geologica',system-ui,sans-serif;--body-font:'Public Sans',system-ui,sans-serif}
+html{background:var(--background);color:var(--text);font-family:var(--body-font);line-height:1.6}
+h1,h2,h3{font-family:var(--heading-font);font-weight:600;line-height:1.15;text-wrap:balance}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button.ss-primary{font:inherit;font-weight:600;min-height:52px;padding:10px 24px;border:2px solid var(--accent);border-radius:10px;background:var(--accent);color:var(--on-accent);cursor:pointer}
+button.ss-primary:hover{background:#7a231b;border-color:#7a231b}
+button.ss-primary:active{background:#5e1a14;border-color:#5e1a14;transform:translateY(1px)}
+button.ss-primary[aria-disabled=true]{background:#c9948e;border-color:#c9948e;color:#fbf1f0}
+.btn-secondary{font:inherit;font-weight:600;min-height:48px;padding:8px 16px;border:2px solid var(--secondary);border-radius:10px;background:var(--surface);color:var(--secondary);cursor:pointer}
+.btn-secondary:hover{background:var(--surface-alt)}
+.btn-secondary:active{border-color:var(--accent);color:var(--accent)}
+input,select{appearance:none;font:inherit;color:var(--text);background:var(--surface-alt);border:2px solid var(--line);border-radius:10px;min-height:52px;padding:10px 14px}
+input:hover,select:hover{border-color:var(--secondary)}
+input:focus,select:focus{border-color:var(--accent)}
+input[aria-invalid=true]{border-color:var(--accent)}
+.cue time{color:var(--accent);font-variant-numeric:tabular-nums;font-weight:600}
+.cue.hit{border-left:4px solid var(--accent);background:var(--surface-alt)}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+[data-state=success] .cue{animation:rise .3s ease-out both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

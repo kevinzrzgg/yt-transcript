@@ -38,6 +38,11 @@ enabled = true
 [env.preview.version_metadata]
 binding = "CF_VERSION_METADATA"
 
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "yt-transcript-db-preview"
+database_id = "a6f21252-e7de-41d4-a96e-b04e2fef16c9"
+
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-7f386536-c2d-yt-transcript.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
@@ -57,6 +62,11 @@ enabled = true
 
 [env.production.version_metadata]
 binding = "CF_VERSION_METADATA"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "yt-transcript-db-production"
+database_id = "985307bc-0132-49f3-8bfb-1afa3d58291e"
 
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-7f386536-c2d-yt-transcript.shipsite-preview.dev"

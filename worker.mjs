@@ -173,6 +173,8 @@ export function publicHostRedirect(request, env) {
 
 // Keep only public content-addressed styles at the edge. Never substitute a
 // different version for a replay, or cache the HTML of a missing asset.
+import { apiRoute } from "./backend/site-api.mjs";
+
 async function retainedStyle(request, response, env, ctx) {
   const url = new URL(request.url);
   if (env.SHIPSITE_ENVIRONMENT !== "production" || request.method !== "GET" || url.search ||
@@ -202,6 +204,7 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    if (new URL(request.url).pathname.startsWith("/api/")) return apiRoute(request, env, ctx);
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);

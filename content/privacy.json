@@ -60,6 +60,11 @@
       "id": "your-rights",
       "title": "Your rights",
       "body": "You can see, correct or delete your account's data at any time: delete it from the account page, or ask through the [contact page](/contact/). Where your local law gives you a complaint right, it applies to the authority where you live."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {
