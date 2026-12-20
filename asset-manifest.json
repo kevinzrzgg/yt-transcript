@@ -1,0 +1,21 @@
+{
+  "available": [
+    "/images/notes-from-lecture.jpg",
+    "/images/vision-manifest.json",
+    "/images/entities/sign-in.svg",
+    "/images/entities/cloud-transcription-minutes.svg",
+    "/images/entities/videos-with-captions.svg",
+    "/images/entities/videos-in-one-batch.svg",
+    "/images/entities/playlists-or-channels.svg",
+    "/images/entities/videos-with-no-captions.svg",
+    "/images/entities/renews.svg",
+    "/images/entities/cookie-signin.svg",
+    "/images/entities/cookie-checkout.svg",
+    "/images/entities/billing-pro-monthly.svg",
+    "/images/entities/billing-pro-yearly.svg",
+    "/images/entities/billing-studio-monthly.svg",
+    "/images/entities/billing-studio-yearly.svg",
+    "/images/entities/billing-pass.svg"
+  ],
+  "missing": []
+}

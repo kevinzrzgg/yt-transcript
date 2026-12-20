@@ -1,0 +1,63 @@
+// The site's own API: contact, events, and the account and payment routes
+// the plan declares. Sign-in and selling are not connected on this Worker yet
+// (no Google client, no payment keys): those routes answer 503 not_connected
+// and no page links to them, so a visitor never meets raw JSON.
+import { handleTranscript } from "./transcript.mjs";
+
+const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
+const rid = (p) => `${p}_${crypto.randomUUID().replace(/-/g, "").slice(0, 24)}`;
+const now = () => Date.now();
+
+// Per-isolate rate limit: 60 transcript reads a minute per visitor IP.
+const buckets = new Map();
+function limited(ip) {
+  const t = now();
+  for (const [k, v] of buckets) if (t - v.start > 60000) buckets.delete(k);
+  const b = buckets.get(ip) ?? { start: t, n: 0 };
+  b.n += 1; buckets.set(ip, b);
+  return b.n > 60;
+}
+
+async function contact(request, env) {
+  if (!env.DB) return json(503, { ok: false, error: "not_connected" });
+  let data;
+  try { data = await request.json(); } catch { return json(400, { ok: false, error: "invalid" }); }
+  const name = String(data.name ?? "").trim().slice(0, 120), email = String(data.email ?? "").trim().slice(0, 200), message = String(data.message ?? "").trim().slice(0, 8000), page = String(data.page ?? "/").slice(0, 200);
+  if (!message || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json(400, { ok: false, error: "invalid" });
+  await env.DB.prepare("INSERT INTO contact_messages (id,name,email,message,page,created_at) VALUES (?,?,?,?,?,?)").bind(rid("msg"), name, email, message, page, now()).run();
+  return json(200, { ok: true, stored: true });
+}
+
+async function events(request, env, ctx) {
+  if (request.method !== "POST") return json(405, { error: "method" });
+  const probe = request.headers.get("x-shipsite-probe") === "1" || request.headers.get("x-shipsite-qa-visit");
+  let body;
+  try { body = await request.json(); } catch { return json(400, { error: "invalid" }); }
+  const name = String(body?.name ?? ""), path = String(body?.path ?? "").slice(0, 200), props = body?.props && typeof body.props === "object" ? { ...body.props } : {};
+  if (!/^[a-z][a-z0-9_]{0,47}$/i.test(name)) return json(400, { error: "invalid" });
+  if (probe) props.probe = 1;
+  delete props.sid; delete props.attempt_id; // aggregate only: no identifiers are kept
+  if (!env.DB) return json(202, { ok: true });
+  // A public visitor cannot write the server's own funnel events.
+  if (/^(purchase|refund|paid_task|checkout_started|checkout_completed|trial_task)$/.test(name)) return json(202, { ok: true });
+  ctx.waitUntil(env.DB.prepare("INSERT INTO shipsite_events (id,name,path,props,created_at) VALUES (?,?,?,?,?)").bind(rid("ev"), name, path, JSON.stringify(props), now()).run().catch(() => null));
+  return json(202, { ok: true });
+}
+
+const notConnected = () => json(503, { error: "not_connected", message: "Sign-in and plans are not connected on this site yet." });
+
+export async function apiRoute(request, env, ctx) {
+  const { pathname } = new URL(request.url);
+  const ip = request.headers.get("CF-Connecting-IP") ?? "local";
+  if (pathname === "/api/transcript") return request.method === "GET" ? handleTranscript(request, env, ctx, { limited: limited(ip) }) : json(405, { error: "method" });
+  if (pathname === "/api/transcribe") return json(503, { error: "api_key_missing", message: "Transcribing a video without captions is not connected yet." });
+  if (pathname.startsWith("/api/transcribe/")) return json(404, { error: "job_not_found" });
+  if (pathname === "/api/_site/contact") return request.method === "POST" ? contact(request, env) : json(405, { error: "method" });
+  if (pathname === "/api/_site/events") return events(request, env, ctx);
+  if (pathname === "/api/auth/config") return json(200, { google: false, signed_in: false });
+  if (pathname.startsWith("/api/auth/")) return notConnected();
+  if (pathname === "/api/pay/status") return json(200, { keysBound: false, ready: false, mode: "setup" });
+  if (pathname === "/api/pay/plan") return json(200, { tier: "free", videos_per_month: 300, videos_remaining: null, transcription_minutes_per_month: 0, transcription_minutes_remaining: 0, playlists_per_month: 0, renews_at: null });
+  if (pathname.startsWith("/api/pay/")) return notConnected();
+  return json(404, { error: "not_found" });
+}

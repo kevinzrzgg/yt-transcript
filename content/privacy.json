@@ -1,0 +1,80 @@
+{
+  "title": "Privacy Policy – Yt Transcript",
+  "description": "What Yt Transcript collects (video links, account email, payment status, messages), who processes it, how long it is kept and how to delete it.",
+  "h1": "Privacy Policy",
+  "heroText": "Yt Transcript is an independent site run by its owner. It collects only what the tool, an account and a payment need, and sells nothing to anyone.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-we-collect",
+      "title": "What is collected",
+      "body": "Four kinds of data, each tied to something you chose to do.",
+      "items": [
+        {
+          "title": "The video link you paste",
+          "body": "Used to fetch the caption tracks for that one request and not kept afterwards. The free transcript is made in your browser."
+        },
+        {
+          "title": "Audio sent for paid transcription",
+          "body": "A video without captions sends its audio to the site's server and to a transcription service, which turns it into text and uses it for nothing else."
+        },
+        {
+          "title": "Your account email",
+          "body": "Collected at sign-in to hold your plan, its minutes and your settings."
+        },
+        {
+          "title": "Messages you send",
+          "body": "What you write through the contact page is kept to answer you and to follow up on a report."
+        },
+        {
+          "title": "Payment status",
+          "body": "Card details go only to the payment provider, which holds them. This site keeps your plan, its expiry date and a receipt reference."
+        }
+      ]
+    },
+    {
+      "id": "how-it-is-used",
+      "title": "How it is used",
+      "body": "Each use rests on the contract between you and the site: delivering the service you asked for.",
+      "items": [
+        {
+          "title": "To return your result",
+          "body": "To fetch captions, transcribe audio and show your remaining minutes."
+        },
+        {
+          "title": "To answer you",
+          "body": "To reply to a message and fix what you reported."
+        },
+        {
+          "title": "Never for advertising",
+          "body": "No profile is built and no data is sold or shared with advertisers. Email is sent only about your account, unless you ask for more."
+        }
+      ]
+    },
+    {
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "Only the cookies that keep you signed in and carry a checkout through. There are no advertising or tracking cookies, so no consent banner; clearing this site's cookies in your browser removes them."
+    },
+    {
+      "id": "your-rights",
+      "title": "Your rights",
+      "body": "You can see, correct or delete your account's data at any time: delete it from the account page, or ask through the [contact page](/contact/). Where your local law gives you a complaint right, it applies to the authority where you live."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy – Yt Transcript",
+    "url": "https://site.example/privacy/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Yt Transcript"
+    }
+  }
+}

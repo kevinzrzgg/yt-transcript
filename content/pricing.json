@@ -1,0 +1,311 @@
+{
+  "title": "Yt Transcript Pricing – Plans for Playlists and No-Caption Videos",
+  "description": "See Yt Transcript plans: a free tool with no sign-in, monthly and yearly Pro and Studio plans, and a 31-day pass for playlists and videos with no captions.",
+  "h1": "Yt Transcript pricing",
+  "heroText": "The [free tool](/) reads one captioned video at a time. Paid plans are for people who work through whole playlists and channels, or who need videos that have no captions.",
+  "ctas": [
+    {
+      "label": "Use the free tool",
+      "href": "/",
+      "primary": false
+    },
+    {
+      "label": "Start Pro",
+      "href": "/pricing/",
+      "primary": true,
+      "product": "pro",
+      "provider": "stripe"
+    },
+    {
+      "label": "Start Pro yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "product": "pro-annual",
+      "provider": "stripe"
+    },
+    {
+      "label": "Start Studio",
+      "href": "/pricing/",
+      "primary": false,
+      "product": "studio",
+      "provider": "stripe"
+    },
+    {
+      "label": "Start Studio yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "product": "studio-annual",
+      "provider": "stripe"
+    },
+    {
+      "label": "Buy the 31-Day Pass",
+      "href": "/pricing/",
+      "primary": false,
+      "product": "minutes-pass",
+      "provider": "stripe"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Start free and pay only when you need more than one video or a video without captions.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. See a video's title, length and caption tracks in about a second, with no sign-in. For anyone reading a video now and then."
+        },
+        {
+          "title": "Pro",
+          "body": "Recommended. First month for $1.39 for new customers, then $7 a month. For a student, researcher or creator who works through a dozen or more videos a week."
+        },
+        {
+          "title": "Pro (yearly)",
+          "body": "$5.83 a month, save 17% against paying monthly, billed $70 yearly. The same Pro plan for someone who will stay past a few months."
+        },
+        {
+          "title": "Studio",
+          "body": "$18 a month. For a team or a researcher running whole channels every week, with no-caption videos at the front of the line."
+        },
+        {
+          "title": "Studio (yearly)",
+          "body": "$15 a month, save 17% against paying monthly, billed $180 yearly. The same Studio plan, paid once a year."
+        },
+        {
+          "title": "31-Day Pass",
+          "body": "$15 once, nothing to renew. For one course or one project whose videos you need a single time."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "Compare the plans",
+      "body": "This is what changes from one plan to the next.",
+      "table": {
+        "caption": "What each plan includes",
+        "columns": [
+          "Free",
+          "Pro",
+          "Pro (yearly)",
+          "Studio",
+          "Studio (yearly)",
+          "31-Day Pass"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Sign-in",
+              "Not needed",
+              "Needed",
+              "Needed",
+              "Needed",
+              "Needed"
+            ]
+          },
+          {
+            "cells": [
+              "Cloud transcription minutes",
+              "None",
+              "150 a month",
+              "150 a month",
+              "500 a month",
+              "500 a month"
+            ]
+          },
+          {
+            "cells": [
+              "Videos with captions",
+              "No daily count",
+              "Up to 2,000 a month",
+              "Up to 2,000 a month",
+              "Up to 6,000 a month",
+              "Up to 6,000 a month"
+            ]
+          },
+          {
+            "cells": [
+              "Videos in one batch",
+              "One at a time",
+              "Up to 50",
+              "Up to 50",
+              "Up to 200",
+              "Up to 200"
+            ]
+          },
+          {
+            "cells": [
+              "Playlists or channels",
+              "None",
+              "20 a month",
+              "20 a month",
+              "100 a month",
+              "100 a month"
+            ]
+          },
+          {
+            "cells": [
+              "Videos with no captions",
+              "No transcript",
+              "Transcribed",
+              "Transcribed",
+              "Transcribed first in line",
+              "Transcribed first in line"
+            ]
+          },
+          {
+            "cells": [
+              "Renews",
+              "Never",
+              "Monthly",
+              "Yearly",
+              "Monthly",
+              "Yearly"
+            ]
+          }
+        ],
+        "lastCheckedAt": "2026-12-20"
+      }
+    },
+    {
+      "id": "trust",
+      "title": "Payment",
+      "body": "You pay by card through a hosted checkout that shows any tax for your country before you pay. Cancellation and refunds follow the [refund policy](/refund-policy/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "When do my transcription minutes come back?",
+      "answer": "Every plan refills its minutes each month, including the yearly plans. On the 31-Day Pass the minutes are a single pool that has to last the whole 31 days."
+    },
+    {
+      "question": "Do unused minutes carry over?",
+      "answer": "No. Minutes still unused at the end of a month expire when the next month's allowance starts."
+    },
+    {
+      "question": "How do I cancel?",
+      "answer": "From your [account page](/contact/), at any time. The plan then runs to the end of the period you paid for, after which the account returns to Free and keeps every transcript already obtained."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "Yes, when none of a paid period's transcription minutes were used. Ask through the [contact page](/contact/) and the charge goes back to your card. A period with used minutes is not refunded."
+    },
+    {
+      "question": "Is there a free trial of the paid plans?",
+      "answer": "No. Cloud transcription minutes are never free, because each one costs a real transcription. The free tool reads existing captions instead, with no sign-in."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Yt Transcript",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://site.example/pricing/"
+          }
+        ]
+      },
+      {
+        "@type": "Product",
+        "@id": "https://site.example/#product",
+        "name": "Yt Transcript",
+        "description": "YouTube transcript tool with playlist export and transcription of videos with no captions.",
+        "brand": {
+          "@type": "Brand",
+          "name": "Yt Transcript"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "1.39",
+            "priceCurrency": "USD",
+            "description": "First month for new customers, then $7 a month. 150 cloud transcription minutes a month."
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro (yearly)",
+            "price": "70",
+            "priceCurrency": "USD",
+            "description": "Billed yearly. 150 cloud transcription minutes a month."
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio",
+            "price": "18",
+            "priceCurrency": "USD",
+            "description": "Billed monthly. 500 cloud transcription minutes a month."
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio (yearly)",
+            "price": "180",
+            "priceCurrency": "USD",
+            "description": "Billed yearly. 500 cloud transcription minutes a month."
+          },
+          {
+            "@type": "Offer",
+            "name": "31-Day Pass",
+            "price": "15",
+            "priceCurrency": "USD",
+            "description": "One payment. 300 cloud transcription minutes over 31 days."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "When do my transcription minutes come back?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every plan refills its minutes each month, including the yearly plans. On the 31-Day Pass the minutes are a single pool for the whole 31 days."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do unused minutes carry over?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Minutes still unused at the end of a month expire when the next month's allowance starts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I cancel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "From your account page, at any time. The plan runs to the end of the paid period, then the account returns to Free."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, when none of a paid period's transcription minutes were used. Ask through the contact page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there a free trial of the paid plans?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Cloud transcription minutes are never free. The free tool reads existing captions instead."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
