@@ -1,5 +1,5 @@
 {
-  "title": "Yt Transcript Pricing – Plans for Playlists and No-Caption Videos",
+  "title": "Yt Transcript Pricing – Plans for the YouTube Transcript API, Playlists and No-Caption Videos",
   "description": "See Yt Transcript plans: a free tool with no sign-in, monthly and yearly Pro and Studio plans, and a 31-day pass for playlists and videos with no captions.",
   "h1": "Yt Transcript pricing",
   "heroText": "The [free tool](/) reads one captioned video at a time. Paid plans are for people who work through whole playlists and channels, or who need videos that have no captions.",
@@ -57,7 +57,7 @@
         },
         {
           "title": "Pro",
-          "body": "Recommended. First month for $1.39 for new customers, then $7 a month. For a student, researcher or creator who works through a dozen or more videos a week."
+          "body": "Recommended. The first month is at the intro price above for new customers, then $7 a month. For a student, researcher or creator who works through a dozen or more videos a week."
         },
         {
           "title": "Pro (yearly)",
@@ -69,11 +69,11 @@
         },
         {
           "title": "Studio (yearly)",
-          "body": "$15 a month, save 17% against paying monthly, billed $180 yearly. The same Studio plan, paid once a year."
+          "body": "Billed $180 a year — $36 less than twelve months at the monthly price. The same Studio plan, paid once a year."
         },
         {
           "title": "31-Day Pass",
-          "body": "$15 once, nothing to renew. For one course or one project whose videos you need a single time."
+          "body": "One payment, nothing to renew. For one course or one project whose videos you need a single time."
         }
       ]
     },
@@ -162,8 +162,7 @@
               "Yearly"
             ]
           }
-        ],
-        "lastCheckedAt": "2026-12-20"
+        ]
       }
     },
     {
