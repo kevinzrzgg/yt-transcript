@@ -45,6 +45,8 @@ function download(name: string, mime: string, text: string) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+const SAMPLE_URL = "https://www.youtube.com/watch?v=jNQXAC9IVRw";
+
 export default function YtTranscriptTool({ ui }: Props) {
   const [url, setUrl] = useState("");
   const [state, setState] = useState<"idle" | "working" | "success" | "error">("idle");
@@ -113,6 +115,7 @@ export default function YtTranscriptTool({ ui }: Props) {
             <PrimaryAction hint={ui.needLink} aria-disabled={ready ? undefined : true} onClick={() => { if (ready) run(url); else document.getElementById("url")?.focus(); }}>
               {state === "working" ? ui.working : ui.go}
             </PrimaryAction>
+            <button type="button" className="link-button" data-product-demo="public-sample" data-shipsite-sample onClick={() => { setUrl(SAMPLE_URL); run(SAMPLE_URL); }}>Try an example video</button>
           </Field>
           {state === "error" ? (
             <p className="tool-error" role="alert">

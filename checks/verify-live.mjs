@@ -68,7 +68,7 @@ async function main() {
   await page.waitForSelector("[data-tool-output] .cues", { timeout: 90000 });
   const fits = await page.evaluate(() => ["#url", "[data-tool-output]"].map((s) => document.querySelector(s).getBoundingClientRect().bottom));
   note("first screen", await page.evaluate(() => document.querySelector("#url").getBoundingClientRect().bottom < innerHeight), fits.map(Math.round).join(","));
-  for (const p of ["/pricing/", "/contact/", "/privacy/", "/terms/", "/refund-policy/", "/cookies/", "/refund/"]) {
+  for (const p of ["/pricing/", "/contact/", "/privacy/", "/terms/", "/refund-policy/", "/cookies/"]) {
     const r = await page.goto(URL_BASE + p, { waitUntil: "load" });
     const sw = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     if (r.status() !== 200 || sw > 0 || (await page.locator("h1").count()) < 1) { overflow.push(`${p} status ${r.status()} sw ${sw}`); allOk = false; }

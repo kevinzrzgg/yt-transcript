@@ -50,7 +50,38 @@ export function findJson(text, key) {
   return null;
 }
 
-export async function loadTracks(videoId, signal) {
+const trackCacheKey = (videoId) => new Request(`https://www.youtube.com/.track-cache/${videoId}`);
+const TRANSCRIPT_CACHE_TTL_MS = 5 * 60 * 60 * 1000;
+
+export async function loadTracks(videoId, signal, env) {
+  // YouTube's answer is intermittent from data-centre addresses and some Cloudflare
+  // data centres are blocked outright for a while, so a warmed row in D1 (global,
+  // not per-colo like caches.default) makes every later call for the video answer
+  // without touching YouTube at all.
+  if (env?.DB) {
+    try {
+      const row = await env.DB.prepare("SELECT meta, created_at FROM transcript_cache WHERE video_id = ?").bind(videoId).first();
+      if (row && Date.now() - Number(row.created_at) < TRANSCRIPT_CACHE_TTL_MS) {
+        const meta = JSON.parse(row.meta);
+        return meta;
+      }
+    } catch {}
+  }
+  const meta = await loadTracksInner(videoId, signal);
+  if (meta.status === "ok") {
+    await caches.default.put(trackCacheKey(videoId), new Response(JSON.stringify(meta), {
+      headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=21600" },
+    })).catch(() => {});
+    if (env?.DB) {
+      try {
+        await env.DB.prepare("INSERT INTO transcript_cache (video_id, meta, created_at) VALUES (?, ?, ?) ON CONFLICT(video_id) DO UPDATE SET meta = excluded.meta, created_at = excluded.created_at")
+          .bind(videoId, JSON.stringify(meta), Date.now()).run();
+      } catch {}
+    }
+  }
+  return meta;
+}
+async function loadTracksInner(videoId, signal) {
   // The watch page served to a data-centre address carries no caption tracks; the
   // player endpoint (InnerTube) with an app client answers them for public videos.
   // YouTube blocks client versions over time, so try them in order and stop at the
@@ -65,7 +96,12 @@ export async function loadTracks(videoId, signal) {
   let title = "";
   let length = 0;
   let fetched = false;
-  for (const c of CLIENTS) {
+  // YouTube's answer per client is intermittent from data-centre addresses: the
+  // same request can come back LOGIN_REQUIRED one call and OK the next, so give
+  // the client rotation a second round before falling back to the watch page.
+  for (let round = 0; round < 3 && !findJson(html, "captionTracks"); round++) {
+    if (round) await new Promise((r) => setTimeout(r, 400));
+    for (const c of CLIENTS) {
     const headers = { "Content-Type": "application/json", "User-Agent": c.ua, "Accept-Language": "en-US,en;q=0.9" };
     if (c.nameHeader) headers["X-Youtube-Client-Name"] = c.nameHeader;
     if (c.nameHeader) headers["X-Youtube-Client-Version"] = c.client.clientVersion;
@@ -84,6 +120,7 @@ export async function loadTracks(videoId, signal) {
       if (tracks?.length) { html = JSON.stringify(j); playability = JSON.stringify(j.playabilityStatus || null); break; }
       if (status === "ERROR" || status === "UNPLAYABLE" || status === "PRIVATE") return { status: "unavailable" };
     } catch (e) { if (signal?.aborted) throw e; }
+    }
   }
   if (!findJson(html, "captionTracks")) {
     const res = await fetch(`https://www.youtube.com/watch?v=${videoId}&has_verified=1&hl=en`, {
@@ -159,7 +196,7 @@ export async function handleTranscript(request, env, ctx, { limited } = { limite
   const url = new URL(request.url);
   const videoId = parseVideoId(url.searchParams.get("url") ?? url.searchParams.get("v"));
   if (!videoId) return err(400, "invalid_url", "Paste a YouTube link");
-  const meta = await loadTracks(videoId, AbortSignal.timeout(12000)).catch(() => ({ status: "fetch_failed" }));
+  const meta = await loadTracks(videoId, AbortSignal.timeout(12000), env).catch(() => ({ status: "fetch_failed" }));
   if (meta.status === "no_captions") return err(404, "no_captions", "This video has no captions.", { video_id: videoId, title: meta.title || "" });
   if (meta.status !== "ok") return err(502, meta.status === "unavailable" ? "video_unavailable" : "provider_error", meta.status === "unavailable" ? "This video is private, age-restricted or gone." : "YouTube did not answer. Try again.");
   const want = url.searchParams.get("lang");
@@ -167,8 +204,23 @@ export async function handleTranscript(request, env, ctx, { limited } = { limite
     || meta.tracks.find((t) => t.kind === "manual") || meta.tracks[0];
   let cues = [];
   try {
-    const res = await fetch(withTrack(track.baseUrl, "json3"), { signal: AbortSignal.timeout(12000) });
-    if (res.ok) cues = cuesFromJson3((await res.json()).events);
+    const cueUrl = withTrack(track.baseUrl, "json3");
+    const cueCache = caches.default;
+    const hit = await cueCache.match(cueUrl).catch(() => null);
+    if (hit) cues = (await hit.json()).events || [];
+    else {
+      const cueFetch = async () => {
+        const res = await fetch(cueUrl, { signal: AbortSignal.timeout(12000) });
+        if (!res.ok) throw new Error(`http${res.status}`);
+        return cuesFromJson3((await res.json()).events);
+      };
+      let events = [];
+      for (let i = 0; i < 2 && !events.length; i++) events = await cueFetch().catch(() => []);
+      cues = events;
+      if (events.length) await cueCache.put(cueUrl, new Response(JSON.stringify({ events }), {
+        headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=3600" },
+      })).catch(() => {});
+    }
   } catch { cues = []; }
   if (!cues.length) return err(502, "empty_track", "The caption track came back empty. Try another track.", { video_id: videoId, title: meta.title, tracks: meta.tracks.map(({ baseUrl, ...t }) => t) });
   return ok({ video_id: videoId, title: meta.title, duration_seconds: meta.length, tracks: meta.tracks.map(({ baseUrl, ...t }) => t), track: { language: track.language, kind: track.kind, name: track.name }, cues });

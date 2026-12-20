@@ -207,33 +207,6 @@
       "copyContractRef": "copy:0c8d8e58c4a5c04d3b6554c9d8a3e658a04f9c0136cfa6275f196e4304ed16ea",
       "verdict": "not_applicable",
       "lastModified": "2026-12-20"
-    },
-    {
-      "path": "/refund/",
-      "contentKey": "refund",
-      "title": "Refund and Cancellation Policy – Yt Transcript",
-      "description": "How to cancel a Yt Transcript plan, when a cancellation takes effect, what happens to unused minutes, and how to ask for a refund.",
-      "index": false,
-      "canonical": "/refund/",
-      "navLabel": "Refund and Cancellation Policy – Yt Transcript",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/refund/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "5cd5ebc086f39a29c6651dff402927bf4d74c8b7bf2739f177826723e8f47ee5",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:8021b46467441f2e2e87d74416802722d3b2e4cba6d12a97e5a213f1818b8513",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-20"
     }
   ],
   "nav": [
@@ -638,38 +611,6 @@
           {
             "type": "prose",
             "source": "managing-cookies"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/refund/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero"
-          },
-          {
-            "type": "prose",
-            "source": "how-billing-works"
-          },
-          {
-            "type": "prose",
-            "source": "cancelling"
-          },
-          {
-            "type": "prose",
-            "source": "refunds"
-          },
-          {
-            "type": "prose",
-            "source": "what-has-no-refund"
           },
           {
             "type": "footer"
@@ -1233,10 +1174,6 @@
         {
           "label": "Cookie Policy",
           "href": "/cookies/"
-        },
-        {
-          "label": "Refunds",
-          "href": "/refund/"
         }
       ]
     }
