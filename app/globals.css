@@ -69,7 +69,8 @@ select{width:100%;min-height:48px;background-image:linear-gradient(45deg,transpa
 /* h1 sits a full display step above its 18px copy (design-floor flat-title) */
 .pricing-hero h1,.contact-hero h1{font-size:var(--step-5)}
 .policy-hero p,.pricing-hero p{max-inline-size:48ch;font-size:var(--step-1);line-height:1.5;margin:0}
-.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch}
+@media (min-width:721px){.hero-ctas a{white-space:nowrap}}
 .policy-index{display:flex;flex-wrap:wrap;gap:8px 20px;padding-block:16px;grid-column:content}
 .policy-index a{color:var(--secondary);text-decoration:underline;text-underline-offset:3px;min-height:24px;display:inline-block}
 .policy-index a:hover{color:var(--accent)}

@@ -33,29 +33,7 @@
     {
       "id": "formats",
       "title": "Ways to take it with you",
-      "body": "Every read ends in the same place: the words, in the shape your next step needs.",
-      "items": [
-        {
-          "title": "Copy it",
-          "body": "One press on Copy puts the whole transcript on your clipboard, ready to paste into a document, an email or an AI chat."
-        },
-        {
-          "title": "Without timestamps",
-          "body": "The Timestamps switch decides whether each copied line carries its cue time — off, the text pastes as one clean block."
-        },
-        {
-          "title": "TXT file",
-          "body": "A plain .txt download with one line per cue — the transcript as-is, for notes and quoting."
-        },
-        {
-          "title": "SRT and VTT files",
-          "body": "Numbered .srt or .vtt downloads, ready to drop into a video player or an editor as subtitles."
-        },
-        {
-          "title": "Paste into ChatGPT",
-          "body": "Copied without timestamps, the transcript pastes into ChatGPT or another assistant as one readable block."
-        }
-      ]
+      "body": "Everything the tool shows has a takeaway beside it: Copy puts the whole transcript on your clipboard, the Timestamps switch decides whether the lines keep their cue times, and the download buttons save it as a TXT, SRT or VTT file. For the other routes — on your phone, through YouTube Studio, or when a video has no captions — see [How to get a YouTube transcript](/how-to-get-youtube-transcript/)."
     },
     {
       "id": "limitations",
