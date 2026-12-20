@@ -8,6 +8,7 @@
 import "./frame.css";
 import "./globals.css";
 import { SiteEvents } from "@/components/SiteEvents";
+import { AnalyticsTags } from "@/components/AnalyticsTags";
 
 export const metadata = {
   title: "Shipsite Generated Site",
@@ -21,6 +22,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       {/* The measurement kit: this site's chrome and tool are its own components (not the kit's
           Header/Footer/ToolFrame), so the shared layout mounts the watcher for every page. */}
       <SiteEvents />
+      {/* The owner's analytics tags (site-config analyticsTags), production builds only. */}
+      <AnalyticsTags />
     </>
   );
 }
