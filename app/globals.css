@@ -1,7 +1,7 @@
 /* Yt Transcript: sage ground, white card, brick cue timestamps. */
 .skip-link{position:absolute;left:8px;top:-60px;z-index:50;background:var(--surface);color:var(--accent);padding:10px 16px;border:2px solid var(--accent);border-radius:10px}
 .skip-link:focus{top:8px}
-.site-header{position:sticky;top:0;z-index:20;background:var(--background);border-bottom:1px solid color-mix(in srgb,var(--line) 35%,transparent)}
+.site-header{position:sticky;top:0;z-index:20;background:var(--background)}
 .site-header-row{display:flex;align-items:center;gap:24px;max-width:1120px;margin:0 auto;padding:10px 24px;min-height:60px}
 .brand{display:inline-flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-family:var(--heading-font);font-weight:600;font-size:18px}
 .brand svg{flex:none}
@@ -87,3 +87,20 @@ select{width:100%;min-height:48px;background-image:linear-gradient(45deg,transpa
 .home-list li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:2px;background:var(--accent)}
 .home-steps b,.home-list b{display:block;margin-bottom:2px}
 .policy-table td,.policy-table th{padding:10px 12px;text-align:left;vertical-align:top;line-height:1.5}
+/* calm chrome: sections separate with space and tone, never hairlines */
+.ss-faq{border-block-start:0;gap:6px}
+.ss-faq-item,.ss-faq > details{border-block-end:0}
+/* filled surfaces: plan cards carry their fill; only the featured keeps an accent edge */
+.ss-plan{border:0}
+.ss-plan[data-featured]{border:2px solid var(--accent);box-shadow:none}
+/* plan fine print reads at body size */
+.ss-plan-period,.ss-plan-terms{font-size:16px}
+main :where(.ss-small,.ss-hint){font-size:16px}
+/* heroes stack in one fluid column so no bare grid item can overflow it */
+.ss-lines.policy-hero,.ss-lines.pricing-hero,.ss-lines.contact-hero{grid-template-columns:minmax(0,1fr)}
+/* data tables scroll in their own box instead of squeezing to one word a line */
+.policy-table table{min-inline-size:40rem}
+/* the contact form fits its grid track */
+.contact-form textarea,.contact-form input{box-sizing:border-box}
+/* reading width: about 72ch */
+.ss-flow :is(p,li),.ss-faq :is(p,li),.policy-checked{max-inline-size:72ch}

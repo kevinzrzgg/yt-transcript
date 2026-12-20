@@ -1,4 +1,6 @@
 // Every word the site's own code writes for a visitor, by key. Pages pass uiStringsFor(language) to client tools.
+// Every value is a plain string ({placeholder} templates included) so the object crosses the server→client props boundary;
+// the client tool fills the placeholders and formats numbers itself.
 export type UiStrings = typeof en;
 
 const en = {
@@ -20,19 +22,19 @@ const en = {
   invalidUrl: "That is not a YouTube link.",
   invalidUrlHint: "Paste a YouTube link or video ID, like the one in your address bar.",
   working: "Finding the caption track",
-  workingTrack: (name: string) => `Opening ${name}`,
+  workingTrack: "Opening {name}",
   searchLabel: "Search transcript",
   searchPlaceholder: "Search transcript",
-  matchCount: (n: number) => (n === 1 ? "1 match" : `${n} matches`),
+  matchOne: "1 match",
+  matchCount: "{n} matches",
   noMatch: "No match",
   timestamps: "Timestamps",
   copy: "Copy",
   copied: "Copied",
-  download: (format: string) => `Download ${format}`,
+  download: "Download {format}",
   moreOptions: "More options",
   trackLabel: "Caption track",
-  trackName: (t: { name: string; language: string; kind: string }) =>
-    `${t.name || t.language}${t.kind === "auto" ? " (auto-generated)" : ""}`,
+  autoSuffix: " (auto-generated)",
   resultLabel: "Transcript",
   notReady: "Not connected",
   errorTitle: "Could not read that video",
@@ -46,11 +48,9 @@ const en = {
     network: "The connection dropped. Try again.",
   },
   tryAgain: "Try again",
-  cueCount: (n: number) => (n === 1 ? "1 line" : `${n.toLocaleString("en-US")} lines`),
-  minutes: (s: number) => {
-    const m = Math.floor(s / 60), r = s % 60;
-    return s >= 3600 ? `${Math.floor(s / 3600)}:${String(m % 60).padStart(2, "0")}:${String(r).padStart(2, "0")}` : `${m}:${String(r).padStart(2, "0")}`;
-  },
+  cueOne: "1 line",
+  cueCount: "{n} lines",
+  showingFirst: "Showing the first {n} of {total} lines",
   skip: "Skip to content",
   menu: "Menu",
   close: "Close menu",

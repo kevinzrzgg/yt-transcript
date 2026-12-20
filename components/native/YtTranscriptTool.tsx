@@ -16,6 +16,15 @@ function stamp(ms: number) {
   return (h ? `${h}:${String(m).padStart(2, "0")}` : String(m)) + ":" + String(r).padStart(2, "0");
 }
 
+function fmtMinutes(s: number) {
+  const m = Math.floor(s / 60), r = s % 60;
+  return s >= 3600 ? `${Math.floor(s / 3600)}:${String(m % 60).padStart(2, "0")}:${String(r).padStart(2, "0")}` : `${m}:${String(r).padStart(2, "0")}`;
+}
+
+function fill(t: string, v: Record<string, string | number>) {
+  return t.replace(/\{(\w+)\}/g, (_, k: string) => String(v[k] ?? ""));
+}
+
 function toSrt(cues: Cue[]) {
   const ts = (ms: number) => `${String(Math.floor(ms / 3600000)).padStart(2, "0")}:${String(Math.floor(ms / 60000) % 60).padStart(2, "0")}:${String(Math.floor(ms / 1000) % 60).padStart(2, "0")},${String(ms % 1000).padStart(3, "0")}`;
   return cues.map((c, i) => `${i + 1}\n${ts(c.start_ms)} --> ${ts(c.end_ms)}\n${c.text}\n`).join("\n");
@@ -57,7 +66,7 @@ export default function YtTranscriptTool({ ui }: Props) {
     setError(null);
     live.current = true;
     try {
-      const res = await fetch(`/api/transcript?url=${encodeURIComponent(value.trim())}${track !== undefined || data ? `&lang=${encodeURIComponent((data?.tracks ?? [])[t]?.language ?? "")}&kind=${encodeURIComponent((data?.tracks ?? [])[t]?.kind ?? "")}` : ""}`, { signal: AbortSignal.timeout(30000) });
+      const res = await fetch(`/api/transcript?url=${encodeURIComponent(value.trim())}${track !== undefined ? `&lang=${encodeURIComponent((data?.tracks ?? [])[t]?.language ?? "")}&kind=${encodeURIComponent((data?.tracks ?? [])[t]?.kind ?? "")}` : ""}`, { signal: AbortSignal.timeout(30000) });
       const body = await res.json().catch(() => ({}));
       if (!live.current) return;
       if (!res.ok) { setError(body.error || "network"); setState("error"); return; }
@@ -85,7 +94,7 @@ export default function YtTranscriptTool({ ui }: Props) {
     try { await navigator.clipboard.writeText(text); setCopied(true); setTimeout(() => setCopied(false), 1600); } catch { /* clipboard refused */ }
   };
 
-  const trackName = (t: Track) => ui.trackName(t);
+  const trackName = (t: Track) => `${t.name || t.language}${t.kind === "auto" ? ui.autoSuffix : ""}`;
 
   return (
     <ToolFrame
@@ -114,7 +123,7 @@ export default function YtTranscriptTool({ ui }: Props) {
           ) : null}
           {state === "working" ? (
             <div className="tool-working" role="status">
-              <p><b>{ui.working}</b> <span>{data ? ui.workingTrack(trackName(data.tracks[trackIndex])) : ""}</span></p>
+              <p><b>{ui.working}</b> <span>{data ? fill(ui.workingTrack, { name: trackName(data.tracks[trackIndex]) }) : ""}</span></p>
               <div className="bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={50}><i /></div>
             </div>
           ) : null}
@@ -125,10 +134,10 @@ export default function YtTranscriptTool({ ui }: Props) {
           <div className="result" ref={resultRef} data-tool-output>
             <div className="result-bar">
               <h2 className="title">{data.title || "Transcript"}</h2>
-              <span className="meta">{ui.minutes(data.duration_seconds)} · {ui.cueCount(data.cues.length)} · {trackName(data.track)}</span>
+              <span className="meta">{fmtMinutes(data.duration_seconds)} · {data.cues.length === 1 ? ui.cueOne : fill(ui.cueCount, { n: data.cues.length.toLocaleString("en-US") })} · {trackName(data.track)}</span>
               <label className="check"><input type="checkbox" checked={timestamps} onChange={(e) => setTimestamps(e.target.checked)} /> {ui.timestamps}</label>
               <input type="search" placeholder={ui.searchPlaceholder} value={query} aria-label={ui.searchLabel} onChange={(e) => setQuery(e.target.value)} />
-              <span className="meta">{query.trim() ? (shown.length ? ui.matchCount(shown.length) : ui.noMatch) : ""}</span>
+              <span className="meta">{query.trim() ? (shown.length ? (shown.length === 1 ? ui.matchOne : fill(ui.matchCount, { n: shown.length.toLocaleString("en-US") })) : ui.noMatch) : ""}</span>
             </div>
             <ol className="cues" aria-label={ui.resultLabel}>
               {shown.slice(0, 600).map((c) => {
@@ -141,12 +150,12 @@ export default function YtTranscriptTool({ ui }: Props) {
                 );
               })}
             </ol>
-            {shown.length > 600 ? <p className="meta">{ui.cueCount(shown.length)} · 600</p> : null}
+            {shown.length > 600 ? <p className="meta">{fill(ui.showingFirst, { n: "600", total: shown.length.toLocaleString("en-US") })}</p> : null}
             <div className="result-bar actions">
               <button type="button" className="btn-secondary" onClick={copy}>{copied ? ui.copied : ui.copy}</button>
-              <button type="button" className="btn-secondary" onClick={() => download(`${fileBase}.txt`, "text/plain;charset=utf-8", text)}>{ui.download("TXT")}</button>
-              <button type="button" className="btn-secondary" onClick={() => download(`${fileBase}.srt`, "application/x-subrip;charset=utf-8", toSrt(data.cues))}>{ui.download("SRT")}</button>
-              <button type="button" className="btn-secondary" onClick={() => download(`${fileBase}.vtt`, "text/vtt;charset=utf-8", toVtt(data.cues))}>{ui.download("VTT")}</button>
+              <button type="button" className="btn-secondary" onClick={() => download(`${fileBase}.txt`, "text/plain;charset=utf-8", text)}>{fill(ui.download, { format: "TXT" })}</button>
+              <button type="button" className="btn-secondary" onClick={() => download(`${fileBase}.srt`, "application/x-subrip;charset=utf-8", toSrt(data.cues))}>{fill(ui.download, { format: "SRT" })}</button>
+              <button type="button" className="btn-secondary" onClick={() => download(`${fileBase}.vtt`, "text/vtt;charset=utf-8", toVtt(data.cues))}>{fill(ui.download, { format: "VTT" })}</button>
             </div>
           </div>
         ) : null

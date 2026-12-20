@@ -12,12 +12,12 @@ export default function RefundPolicyPage({ config, content }: { config: SiteConf
     <PageShell config={config} path="/refund-policy/">
       <div className="ss-lines policy-hero">
         <h1>{content.h1}</h1>
-        <RichText text={content.heroText} />
+        <p><RichText text={content.heroText} /></p>
         <UpdatedLine content={content} />
       </div>
       
       {content.sections.map((s: any) => <SectionBlocks key={s.id} section={s} />)}
-      {content.faq.length ? <Faq items={content.faq} /> : null}
+      {content.faq?.length ? <Faq items={content.faq} /> : null}
       <Closing id="use" title={ui.useFreeTitle} line={ui.useFreeLine}
         action={<a className="button-primary" href="/#tool">{ui.backToTool}</a>} />
     </PageShell>

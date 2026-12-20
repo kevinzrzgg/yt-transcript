@@ -12,7 +12,7 @@ export default function ContactPage({ config, content }: { config: SiteConfig; c
     <PageShell config={config} path="/contact/">
       <div className="ss-lines contact-hero">
         <h1>{content.h1}</h1>
-        <RichText text={content.heroText} />
+        <p><RichText text={content.heroText} /></p>
       </div>
       <SectionBlocks section={content.sections[0]} />
       <form className="contact-form" data-shipsite-contact>

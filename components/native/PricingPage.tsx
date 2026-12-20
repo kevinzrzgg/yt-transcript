@@ -18,7 +18,7 @@ export default function PricingPage({ config, content }: { config: SiteConfig; c
     <PageShell config={config} path="/pricing/">
       <div className="ss-lines pricing-hero">
         <h1>{content.h1}</h1>
-        <RichText text={content.heroText} />
+        <p><RichText text={content.heroText} /></p>
       </div>
       <Section id="plans" title={planSection?.title}>
         <RichText text={planSection?.body ?? ""} />
