@@ -6,7 +6,7 @@ export type UiStrings = typeof en;
 const en = {
   toolLabel: "YouTube transcript tool",
   urlLabel: "YouTube link or video ID",
-  urlPlaceholder: "Paste a YouTube link or video ID",
+  urlPlaceholder: "Paste a YouTube link",
   useFreeTitle: "Use the free transcript tool",
   useFreeLine: "Paste a YouTube link and read the transcript with timestamps, no sign-in.",
   salesPausedNote: "Buying is paused right now. The free tool needs no plan; check back here when plans open.",
@@ -16,6 +16,7 @@ const en = {
   contactSending: "Sending…",
   contactSent: "Your message was stored. We reply to the email you gave.",
   contactError: "Your message was not stored. Check the fields and try again.",
+  lastUpdated: "Last updated",
   backToTool: "Read a transcript now",
   go: "Get transcript",
   needLink: "Paste a link first",

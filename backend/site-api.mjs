@@ -24,7 +24,8 @@ async function contact(request, env) {
   try { data = await request.json(); } catch { return json(400, { ok: false, error: "invalid" }); }
   const name = String(data.name ?? "").trim().slice(0, 120), email = String(data.email ?? "").trim().slice(0, 200), message = String(data.message ?? "").trim().slice(0, 8000), page = String(data.page ?? "/").slice(0, 200);
   if (!message || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json(400, { ok: false, error: "invalid" });
-  await env.DB.prepare("INSERT INTO contact_messages (id,name,email,message,page,created_at) VALUES (?,?,?,?,?,?)").bind(rid("msg"), name, email, message, page, now()).run();
+  await env.DB.prepare("INSERT INTO shipsite_contact_messages (id,path,payload,created_at) VALUES (?,?,?,?)")
+    .bind(`msg_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`, page, JSON.stringify({ name, email, message }), now()).run();
   return json(200, { ok: true, stored: true });
 }
 
