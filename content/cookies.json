@@ -1,0 +1,94 @@
+{
+  "title": "Cookie Policy – Yt Transcript",
+  "description": "Which cookies Yt Transcript sets, what each one does, and how to remove or block them in your browser.",
+  "h1": "Cookie policy",
+  "heroText": "Yt Transcript sets very few cookies. A cookie is a small file a site stores in your browser so it can recognise you on a later visit. This page lists the ones this site uses and how to remove them.",
+  "ctas": [
+    {
+      "label": "Read the privacy policy",
+      "href": "/privacy/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "cookies-this-site-sets",
+      "title": "Cookies this site sets",
+      "body": "Each cookie has one job, and both exist only for paid accounts.",
+      "table": {
+        "caption": "Cookies set by Yt Transcript",
+        "columns": [
+          "Cookie",
+          "Purpose",
+          "When it is set",
+          "How long it lasts"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Sign-in session",
+              "Keeps you signed in to your account on paid pages",
+              "Only after you sign in",
+              "Until you sign out or it expires"
+            ],
+            "status": "working",
+            "recordKey": "cookie-signin",
+            "observedAt": "2026-12-20"
+          },
+          {
+            "cells": [
+              "Payment session",
+              "Carries your checkout through the payment provider",
+              "Only during a purchase",
+              "Only for the checkout"
+            ],
+            "status": "working",
+            "recordKey": "cookie-checkout",
+            "observedAt": "2026-12-20"
+          }
+        ],
+        "lastCheckedAt": "2026-12-20"
+      }
+    },
+    {
+      "id": "what-the-free-tool-stores",
+      "title": "What the free tool stores",
+      "body": "The [free transcript tool](/) sets no cookie of its own. It reads the video's caption track on your device and shows the text in the page, with or without timestamps.",
+      "items": [
+        {
+          "title": "No upload",
+          "body": "The transcript is built in your browser, and no cookie records which video you opened."
+        },
+        {
+          "title": "Copy before you leave",
+          "body": "The text lives in the page only, so copy the transcript or download the TXT file before you close the tab."
+        }
+      ]
+    },
+    {
+      "id": "managing-cookies",
+      "title": "Managing cookies",
+      "body": "Every major browser lets you block or delete cookies in its privacy settings.",
+      "items": [
+        {
+          "title": "Block all cookies",
+          "body": "The free tool still works. Signing in to a paid account will not, because the sign-in session needs its cookie."
+        },
+        {
+          "title": "Delete cookies",
+          "body": "Removing them signs you out of your account. Your plan stays attached to your address."
+        },
+        {
+          "title": "Questions",
+          "body": "What else the site keeps is in the [privacy policy](/privacy/). For anything unclear, use the [contact form](/contact/)."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Policy – Yt Transcript",
+    "url": "https://site.example/cookies/"
+  }
+}

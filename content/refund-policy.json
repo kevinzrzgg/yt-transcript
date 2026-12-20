@@ -1,0 +1,67 @@
+{
+  "title": "Refund and Cancellation Policy – Yt Transcript",
+  "description": "How to cancel a Yt Transcript subscription, what happens to the 31-Day Pass, when a charge is refunded and how to ask.",
+  "h1": "Refund and Cancellation Policy",
+  "heroText": "You can cancel any paid plan at any time, and a paid period with no transcription minutes used is refunded when you ask.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cancellation",
+      "title": "Cancelling a subscription",
+      "body": "Cancel Pro or Studio from your [account page](/account/) at any time.",
+      "items": [
+        {
+          "title": "Until the period ends",
+          "body": "You keep the plan and its minutes until the day the period you paid for runs out. No further charge is made."
+        },
+        {
+          "title": "After it ends",
+          "body": "The account returns to the [free tool](/) and keeps every transcript already obtained."
+        },
+        {
+          "title": "The first-month price",
+          "body": "It is for new customers once. A subscriber who cancels and comes back pays the regular price."
+        }
+      ]
+    },
+    {
+      "id": "the-pass",
+      "title": "The 31-Day Pass",
+      "body": "It is paid once and never renews. It ends 31 days after purchase, and minutes left on it are then gone."
+    },
+    {
+      "id": "refunds",
+      "title": "When a charge is refunded",
+      "body": "Two situations qualify.",
+      "items": [
+        {
+          "title": "Nothing was used",
+          "body": "A paid period, or a pass, whose transcription minutes were never used is refunded in full on request."
+        },
+        {
+          "title": "A wrong charge",
+          "body": "A duplicate payment or a charge made after you cancelled is refunded in full, whatever was used."
+        },
+        {
+          "title": "Otherwise",
+          "body": "A period with minutes used is not refunded in part or in full."
+        }
+      ]
+    },
+    {
+      "id": "how-to-ask",
+      "title": "How to ask",
+      "body": "Write through the [contact page](/contact/) from your account's email, naming the plan and the date of the charge. The money goes back to the card you paid with; how quickly it appears is set by your bank."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund and Cancellation Policy – Yt Transcript",
+    "url": "https://site.example/refund-policy/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Yt Transcript"
+    }
+  }
+}

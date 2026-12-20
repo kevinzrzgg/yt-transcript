@@ -1,0 +1,65 @@
+{
+  "title": "Sign In – Yt Transcript",
+  "description": "Sign in to your Yt Transcript account to see your paid plan, your remaining cloud transcription minutes and your renewal date.",
+  "h1": "Sign in to Yt Transcript",
+  "heroText": "Sign in to reach the account that holds your paid plan and its cloud transcription minutes. The free transcript tool on the home page needs no sign-in.",
+  "ctas": [
+    {
+      "label": "Sign in",
+      "href": "/login/",
+      "primary": true,
+      "action": "google_login"
+    },
+    {
+      "label": "Use the free transcript tool",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "who-needs-an-account",
+      "title": "Who needs an account",
+      "body": "The [free transcript tool](/) needs no account: it runs on your own device. You need an account only after you buy a paid plan, because the plan and its cloud transcription minutes attach to it.",
+      "items": [
+        {
+          "title": "Free use",
+          "body": "No sign-in, no payment and no daily count. Work through a single video or a whole playlist and copy the transcript or download it as SRT, TXT or VTT."
+        },
+        {
+          "title": "Paid plans",
+          "body": "Buying a plan creates your account at checkout. Sign in here to see that plan, the minutes it has left this month and when it renews."
+        },
+        {
+          "title": "Cloud transcription",
+          "body": "A paid plan adds a stronger cloud model for videos your device struggles to read. It is sold on the plans only, so sign-in comes with buying."
+        }
+      ]
+    },
+    {
+      "id": "if-sign-in-fails",
+      "title": "If sign-in fails",
+      "body": "Most failed sign-ins come from a different address than the one used at checkout.",
+      "items": [
+        {
+          "title": "Address",
+          "body": "Use the address your payment confirmation names. The account belongs to that address."
+        },
+        {
+          "title": "No account yet",
+          "body": "If you have not bought a plan, there is no account to open. The [pricing page](/pricing/) shows what each plan includes."
+        },
+        {
+          "title": "Still stuck",
+          "body": "[Contact us](/contact/) with the address you paid with and the date of the payment so the purchase can be found."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Sign In – Yt Transcript",
+    "url": "https://site.example/login/"
+  }
+}

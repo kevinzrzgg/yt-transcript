@@ -1,0 +1,178 @@
+{
+  "title": "Yt Transcript – Free YouTube Transcript with Timestamps",
+  "description": "Paste a YouTube link and read its transcript with timestamps. Free, no sign-up, no daily count. Copy the text or download it as TXT, SRT or VTT.",
+  "h1": "Yt Transcript",
+  "heroText": "Yt Transcript turns a YouTube link into text in about a second: the video's caption track opens as timestamped paragraphs you can read and copy. It is free, needs no sign-in and has no daily count. The steps below show how to get a YouTube transcript.",
+  "ctas": [
+    {
+      "label": "Get my transcript",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Three moves and the text is yours.",
+      "steps": [
+        {
+          "title": "Paste the video link",
+          "body": "Copy the address from your browser or the share button and paste it in; a bare video ID works too. Regular uploads and YouTube Shorts are both accepted."
+        },
+        {
+          "title": "Pick the caption track",
+          "body": "A video can carry several caption tracks: manual captions the creator uploaded and auto-generated captions YouTube made. Each is listed with its language."
+        },
+        {
+          "title": "Read and search it",
+          "body": "The track opens as timestamped paragraphs beside the video's title and length. Full-text search jumps to the sentence you need, and each timestamp lines it up with the video."
+        }
+      ]
+    },
+    {
+      "id": "formats",
+      "title": "Ways to take it with you",
+      "body": "The text on screen is yours to carry off.",
+      "items": [
+        {
+          "title": "Copy it",
+          "body": "Copy a passage or the whole transcript as plain text, timestamps included."
+        },
+        {
+          "title": "Without timestamps",
+          "body": "Copy the same text without timestamps when you want continuous prose for an essay or a note."
+        },
+        {
+          "title": "TXT file",
+          "body": "Download everything as a plain .txt file for notes or a word processor."
+        },
+        {
+          "title": "SRT and VTT files",
+          "body": "Both carry each line with its timing. [WebVTT](https://developer.mozilla.org/en-US/docs/Web/API/WebVTT_API) is the format browsers use for timed text, and [YouTube accepts it](https://en.wikipedia.org/wiki/WebVTT) for uploaded captions; SRT does the same job for most video players."
+        },
+        {
+          "title": "Paste into ChatGPT",
+          "body": "With the full text on your clipboard you can paste it into ChatGPT or another assistant to question, outline or turn into notes."
+        }
+      ]
+    },
+    {
+      "id": "limitations",
+      "title": "What free leaves out",
+      "body": "The free tool draws two lines.",
+      "items": [
+        {
+          "title": "One video at a time",
+          "body": "Free reads a single link. A playlist or a whole channel comes back as a set of transcripts on the [paid plans](/pricing/)."
+        },
+        {
+          "title": "Videos with no captions",
+          "body": "When a video has no caption track, free shows its title, length and an empty track list. A stronger cloud model on the site's server can transcribe its speech; those minutes are sold, never given free."
+        },
+        {
+          "title": "Where the work runs",
+          "body": "The free transcript is made in your browser on your own device and no video or audio is uploaded. A paid transcription sends the audio to the site's server."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Read instead of watch",
+      "body": "Paste your link above and start reading."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does it work on a phone?",
+      "answer": "Yes. The tool runs in a modern browser on a phone, tablet or computer, with nothing to install. If a result looks wrong on your device, tell us through the [contact page](/contact/) with the video link and the track you opened."
+    },
+    {
+      "question": "Why does a transcript contain odd words or [Music]?",
+      "answer": "Auto-generated captions come from speech recognition, which mishears names, jargon and fast speech and marks sounds and music in brackets. If the video has a manual caption track, that one is usually cleaner: open it instead."
+    },
+    {
+      "question": "Does it save the video or its audio?",
+      "answer": "No. The tool reads only the caption track and returns text. The video file and its sound are not kept, converted or copied to your device."
+    },
+    {
+      "question": "Can I reuse the text I copy?",
+      "answer": "The words belong to the video's creator. Copying for your own study and notes is the usual use. If you publish passages, name the video and follow the licence its creator gives."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://site.example/#organization",
+        "name": "Yt Transcript",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://site.example/#website",
+        "url": "https://site.example/",
+        "name": "Yt Transcript",
+        "publisher": {
+          "@id": "https://site.example/#organization"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://site.example/#app",
+        "name": "Yt Transcript",
+        "url": "https://site.example/",
+        "applicationCategory": "WebApplication",
+        "operatingSystem": "Web browser",
+        "description": "Paste a YouTube link and read its transcript with timestamps. Free, no sign-up.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@id": "https://site.example/#organization"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://site.example/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does it work on a phone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The tool runs in a modern browser on a phone, tablet or computer, with nothing to install."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does a transcript contain odd words or [Music]?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Auto-generated captions come from speech recognition, which mishears names, jargon and fast speech. A manual caption track, when present, is usually cleaner."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it save the video or its audio?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The tool reads only the caption track and returns text."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I reuse the text I copy?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The words belong to the video's creator. Copying for your own study is the usual use; if you publish passages, name the video."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

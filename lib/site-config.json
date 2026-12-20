@@ -1,0 +1,1232 @@
+{
+  "title": "Yt Transcript – Free YouTube Transcript with Timestamps",
+  "description": "Paste a YouTube link and get the full transcript with timestamps. Search, copy or download TXT, SRT and VTT. Free, no sign-up.",
+  "brandName": "Yt Transcript",
+  "domain": "yt-transcript.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Yt Transcript – Free YouTube Transcript with Timestamps",
+    "description": "Paste a YouTube link and read its transcript with timestamps. Free, no sign-up, no daily count. Copy the text or download it as TXT, SRT or VTT.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "YT Transcript",
+    "role": "tool",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "6815f613542d2dc1c72d9099a01a2eca6ac737c88c6bca2103c2cd97c5ad008e",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:b2b6990976d416d0b04d1570e79559cb378734b1a79ed112980fc98855a92310",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-20"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Yt Transcript Pricing – Plans for Playlists and No-Caption Videos",
+    "description": "See Yt Transcript plans: a free tool with no sign-in, monthly and yearly Pro and Studio plans, and a 31-day pass for playlists and videos with no captions.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "c7bff416c91a333af488c39e3e6302ddd67361749270a7c3ef796e53fb59445c",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:008451795a3cb83fdee92486b369f37be2f37c1bfe60c3af6dbba38516597a39",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-20"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact Yt Transcript",
+    "description": "Write to the owner of Yt Transcript about a wrong transcript, a missing feature, a plan or billing question, or a privacy request, and what to include.",
+    "index": true,
+    "canonical": "/contact/",
+    "navLabel": "Contact Yt Transcript",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "92b4dddc3a9283559fd8b61741f46dc73979c2313503169d737ea14ca3cf884a",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:2b0322fd8c0bfeacc51b5bf15f16962d0d2754e50bc2d19c528fd31cfe7c925f",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-20"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy – Yt Transcript",
+    "description": "What Yt Transcript collects (video links, account email, payment status, messages), who processes it, how long it is kept and how to delete it.",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy Policy – Yt Transcript",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "b90538db974cc788d42b3ecd5f46f071af37d0b5c4da133fed2cd4223029af17",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:1d2d34baa3e95a2953ff7e1403b7ca5737c283adec0cb2ffc7a74a3383602021",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-20"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Service – Yt Transcript",
+    "description": "The rules for using Yt Transcript: what the service is, acceptable use, paid plans and cancellation, the warranty boundary and liability.",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "Terms of Service – Yt Transcript",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "57c6e99aacdcfb5f106ee85dd2678af7d36b74033428b1f03a7ae1d5e412d705",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:f0d1317ee13207b336cd4026334519be5111a34831d1babd98a116a98562a15b",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-20"
+  },
+  {
+    "path": "/refund-policy/",
+    "contentKey": "refund-policy",
+    "title": "Refund and Cancellation Policy – Yt Transcript",
+    "description": "How to cancel a Yt Transcript subscription, what happens to the 31-Day Pass, when a charge is refunded and how to ask.",
+    "index": false,
+    "canonical": "/refund-policy/",
+    "navLabel": "Refund and Cancellation Policy – Yt Transcript",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refund-policy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "fd7dbb079c679cb6fd092b751984b5ebf479b1e023f076df4b228df963bd44ca",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:db5c8136a513172e453b55c7b94f0a5c6cc833da5fdbd6b6932be3ec37cc2831",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-20"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookie Policy – Yt Transcript",
+    "description": "Which cookies Yt Transcript sets, what each one does, and how to remove or block them in your browser.",
+    "index": false,
+    "canonical": "/cookies/",
+    "navLabel": "Cookie Policy – Yt Transcript",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/cookies/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "a964c418279f259056f59eec113be1295a8a52103a653387946c23a93a62ce48",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:0c8d8e58c4a5c04d3b6554c9d8a3e658a04f9c0136cfa6275f196e4304ed16ea",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-20"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "Refund and Cancellation Policy – Yt Transcript",
+    "description": "How to cancel a Yt Transcript plan, when a cancellation takes effect, what happens to unused minutes, and how to ask for a refund.",
+    "index": false,
+    "canonical": "/refund/",
+    "navLabel": "Refund and Cancellation Policy – Yt Transcript",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refund/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "5cd5ebc086f39a29c6651dff402927bf4d74c8b7bf2739f177826723e8f47ee5",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:8021b46467441f2e2e87d74416802722d3b2e4cba6d12a97e5a213f1818b8513",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-20"
+  }
+],
+  "nav": [
+  {
+    "label": "YT Transcript",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#dfe6d8",
+  "surface": "#ffffff",
+  "text": "#182019",
+  "accent": "#9b2f24",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "",
+  "navigationModel": "",
+  "heroComposition": "",
+  "radiusFamily": "",
+  "buttonGeometry": "",
+  "surfaceTreatment": "",
+  "dataDisplay": "",
+  "iconLanguage": "",
+  "sectionSequence": [],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "",
+    "",
+    ""
+  ],
+  "typeScale": 1.5,
+  "headingWeight": 600,
+  "headingCase": "none",
+  "contentMeasure": 88,
+  "maxWidth": 1200,
+  "colors": {
+    "background": "#dfe6d8",
+    "surface": "#ffffff",
+    "text": "#182019",
+    "accent": "#9b2f24",
+    "secondary": "#3c6152",
+    "gradient": {
+      "angle": 150,
+      "from": "#d7d0c2",
+      "to": "#cbafa2"
+    },
+    "font": "'Public Sans',system-ui,sans-serif",
+    "headingFont": "'Geologica',system-ui,sans-serif"
+  },
+  "variantDefaults": {
+    "hero": "",
+    "tool": "",
+    "cards": "",
+    "faq": "",
+    "actions": ""
+  },
+  "aestheticDirection": "",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1.05,
+      "section": 1.1
+    },
+    "headingTracking": "-0.01em",
+    "displayFloorBoost": 1.05,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.5,
+      "distance": 1,
+      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Read instead of watch.",
+    "lede": "Paste a YouTube link and read the full transcript with timestamps, in about a second."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "hero",
+        "variant": "一行紧凑工具标题，标题下直接是占满首屏的工具卡；本段其余句子作为工具下方导语",
+        "source": "opening",
+        "emphasis": "lead"
+      },
+      {
+        "type": "tool",
+        "variant": "摊开的字幕轨：白卡；空态只有链接框和未就绪主按钮；加载为阶段词加一根进度条；结果为砖红时间戳字幕行，命中行左侧砖红竖线",
+        "capability": "yt-transcript",
+        "motion": "结果字幕行自下 6px 浮现，减少动态时立即显示"
+      },
+      {
+        "type": "prose",
+        "source": "how-it-works"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 8,
+            "children": [
+              {
+                "type": "cards",
+                "source": "formats"
+              }
+            ]
+          },
+          {
+            "type": "media",
+            "source": "formats",
+            "span": 4
+          }
+        ]
+      },
+      {
+        "type": "cards",
+        "source": "limitations"
+      },
+      {
+        "type": "actions",
+        "source": "closing"
+      },
+      {
+        "type": "faq"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "source": "opening"
+        },
+        {
+          "type": "cards",
+          "source": "plans"
+        },
+        {
+          "type": "table",
+          "source": "comparison"
+        },
+        {
+          "type": "prose",
+          "source": "trust"
+        },
+        {
+          "type": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "form",
+          "capability": "contact-message",
+          "children": [
+            {
+              "type": "input",
+              "label": "Your name",
+              "name": "name",
+              "required": true,
+              "inputType": "text"
+            },
+            {
+              "type": "input",
+              "label": "Email",
+              "name": "email",
+              "required": true,
+              "inputType": "email"
+            },
+            {
+              "type": "textarea",
+              "label": "Message",
+              "name": "message",
+              "required": true
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "source": "what-to-write"
+        },
+        {
+          "type": "prose",
+          "source": "not-helped"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/login/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "who-needs-an-account"
+        },
+        {
+          "type": "prose",
+          "source": "if-sign-in-fails"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/account/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "your-plan"
+        },
+        {
+          "type": "prose",
+          "source": "when-the-allowance-runs-out"
+        },
+        {
+          "type": "prose",
+          "source": "changing-or-ending-a-plan"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "what-we-collect"
+        },
+        {
+          "type": "prose",
+          "source": "how-it-is-used"
+        },
+        {
+          "type": "prose",
+          "source": "cookies"
+        },
+        {
+          "type": "prose",
+          "source": "your-rights"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "the-service"
+        },
+        {
+          "type": "prose",
+          "source": "acceptable-use"
+        },
+        {
+          "type": "prose",
+          "source": "paid-plans"
+        },
+        {
+          "type": "prose",
+          "source": "warranty"
+        },
+        {
+          "type": "prose",
+          "source": "liability"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refund-policy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "cancellation"
+        },
+        {
+          "type": "prose",
+          "source": "the-pass"
+        },
+        {
+          "type": "prose",
+          "source": "refunds"
+        },
+        {
+          "type": "prose",
+          "source": "how-to-ask"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/cookies/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "cookies-this-site-sets"
+        },
+        {
+          "type": "prose",
+          "source": "what-the-free-tool-stores"
+        },
+        {
+          "type": "prose",
+          "source": "managing-cookies"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refund/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "how-billing-works"
+        },
+        {
+          "type": "prose",
+          "source": "cancelling"
+        },
+        {
+          "type": "prose",
+          "source": "refunds"
+        },
+        {
+          "type": "prose",
+          "source": "what-has-no-refund"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "一行紧凑工具标题，标题下直接是占满首屏的工具卡；本段其余句子作为工具下方导语",
+          "source": "opening",
+          "emphasis": "lead"
+        },
+        {
+          "type": "tool",
+          "variant": "摊开的字幕轨：白卡；空态只有链接框和未就绪主按钮；加载为阶段词加一根进度条；结果为砖红时间戳字幕行，命中行左侧砖红竖线",
+          "capability": "yt-transcript",
+          "motion": "结果字幕行自下 6px 浮现，减少动态时立即显示"
+        },
+        {
+          "type": "prose",
+          "source": "how-it-works"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "cards",
+                  "source": "formats"
+                }
+              ]
+            },
+            {
+              "type": "media",
+              "source": "formats",
+              "span": 4
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "source": "limitations"
+        },
+        {
+          "type": "actions",
+          "source": "closing"
+        },
+        {
+          "type": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [
+  {
+    "id": "contact-message",
+    "title": "Contact form",
+    "summary": "Sends the visitor's message to the site owner.",
+    "operation": "text-transform",
+    "params": {
+      "pipeline": [
+        "trim",
+        "collapse-whitespace"
+      ],
+      "sourceInput": "message"
+    },
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Kept only to answer it.",
+    "inputs": [
+      {
+        "id": "name",
+        "kind": "text",
+        "label": "Your name",
+        "required": true
+      },
+      {
+        "id": "email",
+        "kind": "text",
+        "label": "Email",
+        "required": true
+      },
+      {
+        "id": "message",
+        "kind": "text",
+        "label": "Message",
+        "required": true
+      }
+    ],
+    "outputs": [
+      {
+        "kind": "text",
+        "label": "Send message"
+      }
+    ],
+    "states": {
+      "idle": "Empty fields",
+      "working": "Button says Sending",
+      "success": "Status line confirms",
+      "error": "Empty field highlighted with a message",
+      "empty": "Not used"
+    },
+    "validation": [
+      {
+        "id": "email",
+        "rule": "required",
+        "message": "Add an email so we can reply."
+      }
+    ],
+    "limits": {
+      "notes": "No attachments"
+    },
+    "telemetry": [
+      "contact-sent"
+    ]
+  }
+],
+  "toolSpecs": [
+  {
+    "id": "yt-transcript",
+    "title": "YouTube transcript tool",
+    "jtbd": "Given a public YouTube video URL or video ID pasted in, fetch its caption tracks through the site's server relay and render the chosen track in place as timestamped paragraphs, searchable, copyable and downloadable as TXT, SRT or VTT.",
+    "inputs": [
+      {
+        "id": "url",
+        "kind": "text",
+        "label": "YouTube link or video ID",
+        "placeholder": "Paste a YouTube link or video ID",
+        "required": true
+      }
+    ],
+    "output": {
+      "label": "Timestamped transcript",
+      "description": "Video title and length, caption-track list, timestamped lines, search, Copy and TXT/SRT/VTT downloads"
+    },
+    "acceptance": [
+      {
+        "id": "full-video",
+        "given": {
+          "url": "https://www.youtube.com/watch?v=jNQXAC9IVRw"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Me at the zoo"
+          },
+          {
+            "kind": "contains",
+            "value": "0:01"
+          },
+          {
+            "kind": "contains",
+            "value": "elephants"
+          }
+        ]
+      },
+      {
+        "id": "bare-id",
+        "given": {
+          "url": "jNQXAC9IVRw"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "elephants"
+          }
+        ]
+      },
+      {
+        "id": "bad-link",
+        "given": {
+          "url": "hello there"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Paste a YouTube link"
+          }
+        ]
+      },
+      {
+        "id": "short-url",
+        "given": {
+          "url": "https://youtu.be/jNQXAC9IVRw"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Download SRT"
+          },
+          {
+            "kind": "contains",
+            "value": "Download VTT"
+          }
+        ]
+      }
+    ],
+    "execution": "server",
+    "privacy": "upload-ephemeral",
+    "privacyNote": "Only the link is sent to the site's relay to read the caption track; no video or audio is uploaded or kept."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Given a public YouTube video URL or video ID pasted in, fetch its caption tracks through the site's server relay and render the chosen track in place as timestamped paragraphs, searchable, copyable and downloadable as TXT, SRT or VTT."],"requiresAuth":true,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"]},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "dc785ea95e10b8aa2734657df3f359b90c67968dd53131ef9312061c4670134a",
+  "assetPlan": [
+  {
+    "path": "/images/notes-from-lecture.jpg",
+    "subject": "A person at a desk reading notes on a laptop beside a paper notebook",
+    "purpose": "",
+    "alt": "A person at a desk with a laptop showing written notes and a paper notebook",
+    "source": "https://images.pexels.com/photos/7102/notes-macbook-study-conference.jpg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/person-sitting-in-front-of-the-laptop-computer-7102/",
+    "license": "pexels-license",
+    "attribution": "Startup Stock Photos via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "formats",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": ""
+  },
+  {
+    "path": "/images/entities/sign-in.svg",
+    "subject": "Sign-in",
+    "purpose": "",
+    "alt": "Sign-in",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Sign-in",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cloud-transcription-minutes.svg",
+    "subject": "Cloud transcription minutes",
+    "purpose": "",
+    "alt": "Cloud transcription minutes",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Cloud transcription minutes",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/videos-with-captions.svg",
+    "subject": "Videos with captions",
+    "purpose": "",
+    "alt": "Videos with captions",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Videos with captions",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/videos-in-one-batch.svg",
+    "subject": "Videos in one batch",
+    "purpose": "",
+    "alt": "Videos in one batch",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Videos in one batch",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/playlists-or-channels.svg",
+    "subject": "Playlists or channels",
+    "purpose": "",
+    "alt": "Playlists or channels",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Playlists or channels",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/videos-with-no-captions.svg",
+    "subject": "Videos with no captions",
+    "purpose": "",
+    "alt": "Videos with no captions",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Videos with no captions",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/renews.svg",
+    "subject": "Renews",
+    "purpose": "",
+    "alt": "Renews",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Renews",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cookie-signin.svg",
+    "subject": "Sign-in session",
+    "purpose": "",
+    "alt": "Sign-in session",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cookie-signin",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cookie-checkout.svg",
+    "subject": "Payment session",
+    "purpose": "",
+    "alt": "Payment session",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cookie-checkout",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/billing-pro-monthly.svg",
+    "subject": "Pro",
+    "purpose": "",
+    "alt": "Pro",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "billing-pro-monthly",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/billing-pro-yearly.svg",
+    "subject": "Pro, yearly",
+    "purpose": "",
+    "alt": "Pro, yearly",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "billing-pro-yearly",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/billing-studio-monthly.svg",
+    "subject": "Studio",
+    "purpose": "",
+    "alt": "Studio",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "billing-studio-monthly",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/billing-studio-yearly.svg",
+    "subject": "Studio, yearly",
+    "purpose": "",
+    "alt": "Studio, yearly",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "billing-studio-yearly",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/billing-pass.svg",
+    "subject": "31-Day Pass",
+    "purpose": "",
+    "alt": "31-Day Pass",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "billing-pass",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#dfe6d8;--surface:#ffffff;--surface-alt:#eef2ea;--text:#182019;--muted:#4a5851;--accent:#9b2f24;--on-accent:#ffffff;--secondary:#3c6152;--line:#6f8072;--radius:16px;--heading-font:'Geologica',system-ui,sans-serif;--body-font:'Public Sans',system-ui,sans-serif}\nhtml{background:var(--background);color:var(--text);font-family:var(--body-font);line-height:1.6}\nh1,h2,h3{font-family:var(--heading-font);font-weight:600;line-height:1.15;text-wrap:balance}\na:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}\nbutton.ss-primary{font:inherit;font-weight:600;min-height:52px;padding:10px 24px;border:2px solid var(--accent);border-radius:10px;background:var(--accent);color:var(--on-accent);cursor:pointer}\nbutton.ss-primary:hover{background:#7a231b;border-color:#7a231b}\nbutton.ss-primary:active{background:#5e1a14;border-color:#5e1a14;transform:translateY(1px)}\nbutton.ss-primary[aria-disabled=true]{background:#c9948e;border-color:#c9948e;color:#fbf1f0}\n.btn-secondary{font:inherit;font-weight:600;min-height:48px;padding:8px 16px;border:2px solid var(--secondary);border-radius:10px;background:var(--surface);color:var(--secondary);cursor:pointer}\n.btn-secondary:hover{background:var(--surface-alt)}\n.btn-secondary:active{border-color:var(--accent);color:var(--accent)}\ninput,select{appearance:none;font:inherit;color:var(--text);background:var(--surface-alt);border:2px solid var(--line);border-radius:10px;min-height:52px;padding:10px 14px}\ninput:hover,select:hover{border-color:var(--secondary)}\ninput:focus,select:focus{border-color:var(--accent)}\ninput[aria-invalid=true]{border-color:var(--accent)}\n.cue time{color:var(--accent);font-variant-numeric:tabular-nums;font-weight:600}\n.cue.hit{border-left:4px solid var(--accent);background:var(--surface-alt)}\n@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}\n[data-state=success] .cue{animation:rise .3s ease-out both}\n@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "contact-message",
+    "yt-transcript"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Geologica:wght@400;700&display=swap"],
+  "ogImage": "/images/notes-from-lecture.jpg",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Product",
+    "links": [
+      {
+        "label": "YT Transcript",
+        "href": "/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      }
+    ]
+  },
+  {
+    "title": "Support",
+    "links": [
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      }
+    ]
+  },
+  {
+    "title": "Legal",
+    "links": [
+      {
+        "label": "Privacy Policy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms of Service",
+        "href": "/terms/"
+      },
+      {
+        "label": "Refund Policy",
+        "href": "/refund-policy/"
+      },
+      {
+        "label": "Cookie Policy",
+        "href": "/cookies/"
+      },
+      {
+        "label": "Refunds",
+        "href": "/refund/"
+      }
+    ]
+  }
+],
+  "footerNote": "Yt Transcript is an independent site run by its owner and is not affiliated with YouTube or Google. Transcripts are the words of each video's creator. To ask something, write from the Contact page."
+}
