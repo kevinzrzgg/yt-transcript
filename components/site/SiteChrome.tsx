@@ -91,7 +91,7 @@ export function SiteFooter({ config, language }: { config: SiteConfig; language?
 export function SkipLink({ language }: { language?: string }) {
   const ui = uiStringsFor(language);
   return (
-    <a className="skip-link" href="#tool">
+    <a className="skip-link" href="#main">
       {ui.skip}
     </a>
   );
