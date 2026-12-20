@@ -14,90 +14,90 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Three moves and the text is yours.",
+      "body": "One link, three steps, and the words are on the screen — no account, no extension, no upload.",
       "steps": [
         {
           "title": "Paste the video link",
-          "body": "Copy the address from your browser or the share button and paste it in; a bare video ID works too. Regular uploads and YouTube Shorts are both accepted."
+          "body": "Copy any link to a YouTube video — a youtube.com/watch address, a youtu.be short link or the bare video ID — into the field at the top of the page and press Get transcript. The words usually arrive in about a second."
         },
         {
           "title": "Pick the caption track",
-          "body": "A video can carry several caption tracks: manual captions the creator uploaded and auto-generated captions YouTube made. Each is listed with its language."
+          "body": "The tool reads the captions YouTube already holds for that video. When a video carries more than one language, the Caption track select lists every one; the first is chosen for you, and you can switch at any time — the transcript re-renders for the track you picked."
         },
         {
           "title": "Read and search it",
-          "body": "The track opens as timestamped paragraphs beside the video's title and length. Full-text search jumps to the sentence you need, and each timestamp lines it up with the video."
+          "body": "The transcript arrives as cue lines — a timestamp and its sentence. Search transcript narrows the list as you type and counts the matches, and the Timestamps switch hides the times when you only want the words."
         }
       ]
     },
     {
       "id": "formats",
       "title": "Ways to take it with you",
-      "body": "The text on screen is yours to carry off.",
+      "body": "Every read ends in the same place: the words, in the shape your next step needs.",
       "items": [
         {
           "title": "Copy it",
-          "body": "Copy a passage or the whole transcript as plain text, timestamps included."
+          "body": "One press on Copy puts the whole transcript on your clipboard, ready to paste into a document, an email or an AI chat."
         },
         {
           "title": "Without timestamps",
-          "body": "Copy the same text without timestamps when you want continuous prose for an essay or a note."
+          "body": "The Timestamps switch decides whether each copied line carries its cue time — off, the text pastes as one clean block."
         },
         {
           "title": "TXT file",
-          "body": "Download everything as a plain .txt file for notes or a word processor."
+          "body": "A plain .txt download with one line per cue — the transcript as-is, for notes and quoting."
         },
         {
           "title": "SRT and VTT files",
-          "body": "Both carry each line with its timing. [WebVTT](https://developer.mozilla.org/en-US/docs/Web/API/WebVTT_API) is the format browsers use for timed text, and [YouTube accepts it](https://en.wikipedia.org/wiki/WebVTT) for uploaded captions; SRT does the same job for most video players."
+          "body": "Numbered .srt or .vtt downloads, ready to drop into a video player or an editor as subtitles."
         },
         {
           "title": "Paste into ChatGPT",
-          "body": "With the full text on your clipboard you can paste it into ChatGPT or another assistant to question, outline or turn into notes."
+          "body": "Copied without timestamps, the transcript pastes into ChatGPT or another assistant as one readable block."
         }
       ]
     },
     {
       "id": "limitations",
       "title": "What free leaves out",
-      "body": "The free tool draws two lines.",
+      "body": "Free reads the captions a video already has, one link at a time. The paid plans start where that ends.",
       "items": [
         {
           "title": "One video at a time",
-          "body": "Free reads a single link. A playlist or a whole channel comes back as a set of transcripts on the [paid plans](/pricing/)."
+          "body": "Free takes a single link per go. Playlists and whole channels — a batch of transcripts in one pass — belong to the [paid plans](/pricing/)."
         },
         {
           "title": "Videos with no captions",
-          "body": "When a video has no caption track, free shows its title, length and an empty track list. A stronger cloud model on the site's server can transcribe its speech; those minutes are sold, never given free."
+          "body": "When a video carries no caption track, the tool says so in plain words and points to the plans whose cloud transcription turns the video's speech into text by minutes."
         },
         {
           "title": "Where the work runs",
-          "body": "The free transcript is made in your browser on your own device and no video or audio is uploaded. A paid transcription sends the audio to the site's server."
+          "body": "Only the link travels: the site's server reads the caption track for that one request and returns it. No video or audio is fetched, played or kept, and nothing is stored once you leave."
         }
       ]
     },
     {
       "id": "closing",
       "title": "Read instead of watch",
-      "body": "Paste your link above and start reading."
+      "body": "Reading beats watching when you need a quote, a fact or the exact minute it was said. Paste your link above, press Get transcript, and read."
     }
   ],
   "faq": [
     {
       "question": "Does it work on a phone?",
-      "answer": "Yes. The tool runs in a modern browser on a phone, tablet or computer, with nothing to install. If a result looks wrong on your device, tell us through the [contact page](/contact/) with the video link and the track you opened."
+      "answer": "Yes. The tool takes the first screen on a phone: paste the link, press Get transcript, and the transcript reads as cue lines sized for a thumb. Search, the Timestamps switch, Copy and the downloads all work there too."
     },
     {
       "question": "Why does a transcript contain odd words or [Music]?",
-      "answer": "Auto-generated captions come from speech recognition, which mishears names, jargon and fast speech and marks sounds and music in brackets. If the video has a manual caption track, that one is usually cleaner: open it instead."
+      "answer": "Because it is YouTube's own caption track, word for word. Automatic tracks are machine-made, so names get mangled and music becomes [Music]. When a manual track exists, picking it from the Caption track select usually reads better."
     },
     {
       "question": "Does it save the video or its audio?",
-      "answer": "No. The tool reads only the caption track and returns text. The video file and its sound are not kept, converted or copied to your device."
+      "answer": "No. The tool never downloads a video or its audio — it fetches only the caption track's text for your link, shows it, and stores nothing once you leave. Files you download live on your device."
     },
     {
       "question": "Can I reuse the text I copy?",
-      "answer": "The words belong to the video's creator. Copying for your own study and notes is the usual use. If you publish passages, name the video and follow the licence its creator gives."
+      "answer": "The transcript belongs to the video's creator, and reuse follows their rights and YouTube's terms. For notes, study, search and private reference you are fine; for republishing, check with the source."
     }
   ],
   "schema": {
