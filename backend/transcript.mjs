@@ -52,33 +52,47 @@ export function findJson(text, key) {
 
 export async function loadTracks(videoId, signal) {
   // The watch page served to a data-centre address carries no caption tracks; the
-  // player endpoint (InnerTube) with the VR client answers them for public videos.
-  const headers = { "Content-Type": "application/json", "User-Agent": "com.google.android.apps.youtube.vr.oculus/1.60.19 (Linux; U; Android 12; en_US; Quest 3 Build/SQ3A.220605.009.A1) gzip", "Accept-Language": "en-US,en;q=0.9" };
+  // player endpoint (InnerTube) with an app client answers them for public videos.
+  // YouTube blocks client versions over time, so try them in order and stop at the
+  // first one that returns caption tracks.
+  const CLIENTS = [
+    { client: { clientName: "ANDROID", clientVersion: "20.10.38", androidSdkVersion: 35, osName: "Android", osVersion: "15", hl: "en", gl: "US" }, ua: "com.google.android.youtube/20.10.38 (Linux; U; Android 15; US) gzip", nameHeader: "3" },
+    { client: { clientName: "IOS", clientVersion: "20.10.4", deviceMake: "Apple", deviceModel: "iPhone16,2", osName: "iPhone", osVersion: "18.3.2.22D82", hl: "en", gl: "US" }, ua: "com.google.ios.youtube/20.10.4 (iPhone16,2; U; CPU iOS 18_3_2 like Mac OS X)", nameHeader: "5" },
+    { client: { clientName: "ANDROID_VR", clientVersion: "1.57.29", deviceModel: "Quest 3", hl: "en", gl: "US" }, ua: "com.google.android.apps.youtube.vr.oculus/1.60.19 (Linux; U; Android 12; en_US; Quest 3 Build/SQ3A.220605.009.A1) gzip" },
+  ];
   let html = "";
   let playability = null;
   let title = "";
   let length = 0;
-  try {
-    const player = await fetch("https://www.youtube.com/youtubei/v1/player?prettyPrint=false", {
-      method: "POST", headers, signal,
-      body: JSON.stringify({ context: { client: { clientName: "ANDROID_VR", clientVersion: "1.57.29", hl: "en", gl: "US", deviceModel: "Quest 3" } }, videoId, contentCheckOk: true, racyCheckOk: true }),
-    });
-    if (player.ok) {
+  let fetched = false;
+  for (const c of CLIENTS) {
+    const headers = { "Content-Type": "application/json", "User-Agent": c.ua, "Accept-Language": "en-US,en;q=0.9" };
+    if (c.nameHeader) headers["X-Youtube-Client-Name"] = c.nameHeader;
+    if (c.nameHeader) headers["X-Youtube-Client-Version"] = c.client.clientVersion;
+    try {
+      const player = await fetch("https://www.youtube.com/youtubei/v1/player?prettyPrint=false", {
+        method: "POST", headers, signal,
+        body: JSON.stringify({ context: { client: c.client }, videoId, contentCheckOk: true, racyCheckOk: true }),
+      });
+      fetched = true;
+      if (!player.ok) continue;
       const j = await player.json();
-      playability = JSON.stringify(j.playabilityStatus || null);
-      title = j.videoDetails?.title || "";
-      length = Number(j.videoDetails?.lengthSeconds || 0);
-      html = JSON.stringify(j);
-    }
-  } catch (e) { if (signal?.aborted) throw e; }
+      const status = j.playabilityStatus?.status;
+      const tracks = j.captions?.playerCaptionsTracklistRenderer?.captionTracks;
+      title = j.videoDetails?.title || title;
+      length = Number(j.videoDetails?.lengthSeconds || 0) || length;
+      if (tracks?.length) { html = JSON.stringify(j); playability = JSON.stringify(j.playabilityStatus || null); break; }
+      if (status === "ERROR" || status === "UNPLAYABLE" || status === "PRIVATE") return { status: "unavailable" };
+    } catch (e) { if (signal?.aborted) throw e; }
+  }
   if (!findJson(html, "captionTracks")) {
     const res = await fetch(`https://www.youtube.com/watch?v=${videoId}&has_verified=1&hl=en`, {
-      headers: { ...headers, Accept: "text/html" }, signal,
+      headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.0 Safari/537.36", "Accept-Language": "en-US,en;q=0.9" }, signal,
     });
-    if (!res.ok && !html) return { status: "fetch_failed" };
+    if (!res.ok && !fetched) return { status: "fetch_failed" };
     if (res.ok) {
       const page = await res.text();
-      if (findJson(page, "captionTracks") || !html) {
+      if (findJson(page, "captionTracks")) {
         html = page;
         playability = findJson(page, "playabilityStatus");
         title = (page.match(/<meta name="title" content="([^"]*)"/) || [])[1] || title;

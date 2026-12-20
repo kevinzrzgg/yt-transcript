@@ -86,6 +86,14 @@ select{width:100%;min-height:48px;background-image:linear-gradient(45deg,transpa
 .home-list li{padding-left:20px;position:relative}
 .home-list li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:2px;background:var(--accent)}
 .home-steps b,.home-list b{display:block;margin-bottom:2px}
+.home-example,.home-figure{margin:24px 0 0;max-width:72ch}
+.home-example{background:var(--surface-alt);border-radius:12px;padding:16px 20px}
+.home-example figcaption,.home-figure figcaption{font-size:15px;line-height:1.5;color:var(--muted)}
+.home-figure img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+.home-example figcaption a,.home-figure figcaption a{color:var(--secondary)}
+.example-cues{display:grid;gap:4px;margin-top:12px}
+.example-cues p{display:flex;gap:12px;align-items:baseline;margin:0;font-size:16px;line-height:1.5}
+.example-cues time{flex:none;color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums;min-width:44px}
 .policy-table td,.policy-table th{padding:10px 12px;text-align:left;vertical-align:top;line-height:1.5}
 /* calm chrome: sections separate with space and tone, never hairlines */
 .ss-faq{border-block-start:0;gap:6px}

@@ -31,6 +31,35 @@ export default function HomePage({ route, content, config }: Props) {
               ))}
             </ol>
           ) : null}
+          {section.id === "how-it-works" ? (
+            <figure className="home-example" aria-label="Example of the cue lines a transcript is made of">
+              <figcaption>
+                The cue lines a read returns — a timestamp and its sentence. A shortened example from{" "}
+                <a href="https://www.youtube.com/watch?v=jNQXAC9IVRw" target="_blank" rel="noopener noreferrer">“Me at the zoo”</a>,
+                YouTube's first video, 19 seconds long:
+              </figcaption>
+              <div className="example-cues">
+                <p><time>0:00</time><span>all right, so here we are in front of the elephants</span></p>
+                <p><time>0:04</time><span>the cool thing about these guys is that they have really, really long trunks</span></p>
+                <p><time>0:09</time><span>and that's pretty much all there is to say</span></p>
+              </div>
+            </figure>
+          ) : null}
+          {section.id === "formats" ? (
+            <figure className="home-figure">
+              <img
+                src="/images/notes-from-lecture.jpg"
+                srcSet="/images/derived/notes-from-lecture.w480.avif 480w, /images/derived/notes-from-lecture.w960.avif 960w, /images/derived/notes-from-lecture.w1440.avif 1440w, /images/derived/notes-from-lecture.w480.webp 480w, /images/derived/notes-from-lecture.w960.webp 960w, /images/derived/notes-from-lecture.w1440.webp 1440w"
+                sizes="(max-width: 720px) 92vw, 720px"
+                width={1880}
+                height={1253}
+                alt="A person at a desk with a laptop showing written notes and a paper notebook"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>Paste a lecture link, copy the transcript straight into your notes.</figcaption>
+            </figure>
+          ) : null}
           {section.items?.length ? (
             <ul className="home-list">
               {section.items.map((item) => (

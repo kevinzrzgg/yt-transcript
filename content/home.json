@@ -18,15 +18,15 @@
       "steps": [
         {
           "title": "Paste the video link",
-          "body": "Copy any link to a YouTube video — a youtube.com/watch address, a youtu.be short link or the bare video ID — into the field at the top of the page and press Get transcript. The words usually arrive in about a second."
+          "body": "A youtube.com/watch address, a youtu.be short link or the bare video ID — paste any of them in and press Get transcript. The words usually arrive in about a second."
         },
         {
           "title": "Pick the caption track",
-          "body": "The tool reads the captions YouTube already holds for that video. When a video carries more than one language, the Caption track select lists every one; the first is chosen for you, and you can switch at any time — the transcript re-renders for the track you picked."
+          "body": "YouTube's own captions for that video come back. More than one language? The Caption track select lists every one; switching re-renders the transcript for the track you picked."
         },
         {
           "title": "Read and search it",
-          "body": "The transcript arrives as cue lines — a timestamp and its sentence. Search transcript narrows the list as you type and counts the matches, and the Timestamps switch hides the times when you only want the words."
+          "body": "The transcript arrives as cue lines — a timestamp and its sentence. Search narrows the list as you type and counts the matches; the Timestamps switch hides the times."
         }
       ]
     },
@@ -64,15 +64,15 @@
       "items": [
         {
           "title": "One video at a time",
-          "body": "Free takes a single link per go. Playlists and whole channels — a batch of transcripts in one pass — belong to the [paid plans](/pricing/)."
+          "body": "Free takes a single link per go. Playlists and whole channels belong to the [paid plans](/pricing/)."
         },
         {
           "title": "Videos with no captions",
-          "body": "When a video carries no caption track, the tool says so in plain words and points to the plans whose cloud transcription turns the video's speech into text by minutes."
+          "body": "The tool says so in plain words and points to the plans whose cloud transcription turns speech into text by minutes."
         },
         {
           "title": "Where the work runs",
-          "body": "Only the link travels: the site's server reads the caption track for that one request and returns it. No video or audio is fetched, played or kept, and nothing is stored once you leave."
+          "body": "Only the link travels: the server reads the caption track for that one request. No video or audio is fetched or kept."
         }
       ]
     },
@@ -89,7 +89,7 @@
     },
     {
       "question": "Why does a transcript contain odd words or [Music]?",
-      "answer": "Because it is YouTube's own caption track, word for word. Automatic tracks are machine-made, so names get mangled and music becomes [Music]. When a manual track exists, picking it from the Caption track select usually reads better."
+      "answer": "Because it is YouTube's own caption track, word for word. Automatic tracks are machine-made — YouTube documents how its [captions and subtitles](https://support.google.com/youtube/answer/2734796) are made — so names get mangled and music becomes [Music]. When a manual track exists, picking it from the Caption track select usually reads better."
     },
     {
       "question": "Does it save the video or its audio?",
@@ -97,7 +97,7 @@
     },
     {
       "question": "Can I reuse the text I copy?",
-      "answer": "The transcript belongs to the video's creator, and reuse follows their rights and YouTube's terms. For notes, study, search and private reference you are fine; for republishing, check with the source."
+      "answer": "The transcript belongs to the video's creator, and reuse follows their rights and [YouTube's terms](https://www.youtube.com/t/terms). For notes, study, search and private reference you are fine; for republishing, check with the source."
     }
   ],
   "schema": {

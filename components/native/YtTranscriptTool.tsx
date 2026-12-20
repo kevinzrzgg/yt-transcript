@@ -97,6 +97,7 @@ export default function YtTranscriptTool({ ui }: Props) {
   const trackName = (t: Track) => `${t.name || t.language}${t.kind === "auto" ? ui.autoSuffix : ""}`;
 
   return (
+    <div data-capability="yt-transcript" data-operation="transcript" data-state={state}>
     <ToolFrame
       id="transcript-tool"
       label={ui.toolLabel}
@@ -171,5 +172,6 @@ export default function YtTranscriptTool({ ui }: Props) {
       }
       optionsLabel={ui.moreOptions}
     />
+    </div>
   );
 }
