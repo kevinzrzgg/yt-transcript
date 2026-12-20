@@ -112,7 +112,7 @@ export default function YtTranscriptTool({ ui }: Props) {
               aria-invalid={state === "error" && error === "invalid_url" ? true : undefined}
               onChange={(e) => { setUrl(e.target.value); if (state === "error") setState("idle"); }}
               onKeyDown={(e) => { if (e.key === "Enter" && ready && state !== "working") run(url); }} />
-            <PrimaryAction onClick={() => { if (ready) run(url); else document.getElementById("url")?.focus(); }}>
+            <PrimaryAction data-jtbd-action="transcript" onClick={() => { if (ready) run(url); else document.getElementById("url")?.focus(); }}>
               {state === "working" ? ui.working : ui.go}
             </PrimaryAction>
             <button type="button" className="link-button" data-product-demo="public-sample" data-shipsite-sample onClick={() => { setUrl(SAMPLE_URL); run(SAMPLE_URL); }}>Try an example video</button>
