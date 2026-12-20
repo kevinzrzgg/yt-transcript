@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-20T08:03:43.115Z",
+  "assets": {
+    "/images/notes-from-lecture.jpg": {
+      "path": "/images/notes-from-lecture.jpg",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#2a2a33",
+        "#797677",
+        "#443738",
+        "#94897c",
+        "#6e5f52"
+      ],
+      "contentDescription": "A person sits at a desk with an open laptop displaying text notes, a paper notebook and pen beside it, in a classroom setting.",
+      "subjectTags": [
+        "student",
+        "laptop",
+        "notebook",
+        "desk",
+        "study",
+        "classroom"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-20T08:03:43.115Z",
+      "sourceEtag": "6cdd359a3fb1e9ee9be103bc768b2b0f"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-20T08:03:43.115Z"
+  }
+}

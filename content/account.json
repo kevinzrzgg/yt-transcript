@@ -1,0 +1,79 @@
+{
+  "title": "Your Account – Yt Transcript",
+  "description": "Manage your Yt Transcript plan: see the plan you are on, the cloud transcription minutes left this month, your renewal date, and cancel.",
+  "h1": "Your account",
+  "heroText": "This page shows the paid plan attached to your account: which plan it is, how many cloud transcription minutes remain this month and when it renews. The free transcript tool on the home page works without any of this.",
+  "ctas": [
+    {
+      "label": "Compare the plans",
+      "href": "/pricing/",
+      "primary": true
+    },
+    {
+      "label": "Use the free transcript tool",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "your-plan",
+      "title": "Your plan at a glance",
+      "body": "One view holds everything about your subscription, so there is nothing to calculate by hand.",
+      "items": [
+        {
+          "title": "Plan name",
+          "body": "Pro, Studio or the 31-Day Pass, as you bought it, monthly or yearly."
+        },
+        {
+          "title": "Minutes left",
+          "body": "The cloud transcription minutes still available in the current period. A new period refills the allowance on the renewal date."
+        },
+        {
+          "title": "Renewal date",
+          "body": "The day the plan charges again and the monthly allowance starts over. The 31-Day Pass shows its last day instead, because it does not renew."
+        }
+      ]
+    },
+    {
+      "id": "when-the-allowance-runs-out",
+      "title": "When the allowance runs out",
+      "body": "The tool says plainly that this month's minutes are used. It never shows a fake result, and two honest ways forward appear.",
+      "items": [
+        {
+          "title": "Move up a plan",
+          "body": "Studio carries more cloud transcription minutes a month than Pro. [Compare the plans](/pricing/) to switch."
+        },
+        {
+          "title": "Stay on the free path",
+          "body": "Videos that carry auto-generated captions or manual captions still work at no cost on your own device through the [free tool](/)."
+        }
+      ]
+    },
+    {
+      "id": "changing-or-ending-a-plan",
+      "title": "Changing or ending a plan",
+      "body": "You can cancel the plan at any time.",
+      "items": [
+        {
+          "title": "Cancel",
+          "body": "Cancelling stops the next charge. Your minutes stay available to the last day of the period you already paid for."
+        },
+        {
+          "title": "The rules",
+          "body": "The [refund and cancellation policy](/refund/) covers every plan, including the 31-Day Pass."
+        },
+        {
+          "title": "Billing questions",
+          "body": "For a charge you do not recognise, [write to us](/contact/) with the date and amount."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Your Account – Yt Transcript",
+    "url": "https://site.example/account/"
+  }
+}

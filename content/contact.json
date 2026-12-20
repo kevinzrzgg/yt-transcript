@@ -1,0 +1,67 @@
+{
+  "title": "Contact Yt Transcript",
+  "description": "Write to the owner of Yt Transcript about a wrong transcript, a missing feature, a plan or billing question, or a privacy request, and what to include.",
+  "h1": "Contact Yt Transcript",
+  "heroText": "Write through the form on this page. It reaches the owner, who runs Yt Transcript as an independent site, and every message is read.",
+  "ctas": [
+    {
+      "label": "Back to the free tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Four kinds of message arrive here, each faster to answer with the right details.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Send the video link, the caption track you opened and what you expected instead. A screenshot of the result helps."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Say what you were trying to do and how you work around it today. Requests guide what gets built next."
+        },
+        {
+          "title": "A plan or billing question",
+          "body": "Include the email you signed in with, the plan's name and the date of the charge. For a cancellation or refund, see the [refund policy](/refund-policy/) first."
+        },
+        {
+          "title": "A privacy request",
+          "body": "To delete your account or a message you sent, write from the account's email and name what should go. Details are in the [privacy policy](/privacy/)."
+        }
+      ]
+    },
+    {
+      "id": "not-helped",
+      "title": "What cannot be helped with",
+      "body": "Some things are outside what this site can do.",
+      "items": [
+        {
+          "title": "A video's own captions",
+          "body": "Only the video's creator can correct captions it published. Wrong words in an automatic track come from YouTube."
+        },
+        {
+          "title": "Private or blocked videos",
+          "body": "The [free tool](/) reads public videos only, and support cannot open one that needs a login or an age check."
+        },
+        {
+          "title": "Refunds outside the policy",
+          "body": "A paid period whose transcription minutes were used is not refunded, whoever asks."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "name": "Contact Yt Transcript",
+    "url": "https://site.example/contact/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Yt Transcript"
+    }
+  }
+}

@@ -1,0 +1,175 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Field, Fields, PrimaryAction, ToolFrame } from "@/components/Layout";
+import { uiStringsFor, type UiStrings } from "../../lib/ui-strings";
+
+type Cue = { start_ms: number; end_ms: number; text: string };
+type Track = { language: string; kind: string; name: string };
+type Transcript = { video_id: string; title: string; duration_seconds: number; tracks: Track[]; track: Track; cues: Cue[] };
+
+type Props = { ui: UiStrings; strings?: Record<string, string> };
+
+function stamp(ms: number) {
+  const s = Math.floor(ms / 1000);
+  const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, r = s % 60;
+  return (h ? `${h}:${String(m).padStart(2, "0")}` : String(m)) + ":" + String(r).padStart(2, "0");
+}
+
+function fmtMinutes(s: number) {
+  const m = Math.floor(s / 60), r = s % 60;
+  return s >= 3600 ? `${Math.floor(s / 3600)}:${String(m % 60).padStart(2, "0")}:${String(r).padStart(2, "0")}` : `${m}:${String(r).padStart(2, "0")}`;
+}
+
+function fill(t: string, v: Record<string, string | number>) {
+  return t.replace(/\{(\w+)\}/g, (_, k: string) => String(v[k] ?? ""));
+}
+
+function toSrt(cues: Cue[]) {
+  const ts = (ms: number) => `${String(Math.floor(ms / 3600000)).padStart(2, "0")}:${String(Math.floor(ms / 60000) % 60).padStart(2, "0")}:${String(Math.floor(ms / 1000) % 60).padStart(2, "0")},${String(ms % 1000).padStart(3, "0")}`;
+  return cues.map((c, i) => `${i + 1}\n${ts(c.start_ms)} --> ${ts(c.end_ms)}\n${c.text}\n`).join("\n");
+}
+function toVtt(cues: Cue[]) {
+  const ts = (ms: number) => `${String(Math.floor(ms / 3600000)).padStart(2, "0")}:${String(Math.floor(ms / 60000) % 60).padStart(2, "0")}:${String(Math.floor(ms / 1000) % 60).padStart(2, "0")}.${String(ms % 1000).padStart(3, "0")}`;
+  return `WEBVTT\n\n${cues.map((c) => `${ts(c.start_ms)} --> ${ts(c.end_ms)}\n${c.text}\n`).join("\n")}`;
+}
+
+function download(name: string, mime: string, text: string) {
+  const url = URL.createObjectURL(new Blob([text], { type: mime }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+export default function YtTranscriptTool({ ui }: Props) {
+  const [url, setUrl] = useState("");
+  const [state, setState] = useState<"idle" | "working" | "success" | "error">("idle");
+  const [error, setError] = useState<string | null>(null);
+  const [data, setData] = useState<Transcript | null>(null);
+  const [trackIndex, setTrackIndex] = useState(0);
+  const [query, setQuery] = useState("");
+  const [timestamps, setTimestamps] = useState(true);
+  const [copied, setCopied] = useState(false);
+  const resultRef = useRef<HTMLDivElement>(null);
+  const live = useRef(false);
+
+  const looksValid = /^(https?:\/\/)?([\w-]+\.)*(youtu\.be|youtube(-nocookie)?\.com|youtube\.com)\/\S+$/.test(url.trim()) || /^[\w-]{11}$/.test(url.trim());
+  const ready = looksValid;
+
+  const run = async (value: string, track?: number) => {
+    const t = track ?? trackIndex;
+    setState("working");
+    setError(null);
+    live.current = true;
+    try {
+      const res = await fetch(`/api/transcript?url=${encodeURIComponent(value.trim())}${track !== undefined ? `&lang=${encodeURIComponent((data?.tracks ?? [])[t]?.language ?? "")}&kind=${encodeURIComponent((data?.tracks ?? [])[t]?.kind ?? "")}` : ""}`, { signal: AbortSignal.timeout(30000) });
+      const body = await res.json().catch(() => ({}));
+      if (!live.current) return;
+      if (!res.ok) { setError(body.error || "network"); setState("error"); return; }
+      setData(body);
+      setTrackIndex(body.tracks.findIndex((x: Track) => x.language === body.track.language && x.kind === body.track.kind));
+      setState("success");
+      requestAnimationFrame(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }));
+    } catch {
+      if (live.current) { setError("network"); setState("error"); }
+    } finally { live.current = false; }
+  };
+
+  useEffect(() => () => { live.current = false; }, []);
+
+  const shown = useMemo(() => {
+    if (!data) return [];
+    const q = query.trim().toLowerCase();
+    return q ? data.cues.filter((c) => c.text.toLowerCase().includes(q)) : data.cues;
+  }, [data, query]);
+
+  const text = useMemo(() => (data ? (timestamps ? data.cues.map((c) => `[${stamp(c.start_ms)}] ${c.text}`).join("\n") : data.cues.map((c) => c.text).join("\n")) : ""), [data, timestamps]);
+  const fileBase = (data?.title || "transcript").replace(/[^\w\s-]/g, "").trim().replace(/\s+/g, "-").slice(0, 60) || "transcript";
+
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(text); setCopied(true); setTimeout(() => setCopied(false), 1600); } catch { /* clipboard refused */ }
+  };
+
+  const trackName = (t: Track) => `${t.name || t.language}${t.kind === "auto" ? ui.autoSuffix : ""}`;
+
+  return (
+    <ToolFrame
+      id="transcript-tool"
+      label={ui.toolLabel}
+      state={state}
+      error={error ?? undefined}
+      input={
+        <Fields>
+          <Field label={ui.urlLabel} htmlFor="url">
+            <input id="url" type="text" inputMode="url" placeholder={ui.urlPlaceholder} value={url} autoComplete="off"
+              aria-invalid={state === "error" && error === "invalid_url" ? true : undefined}
+              onChange={(e) => { setUrl(e.target.value); if (state === "error") setState("idle"); }}
+              onKeyDown={(e) => { if (e.key === "Enter" && ready && state !== "working") run(url); }} />
+            <PrimaryAction hint={ui.needLink} aria-disabled={ready ? undefined : true} onClick={() => { if (ready) run(url); else document.getElementById("url")?.focus(); }}>
+              {state === "working" ? ui.working : ui.go}
+            </PrimaryAction>
+          </Field>
+          {state === "error" ? (
+            <p className="tool-error" role="alert">
+              <b>{ui.errorTitle}</b> <span>{ui.errors[error as keyof UiStrings["errors"]] ?? ui.errors.network}</span>{" "}
+              {error !== "invalid_url" ? (
+                <button type="button" className="link-button" onClick={() => run(url)}>{ui.tryAgain}</button>
+              ) : null}
+            </p>
+          ) : null}
+          {state === "working" ? (
+            <div className="tool-working" role="status">
+              <p><b>{ui.working}</b> <span>{data ? fill(ui.workingTrack, { name: trackName(data.tracks[trackIndex]) }) : ""}</span></p>
+              <div className="bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={50}><i /></div>
+            </div>
+          ) : null}
+        </Fields>
+      }
+      result={
+        data ? (
+          <div className="result" ref={resultRef} data-tool-output>
+            <div className="result-bar">
+              <h2 className="title">{data.title || "Transcript"}</h2>
+              <span className="meta">{fmtMinutes(data.duration_seconds)} · {data.cues.length === 1 ? ui.cueOne : fill(ui.cueCount, { n: data.cues.length.toLocaleString("en-US") })} · {trackName(data.track)}</span>
+              <label className="check"><input type="checkbox" checked={timestamps} onChange={(e) => setTimestamps(e.target.checked)} /> {ui.timestamps}</label>
+              <input type="search" placeholder={ui.searchPlaceholder} value={query} aria-label={ui.searchLabel} onChange={(e) => setQuery(e.target.value)} />
+              <span className="meta">{query.trim() ? (shown.length ? (shown.length === 1 ? ui.matchOne : fill(ui.matchCount, { n: shown.length.toLocaleString("en-US") })) : ui.noMatch) : ""}</span>
+            </div>
+            <ol className="cues" aria-label={ui.resultLabel}>
+              {shown.slice(0, 600).map((c) => {
+                const i = data.cues.indexOf(c);
+                return (
+                  <li className={query.trim() ? "cue hit" : "cue"} key={i} value={i + 1}>
+                    {timestamps ? <time>{stamp(c.start_ms)}</time> : null}
+                    <span>{c.text}</span>
+                  </li>
+                );
+              })}
+            </ol>
+            {shown.length > 600 ? <p className="meta">{fill(ui.showingFirst, { n: "600", total: shown.length.toLocaleString("en-US") })}</p> : null}
+            <div className="result-bar actions">
+              <button type="button" className="btn-secondary" onClick={copy}>{copied ? ui.copied : ui.copy}</button>
+              <button type="button" className="btn-secondary" onClick={() => download(`${fileBase}.txt`, "text/plain;charset=utf-8", text)}>{fill(ui.download, { format: "TXT" })}</button>
+              <button type="button" className="btn-secondary" onClick={() => download(`${fileBase}.srt`, "application/x-subrip;charset=utf-8", toSrt(data.cues))}>{fill(ui.download, { format: "SRT" })}</button>
+              <button type="button" className="btn-secondary" onClick={() => download(`${fileBase}.vtt`, "text/vtt;charset=utf-8", toVtt(data.cues))}>{fill(ui.download, { format: "VTT" })}</button>
+            </div>
+          </div>
+        ) : null
+      }
+      options={
+        data && data.tracks.length > 1 ? (
+          <Field label={ui.trackLabel} htmlFor="track">
+            <select id="track" value={trackIndex} onChange={(e) => { const i = Number(e.target.value); setTrackIndex(i); run(url, i); }}>
+              {data.tracks.map((t, i) => <option key={i} value={i}>{trackName(t)}</option>)}
+            </select>
+          </Field>
+        ) : <p className="meta">{data ? trackName(data.track) : ui.trackLabel}</p>
+      }
+      optionsLabel={ui.moreOptions}
+    />
+  );
+}

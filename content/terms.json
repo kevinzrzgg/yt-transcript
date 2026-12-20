@@ -1,0 +1,62 @@
+{
+  "title": "Terms of Service – Yt Transcript",
+  "description": "The rules for using Yt Transcript: what the service is, acceptable use, paid plans and cancellation, the warranty boundary and liability.",
+  "h1": "Terms of Service",
+  "heroText": "These terms govern your use of Yt Transcript, an independent site run by its owner.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "the-service",
+      "title": "The service",
+      "body": "Yt Transcript reads the caption tracks of public YouTube videos and returns them as text you can copy or download; paid plans add playlist export and transcription. It is independent and not affiliated with, endorsed by or sponsored by YouTube or Google."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "By using the site you agree to:",
+      "items": [
+        {
+          "title": "Public videos only",
+          "body": "Do not try to open private, unlisted or age-restricted videos, or to get around any login or access control."
+        },
+        {
+          "title": "Text, not media",
+          "body": "Do not use the site to obtain a video or its audio, and do not present its output as such."
+        },
+        {
+          "title": "Respect the creator",
+          "body": "Transcripts belong to the people who made the videos. You are responsible for how you reuse them and for the rights in what you publish."
+        },
+        {
+          "title": "No abuse",
+          "body": "Do not overload the service, resell its output as a dataset, or share one paid account with many people."
+        }
+      ]
+    },
+    {
+      "id": "paid-plans",
+      "title": "Paid plans",
+      "body": "Subscriptions renew until you cancel them from your account page, and a cancelled plan runs to the end of the period paid for. The 31-Day Pass is a single payment that ends 31 days after purchase. Prices in another currency, and any tax, are shown at checkout before you pay."
+    },
+    {
+      "id": "warranty",
+      "title": "No guarantee of accuracy",
+      "body": "A transcript is only as good as the captions a video carries, and automatic ones contain mistakes. If YouTube changes how captions are served, a video may stop returning text. The service is provided as is, without a promise of completeness or fitness for a particular purpose."
+    },
+    {
+      "id": "liability",
+      "title": "Liability and ending the service",
+      "body": "To the extent the law allows, the site is not liable for indirect loss, and its liability for direct loss is limited to what you paid it in the twelve months before the claim. An account that breaks these terms may be suspended. A plan's future limits may change with notice; [contact the site](/contact/) with any dispute."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of Service – Yt Transcript",
+    "url": "https://site.example/terms/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Yt Transcript"
+    }
+  }
+}
