@@ -234,12 +234,27 @@
       "copyContractRef": "copy:0c8d8e58c4a5c04d3b6554c9d8a3e658a04f9c0136cfa6275f196e4304ed16ea",
       "verdict": "not_applicable",
       "lastModified": "2026-12-20"
+    },
+    {
+      "path": "/how-to-get-youtube-transcript/",
+      "contentKey": "how-to-get-youtube-transcript",
+      "role": "guide",
+      "title": "How to Get a YouTube Transcript (3 Working Methods)",
+      "description": "Three working ways to get a YouTube transcript: the built-in panel, mobile, and auto-generated captions — or paste the link into the free tool and download it.",
+      "index": true,
+      "navLabel": "Get a transcript",
+      "lastModified": "2026-12-20",
+      "canonical": "/how-to-get-youtube-transcript/"
     }
   ],
   "nav": [
     {
       "label": "YT Transcript",
       "href": "/"
+    },
+    {
+      "label": "Get a transcript",
+      "href": "/how-to-get-youtube-transcript/"
     },
     {
       "label": "Pricing",

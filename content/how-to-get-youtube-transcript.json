@@ -1,0 +1,128 @@
+{
+  "title": "How to Get a YouTube Transcript (3 Working Methods)",
+  "description": "Three working ways to get a YouTube transcript: the built-in panel, mobile, and auto-generated captions — or paste the link into the free tool and download it.",
+  "h1": "How to Get a YouTube Transcript",
+  "heroText": "A YouTube transcript is the video's own caption track turned back into readable text. The fastest route is to paste the link into the [free tool](/); the manual ways are below if you would rather stay on YouTube.",
+  "ctas": [
+    {
+      "label": "Paste a link and get the transcript",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See what the paid plans add",
+      "href": "/pricing/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-a-transcript-is",
+      "title": "What you are actually getting",
+      "body": "Every video that has captions carries one or more caption tracks — a timed list of short text lines that YouTube plays over the video. A transcript is that same track laid out as continuous text you can read, search, copy and keep. Nothing is transcribed from scratch: you are taking the captions YouTube already has and making them portable.\n\nThere are four routes to it. The fastest is to paste the video's link into the [free tool](/) on the home page — no account, and the transcript is ready to copy or download in a few seconds. The other three are manual: the transcript panel on the YouTube desktop site, a workaround on mobile, and understanding what auto-generated captions can and cannot give you. Each is covered in turn below, with its limits stated plainly, so you can pick the right one for your video."
+    },
+    {
+      "id": "desktop-panel",
+      "title": "Method 1: the built-in transcript panel on desktop",
+      "body": "YouTube's own panel is the quickest manual way when you are at a computer. It opens the caption track alongside the video, and from there you can select the text and copy it.",
+      "items": [
+        {
+          "title": "Open the video on the YouTube website",
+          "body": "Go to youtube.com and open the video. The panel lives on the watch page, not in an embedded player."
+        },
+        {
+          "title": "Expand the description",
+          "body": "Click the video title or the …more link under it so the full description is showing."
+        },
+        {
+          "title": "Click Show transcript",
+          "body": "A panel opens beside or below the video, listing every caption line with its timestamp."
+        },
+        {
+          "title": "Toggle timestamps if you want them gone",
+          "body": "A switch at the top of the panel hides or shows the timestamps. Hiding them makes the plain text easier to select."
+        },
+        {
+          "title": "Select and copy",
+          "body": "Click inside the transcript, select the text you need, and copy it. You are copying raw lines, so paste into a document to keep them."
+        }
+      ]
+    },
+    {
+      "id": "mobile",
+      "title": "Method 2: getting a transcript on your phone",
+      "body": "The YouTube app has no transcript button — the Show transcript panel is a desktop-site feature. You have two working ways around that on a phone.",
+      "items": [
+        {
+          "title": "Open the video in your mobile browser",
+          "body": "Instead of the app, load the video in Chrome or Safari. If the transcript option does not appear, use the browser menu's Request desktop site (or Desktop website) option so the page renders the desktop layout, then follow the same steps as Method 1: expand the description, tap Show transcript, and copy from there."
+        },
+        {
+          "title": "Or use the tool on the home page",
+          "body": "The [free tool](/) works in a mobile browser the same as on a desktop: paste the link, get the transcript, copy it or download a file. This is usually the less fiddly path on a phone — no desktop-mode toggling, no selecting text against a touch screen."
+        }
+      ]
+    },
+    {
+      "id": "auto-vs-manual-captions",
+      "title": "Method 3: auto-generated captions vs manual captions",
+      "body": "Not every caption track is the same, and knowing which kind your video has tells you what the transcript will look like.\n\nManual captions are written (or at least corrected) by the creator and uploaded to the video. They have punctuation, capitalisation and sensible line breaks, so the transcript reads like prose.\n\nAuto-generated captions are produced by YouTube's speech recognition. When a video has no manual captions, YouTube listens to the audio and writes its best guess line by line. Whether a track exists at all depends on that system: it supports a set of languages, and it can fail on poor audio, heavy music, multiple speakers talking over each other, or strong accents. When it does work, the raw output has no punctuation — the words are right or nearly right, but the sentences are not.\n\nAnd sometimes the honest answer is simply that there is no transcript to get: the video's language is unsupported, or the audio defeated the recognition, and no caption track was ever created. In that case neither the panel nor any caption tool can help, because there is nothing stored to read — [our paid plans](/pricing/) exist partly for that case."
+    },
+    {
+      "id": "use-the-tool",
+      "title": "The quicker way: use the tool on this site",
+      "body": "If the manual panel is the slow road, this is the fast one. Open the [free tool](/), paste the video's link, and the transcript comes back ready to use. It accepts the link forms YouTube actually produces: a full youtube.com/watch?v=… URL, a youtu.be short link, and even a bare video ID pasted on its own — so whatever you copied from the app or the share sheet will work.\n\nIf the video has more than one caption track — the original language plus translations, or both manual and auto-generated versions — you pick which track to read before the transcript is laid out. Once it is, the page gives you a full-text search over the whole transcript: type a word or phrase and jump straight to every place it is said, which is how most people find the exact moment they came for.\n\nCopying works two ways. Copy the transcript with timestamps when you want to cite when something was said, or copy it without them when you want clean prose. There is no sign-up anywhere in this flow — paste, read, copy, done — and no daily count cutting you off, so the twentieth video of the day works exactly like the first."
+    },
+    {
+      "id": "formats",
+      "title": "Formats: copy it or download it",
+      "body": "However you get the transcript, the last step is taking it somewhere useful. The tool gives you four ways out.\n\n**Copy the text.** With or without timestamps, straight to your clipboard, ready to paste into notes, an email or a chat.\n\n**Download as TXT.** A plain text file of the whole transcript — the format for reading, printing, or filing the video in your notes app.\n\n**Download as SRT.** The standard subtitle format video editors and players understand: numbered cues with start and end times. Use it when you are putting the captions back onto a video in an editor or re-uploading captions to YouTube.\n\n**Download as VTT.** The Web Video Text Track format used by HTML5 web players. Same timed structure as SRT, in the format browsers expect.\n\nThe without-timestamps copy deserves a word of its own, because it is the one AI assistants want. Language models deal best with a single block of clean prose — timestamps between every line fragment the text and waste their attention. This is what a without-timestamps transcript looks like:",
+      "items": [
+        {
+          "title": "Example: the same transcript, two ways",
+          "body": "With timestamps:\n\n0:12 So today we're going to look at why margins slip in the second quarter.\n0:19 The short version is that shipping costs don't scale the way people assume.\n0:26 And once you see the numbers, the fix is fairly obvious.\n\nWithout timestamps:\n\nSo today we're going to look at why margins slip in the second quarter. The short version is that shipping costs don't scale the way people assume. And once you see the numbers, the fix is fairly obvious.\n\nThe second block pastes cleanly into ChatGPT, Claude, a summary prompt or a document, with nothing to strip out first."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "When a transcript will not come",
+      "body": "Three things stop a transcript from appearing. Each has a cause you can check in seconds.",
+      "items": [
+        {
+          "title": "No Show transcript button",
+          "body": "The panel only appears when the video has at least one caption track. If the button is missing, the creator removed the captions or YouTube never generated any — there is genuinely nothing for the panel to show, and the tool will come back empty for the same reason."
+        },
+        {
+          "title": "Auto-captions missing on a video that should have them",
+          "body": "Speech recognition skips languages it does not support and gives up on audio it cannot parse — heavy background music, overlapping speakers, very poor recording. If the video is in a supported language and the audio is clean, the track usually appears within a while of upload; if not, it likely never will."
+        },
+        {
+          "title": "Private or age-restricted videos",
+          "body": "This site reads only the public caption tracks of public videos. Private, unlisted-protected and age-restricted videos block that access, so neither the tool nor YouTube's own panel can read them — no workaround is offered, because none should be."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do Shorts links work too?",
+      "answer": "Yes. A Shorts link is read the same way as a regular watch link — paste it into the tool and the transcript comes back the same."
+    },
+    {
+      "question": "What if the video has no captions at all?",
+      "answer": "Then there is no existing caption track to read, and the free tool has nothing to give you. The paid plans add cloud transcription, which turns the video's audio into a transcript instead — see [pricing](/pricing/) for how that works."
+    },
+    {
+      "question": "Is taking a YouTube transcript allowed?",
+      "answer": "Caption tracks are text YouTube itself publishes on the public watch page, and this site reads them the way your browser does. What you then do with the words — quoting, studying, republishing — falls under the video's copyright, so treat the transcript as the creator's text and credit it as you would any quotation."
+    },
+    {
+      "question": "Can I edit the transcript after downloading it?",
+      "answer": "Yes — a downloaded TXT, SRT or VTT file opens in any text editor, and you can correct or reformat it there. This site does not include a subtitle editor."
+    },
+    {
+      "question": "Does anything get saved if I close the tab?",
+      "answer": "No. Nothing about your video or transcript is stored between visits. If you need the transcript again later, paste the link again and it comes back — which is also why copying or downloading before you leave the page is worth the click."
+    }
+  ]
+}
