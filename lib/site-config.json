@@ -182,6 +182,33 @@
       "lastModified": "2026-12-20"
     },
     {
+      "path": "/refund/",
+      "contentKey": "refund-policy",
+      "title": "Refund and Cancellation Policy – Yt Transcript",
+      "description": "How to cancel a Yt Transcript subscription, what happens to the 31-Day Pass, when a charge is refunded and how to ask.",
+      "index": false,
+      "canonical": "/refund-policy/",
+      "navLabel": "Refund and Cancellation Policy – Yt Transcript",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "fd7dbb079c679cb6fd092b751984b5ebf479b1e023f076df4b228df963bd44ca",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:db5c8136a513172e453b55c7b94f0a5c6cc833da5fdbd6b6932be3ec37cc2831",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-20"
+    },
+    {
       "path": "/cookies/",
       "contentKey": "cookies",
       "title": "Cookie Policy – Yt Transcript",
@@ -559,6 +586,38 @@
       }
     },
     "/refund-policy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "cancellation"
+          },
+          {
+            "type": "prose",
+            "source": "the-pass"
+          },
+          {
+            "type": "prose",
+            "source": "refunds"
+          },
+          {
+            "type": "prose",
+            "source": "how-to-ask"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
       "root": {
         "type": "shell",
         "children": [

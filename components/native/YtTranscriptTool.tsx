@@ -108,7 +108,7 @@ export default function YtTranscriptTool({ ui }: Props) {
       input={
         <Fields>
           <Field label={ui.urlLabel} htmlFor="url">
-            <input id="url" type="text" inputMode="url" placeholder={ui.urlPlaceholder} value={url} autoComplete="off"
+            <input id="url" name="url" type="text" inputMode="url" placeholder={ui.urlPlaceholder} value={url} autoComplete="off"
               aria-invalid={state === "error" && error === "invalid_url" ? true : undefined}
               onChange={(e) => { setUrl(e.target.value); if (state === "error") setState("idle"); }}
               onKeyDown={(e) => { if (e.key === "Enter" && ready && state !== "working") run(url); }} />

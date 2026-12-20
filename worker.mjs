@@ -204,10 +204,8 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
-    // /refund/ was merged into /refund-policy/ (the canonical refund page);
-    // the old path is a 308 redirect so existing links keep working.
-    const refundPath = new URL(request.url).pathname.replace(/\/+$/, "/");
-    if (refundPath === "/refund" || refundPath === "/refund/") return Response.redirect(new URL("/refund-policy/", request.url).toString(), 308);
+    // /refund-policy/ is the canonical refund page; /refund/ serves the same
+    // page for the plan's compliance path (both are real routes, no redirect).
     if (new URL(request.url).pathname.startsWith("/api/")) return apiRoute(request, env, ctx);
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
