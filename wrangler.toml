@@ -21,6 +21,8 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-7f386536-c2d-yt-transcript.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_7f386536-c2d"
+WAFFO_STORE_ID = "STO_7gqehTMLP2rQBNeqn23O7d"
 
 [env.preview]
 name = "yt-transcript-preview"
@@ -46,6 +48,8 @@ database_id = "a6f21252-e7de-41d4-a96e-b04e2fef16c9"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-7f386536-c2d-yt-transcript.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_7f386536-c2d"
+WAFFO_STORE_ID = "STO_7gqehTMLP2rQBNeqn23O7d"
 
 [env.production]
 name = "yt-transcript"
@@ -71,3 +75,5 @@ database_id = "985307bc-0132-49f3-8bfb-1afa3d58291e"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-7f386536-c2d-yt-transcript.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_7f386536-c2d"
+WAFFO_STORE_ID = "STO_7gqehTMLP2rQBNeqn23O7d"

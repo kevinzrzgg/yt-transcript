@@ -13,6 +13,15 @@ export default function PricingPage({ config, content }: { config: SiteConfig; c
     Free: ["$0", null], Pro: ["$1.39", "/mo first month"], "Pro (yearly)": ["$5.83", "/mo"],
     Studio: ["$18", "/mo"], "Studio (yearly)": ["$15", "/mo"], "31-Day Pass": ["$15", "once"],
   };
+  // The pricing contract's tier ids: every tier for sale gets its own
+  // checkout link, the monthly and the annual tier alike.
+  const tierOf: Record<string, string> = {
+    Pro: "pro", "Pro (yearly)": "pro_yearly", Studio: "studio", "Studio (yearly)": "studio_yearly", "31-Day Pass": "day_pass",
+  };
+  const cta: Record<string, string> = {
+    Pro: "Get Pro", "Pro (yearly)": "Get Pro yearly", Studio: "Get Studio",
+    "Studio (yearly)": "Get Studio yearly", "31-Day Pass": "Buy the 31-Day Pass",
+  };
   const planSection = content.sections.find((s: any) => s.id === "plans");
   const rest = content.sections.filter((s: any) => s.id !== "plans");
   return (
@@ -27,10 +36,14 @@ export default function PricingPage({ config, content }: { config: SiteConfig; c
         <Plans periods={{ month: "Monthly", year: "Yearly" }}>
           {planSection?.items?.map((it: any) => (
             <PlanCard key={it.title} name={it.title} price={prices[it.title]?.[0] ?? ""} period={prices[it.title]?.[1]} billing={/yearly/i.test(it.title ?? "") ? "year" : "month"}
-              terms={<RichText text={it.body} />} />
+              terms={<RichText text={it.body} />}
+              action={tierOf[it.title] ? (
+                <a className="button-primary" href={`/api/pay/checkout?plan=${tierOf[it.title]}`} data-shipsite-checkout="true" data-product={tierOf[it.title]}>
+                  {cta[it.title] ?? "Get started"}
+                </a>
+              ) : undefined} />
           ))}
         </Plans>
-        <p className="ss-small">{ui.salesPausedNote}</p>
       </Section>
       {rest.map((s: any) => <SectionBlocks key={s.id} section={s} />)}
       <Faq items={content.faq} />

@@ -909,9 +909,9 @@
       "Given a public YouTube video URL or video ID pasted in, fetch its caption tracks through the site's server relay and render the chosen track in place as timestamped paragraphs, searchable, copyable and downloadable as TXT, SRT or VTT."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1255,13 +1255,6 @@
   "footerNote": "Yt Transcript is an independent site run by its owner and is not affiliated with YouTube or Google. Transcripts are the words of each video's creator. To ask something, write from the Contact page.",
   "contactEmail": "hello@yttranscript.online",
   "attribution": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-YQ6RJ4T3W4",
     "clarity": "zwahey6xxq",
