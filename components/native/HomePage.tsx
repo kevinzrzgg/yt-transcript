@@ -26,7 +26,7 @@ export default function HomePage({ route, content, config }: Props) {
               {section.steps.map((step) => (
                 <li key={step.title}>
                   <b>{step.title}</b>
-                  <RichText text={step.body} />
+                  <div className="home-step-body"><RichText text={step.body} /></div>
                 </li>
               ))}
             </ol>
@@ -42,6 +42,21 @@ export default function HomePage({ route, content, config }: Props) {
                 <p><time>0:00</time><span>all right, so here we are in front of the elephants</span></p>
                 <p><time>0:04</time><span>the cool thing about these guys is that they have really, really long trunks</span></p>
                 <p><time>0:09</time><span>and that's pretty much all there is to say</span></p>
+              </div>
+            </figure>
+          ) : null}
+          {section.id === "formats" ? (
+            <figure className="home-example home-formats" aria-label="The takeaways the result carries: Copy, TXT, SRT and VTT, with or without timestamps">
+              <figcaption>
+                Every takeaway sits on the result itself: copy the whole transcript, or save it as TXT, SRT
+                or VTT — the Timestamps switch decides whether the cue times ride along.
+              </figcaption>
+              <div className="formats-bar" aria-hidden="true">
+                <span className="format-chip is-primary">Copy</span>
+                <span className="format-chip">TXT</span>
+                <span className="format-chip">SRT</span>
+                <span className="format-chip">VTT</span>
+                <span className="format-switch">Timestamps</span>
               </div>
             </figure>
           ) : null}
