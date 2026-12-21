@@ -171,9 +171,7 @@ export default function YtTranscriptTool({ ui }: Props) {
                 </select>
               </Field>
             ) : <p className="meta">{ui.trackLabel}: {trackName(data.track)}</p>}
-            <Field label={ui.timestamps} htmlFor="timestamps">
-              <label className="check"><input id="timestamps" type="checkbox" checked={timestamps} onChange={(e) => setTimestamps(e.target.checked)} /> {ui.timestamps}</label>
-            </Field>
+            <label className="check"><input type="checkbox" checked={timestamps} onChange={(e) => setTimestamps(e.target.checked)} /> {ui.timestamps}</label>
             <div className="result-bar actions">
               <button type="button" className="btn-secondary" data-shipsite-export="srt" data-tool-download="srt" onClick={() => download(`${fileBase}.srt`, "application/x-subrip;charset=utf-8", toSrt(data.cues))}>{fill(ui.download, { format: "SRT" })}</button>
               <button type="button" className="btn-secondary" data-shipsite-export="vtt" data-tool-download="vtt" onClick={() => download(`${fileBase}.vtt`, "text/vtt;charset=utf-8", toVtt(data.cues))}>{fill(ui.download, { format: "VTT" })}</button>
