@@ -70,7 +70,25 @@
     {
       "id": "use-the-tool",
       "title": "The quicker way: use the tool on this site",
-      "body": "If the manual panel is the slow road, this is the fast one. Open the [free tool](/), paste the video's link, and the transcript comes back ready to use. It accepts the link forms YouTube actually produces: a full youtube.com/watch?v=… URL, a youtu.be short link, and even a bare video ID pasted on its own — so whatever you copied from the app or the share sheet will work.\n\nIf the video has more than one caption track — the original language plus translations, or both manual and auto-generated versions — you pick which track to read before the transcript is laid out. Once it is, the page gives you a full-text search over the whole transcript: type a word or phrase and jump straight to every place it is said, which is how most people find the exact moment they came for.\n\nCopying works two ways. Copy the transcript with timestamps when you want to cite when something was said, or copy it without them when you want clean prose. There is no sign-up anywhere in this flow — paste, read, copy, done — and no daily count cutting you off, so the twentieth video of the day works exactly like the first."
+      "body": "If the manual panel is the slow road, this is the fast one. Open the [free tool](/), paste the video's link, and the transcript comes back ready to use — paste, read, copy, done, with no sign-up anywhere in the flow and no daily count cutting you off, so the twentieth video of the day works exactly like the first.",
+      "steps": [
+        {
+          "title": "Paste the video's link",
+          "body": "It accepts the link forms YouTube actually produces: a full youtube.com/watch?v=… URL, a youtu.be short link, and even a bare video ID pasted on its own — so whatever you copied from the app or the share sheet will work."
+        },
+        {
+          "title": "Pick the caption track",
+          "body": "If the video has more than one caption track — the original language plus translations, or both manual and auto-generated versions — you pick which track to read before the transcript is laid out."
+        },
+        {
+          "title": "Search the full transcript",
+          "body": "Type a word or phrase and jump straight to every place it is said, which is how most people find the exact moment they came for."
+        },
+        {
+          "title": "Copy it your way",
+          "body": "Copy the transcript with timestamps when you want to cite when something was said, or copy it without them when you want clean prose."
+        }
+      ]
     },
     {
       "id": "formats",

@@ -6,7 +6,14 @@ import { usePathname } from "next/navigation";
 import type { SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
 
+import { AccountArea } from "../AccountArea";
+
 type Props = { config: SiteConfig; path?: string; currentPath?: string; language?: string };
+
+/** The pricing contract's tier ids, for the header's plan line. */
+const TIER_NAMES: Record<string, string> = {
+  pro: "Pro", pro_yearly: "Pro (yearly)", studio: "Studio", studio_yearly: "Studio (yearly)", day_pass: "31-Day Pass",
+};
 
 /** The brand mark: a caption line with a brick timestamp block. */
 export function BrandMark({ name, className }: { name: string; className?: string }) {
@@ -41,6 +48,7 @@ export function SiteHeader({ config, path, currentPath, language }: Props) {
             </Link>
           ))}
         </nav>
+        <AccountArea planName={(id) => TIER_NAMES[id] ?? id} />
         <button
           type="button"
           className="menu-toggle"

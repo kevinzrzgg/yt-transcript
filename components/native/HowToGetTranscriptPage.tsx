@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import type { PageContent } from "../../lib/content";
 import type { Route, SiteConfig } from "../../lib/site-config";
-import { Closing, Cards, Faq, Section } from "../Layout";
+import { Closing, Cards, Faq, Points, Section } from "../Layout";
 import { PageShell } from "../site/SiteChrome";
 import { RichText } from "../site/PolicyParts";
 import { uiStringsFor } from "../../lib/ui-strings";
@@ -53,6 +53,12 @@ export default function HowToGetTranscriptPage({ route, content, config }: Props
       {sections.map((section) => (
         <Section key={section.id} id={section.id} title={section.title}>
           {section.body ? <Prose text={section.body} /> : null}
+          {section.steps?.length ? (
+            <Points
+              ordered
+              items={section.steps.map((s) => ({ title: s.title, text: <Prose text={s.body} />, key: s.title }))}
+            />
+          ) : null}
           {section.items?.length ? (
             <Cards>
               {section.items.map((it) => (
