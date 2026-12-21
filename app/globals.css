@@ -123,3 +123,13 @@ main :where(.ss-small,.ss-hint){font-size:16px}
 .contact-form textarea,.contact-form input{box-sizing:border-box}
 /* reading width: about 72ch */
 .ss-flow :is(p,li),.ss-faq :is(p,li),.policy-checked{max-inline-size:48ch}
+
+/* The header's account area: on its own on wide screens, in the phone menu on narrow ones. */
+.header-account{display:none}
+.menu-account{display:none}
+@media (min-width:721px){
+  .header-account{display:block}
+}
+@media (max-width:720px){
+  .site-nav[data-open] .menu-account{display:block;border-top:2px solid var(--secondary);margin-top:8px;padding-top:8px}
+}

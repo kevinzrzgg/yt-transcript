@@ -13,6 +13,12 @@ export default function PricingPage({ config, content }: { config: SiteConfig; c
     Free: ["$0", null], Pro: ["$1.39", "/mo first month"], "Pro (yearly)": ["$5.83", "/mo"],
     Studio: ["$18", "/mo"], "Studio (yearly)": ["$15", "/mo"], "31-Day Pass": ["$15", "once"],
   };
+  const buy: Record<string, string> = {
+    Pro: "pro", "Pro (yearly)": "pro-annual", Studio: "studio", "Studio (yearly)": "studio-annual", "31-Day Pass": "minutes-pass",
+  };
+  const buyLabel: Record<string, string> = {
+    Pro: "Choose Pro", "Pro (yearly)": "Choose Pro", Studio: "Choose Studio", "Studio (yearly)": "Choose Studio", "31-Day Pass": "Buy the 31-Day Pass",
+  };
   const planSection = content.sections.find((s: any) => s.id === "plans");
   const rest = content.sections.filter((s: any) => s.id !== "plans");
   return (
@@ -27,10 +33,13 @@ export default function PricingPage({ config, content }: { config: SiteConfig; c
         <Plans periods={{ month: "Monthly", year: "Yearly" }}>
           {planSection?.items?.map((it: any) => (
             <PlanCard key={it.title} name={it.title} price={prices[it.title]?.[0] ?? ""} period={prices[it.title]?.[1]} billing={/yearly/i.test(it.title ?? "") ? "year" : "month"}
-              terms={<RichText text={it.body} />} />
+              terms={<RichText text={it.body} />}
+              action={buy[it.title] ? (
+                <a className="button-primary" href={`/api/pay/checkout?plan=${buy[it.title]}`} data-shipsite-checkout data-product={buy[it.title]}
+                  data-shipsite-cta data-shipsite-moment="page" rel="nofollow">{buyLabel[it.title]}</a>
+              ) : undefined} />
           ))}
         </Plans>
-        <p className="ss-small">{ui.salesPausedNote}</p>
       </Section>
       {rest.map((s: any) => <SectionBlocks key={s.id} section={s} />)}
       <Faq items={content.faq} />

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
+import { AccountArea } from "../AccountArea";
 
 type Props = { config: SiteConfig; path?: string; currentPath?: string; language?: string };
 
@@ -40,7 +41,9 @@ export function SiteHeader({ config, path, currentPath, language }: Props) {
               {item.label}
             </Link>
           ))}
+          <div className="menu-account"><AccountArea layout="list" /></div>
         </nav>
+        <div className="header-account"><AccountArea /></div>
         <button
           type="button"
           className="menu-toggle"
