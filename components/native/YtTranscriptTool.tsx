@@ -157,9 +157,9 @@ export default function YtTranscriptTool({ ui }: Props) {
             {shown.length > 600 ? <p className="meta">{fill(ui.showingFirst, { n: "600", total: shown.length.toLocaleString("en-US") })}</p> : null}
             <div className="result-bar actions">
               <button type="button" className="btn-secondary" onClick={copy}>{copied ? ui.copied : ui.copy}</button>
-              <button type="button" className="btn-secondary" onClick={() => download(`${fileBase}.txt`, "text/plain;charset=utf-8", text)}>{fill(ui.download, { format: "TXT" })}</button>
-              <button type="button" className="btn-secondary" onClick={() => download(`${fileBase}.srt`, "application/x-subrip;charset=utf-8", toSrt(data.cues))}>{fill(ui.download, { format: "SRT" })}</button>
-              <button type="button" className="btn-secondary" onClick={() => download(`${fileBase}.vtt`, "text/vtt;charset=utf-8", toVtt(data.cues))}>{fill(ui.download, { format: "VTT" })}</button>
+              <button type="button" className="btn-secondary" data-shipsite-export="txt" data-tool-download="txt" onClick={() => download(`${fileBase}.txt`, "text/plain;charset=utf-8", text)}>{fill(ui.download, { format: "TXT" })}</button>
+              <button type="button" className="btn-secondary" data-shipsite-export="srt" data-tool-download="srt" onClick={() => download(`${fileBase}.srt`, "application/x-subrip;charset=utf-8", toSrt(data.cues))}>{fill(ui.download, { format: "SRT" })}</button>
+              <button type="button" className="btn-secondary" data-shipsite-export="vtt" data-tool-download="vtt" onClick={() => download(`${fileBase}.vtt`, "text/vtt;charset=utf-8", toVtt(data.cues))}>{fill(ui.download, { format: "VTT" })}</button>
             </div>
           </div>
         ) : null

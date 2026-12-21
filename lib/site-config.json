@@ -47,7 +47,7 @@
     {
       "path": "/pricing/",
       "contentKey": "pricing",
-      "title": "Yt Transcript Pricing – Plans for Playlists and No-Caption Videos",
+      "title": "Yt Transcript Pricing – Playlist & No-Caption Video Plans",
       "description": "See Yt Transcript plans: a free tool with no sign-in, monthly and yearly Pro and Studio plans, and a 31-day pass for playlists and videos with no captions.",
       "index": true,
       "canonical": "/pricing/",
@@ -183,11 +183,11 @@
     },
     {
       "path": "/refund/",
-      "contentKey": "refund-policy",
+      "contentKey": "refund",
       "title": "Refund and Cancellation Policy – Yt Transcript",
-      "description": "How to cancel a Yt Transcript subscription, what happens to the 31-Day Pass, when a charge is refunded and how to ask.",
+      "description": "How to cancel a Yt Transcript plan, when a cancellation takes effect, what happens to unused minutes, and how to ask for a refund.",
       "index": false,
-      "canonical": "/refund-policy/",
+      "canonical": "/refund/",
       "navLabel": "Refund and Cancellation Policy – Yt Transcript",
       "routeArchetype": "article_guide",
       "indexPolicy": "noindex",

@@ -99,6 +99,10 @@ select{width:100%;min-height:48px;background-image:linear-gradient(45deg,transpa
 .example-cues p{display:flex;gap:12px;align-items:baseline;margin:0;font-size:16px;line-height:1.5}
 .example-cues time{flex:none;color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums;min-width:44px}
 .policy-table td,.policy-table th{padding:10px 12px;text-align:left;vertical-align:top;line-height:1.5}
+/* plan column names keep to one line instead of wrapping in their share of the table */
+.policy-table thead th,.policy-table tbody th{min-inline-size:8rem}
+/* column names keep to one line: the table grows inside its scroll box instead of wrapping mid-name */
+.policy-table thead th{white-space:nowrap}
 /* calm chrome: sections separate with space and tone, never hairlines */
 .ss-faq{border-block-start:0;gap:6px}
 .ss-faq-item,.ss-faq > details{border-block-end:0}
