@@ -15,8 +15,10 @@ export default function PricingPage({ config, content }: { config: SiteConfig; c
   };
   // The pricing contract's tier ids: every tier for sale gets its own
   // checkout link, the monthly and the annual tier alike.
+  // Tier ids are the pricing contract's: free, pro, pro-annual, studio,
+  // studio-annual, minutes-pass.
   const tierOf: Record<string, string> = {
-    Pro: "pro", "Pro (yearly)": "pro_yearly", Studio: "studio", "Studio (yearly)": "studio_yearly", "31-Day Pass": "day_pass",
+    Pro: "pro", "Pro (yearly)": "pro-annual", Studio: "studio", "Studio (yearly)": "studio-annual", "31-Day Pass": "minutes-pass",
   };
   const cta: Record<string, string> = {
     Pro: "Get Pro", "Pro (yearly)": "Get Pro yearly", Studio: "Get Studio",
@@ -44,6 +46,11 @@ export default function PricingPage({ config, content }: { config: SiteConfig; c
               ) : undefined} />
           ))}
         </Plans>
+        <p className="ss-small">
+          Already on a paid plan?{" "}
+          <a href="/api/pay/portal" data-shipsite-billing-portal="true">Manage or cancel your subscription</a>{" "}
+          — it opens the billing portal for your plan.
+        </p>
       </Section>
       {rest.map((s: any) => <SectionBlocks key={s.id} section={s} />)}
       <Faq items={content.faq} />

@@ -17,15 +17,17 @@ const digestOf = (value) => base64url(createHash("sha256").update(String(value))
 // The tiers the pricing page sells (page copy and the owner's pricing win;
 // this switch changes selling, never prices). Product ids are this store's
 // products, named in wrangler.toml vars per tier.
+// Tier ids are the pricing contract's: free, pro, pro-annual, studio,
+// studio-annual, minutes-pass.
 const TIERS = {
   pro: {
     productVar: "WAFFO_PRODUCT_PRO", couponVar: "WAFFO_COUPON_PRO",
     kind: "subscription", period: "month", amount: "1.39", regularAmount: "7.00", intro: 1,
   },
-  pro_yearly: { productVar: "WAFFO_PRODUCT_PRO_YEARLY", kind: "subscription", period: "year", amount: "70.00" },
+  "pro-annual": { productVar: "WAFFO_PRODUCT_PRO_YEARLY", kind: "subscription", period: "year", amount: "70.00" },
   studio: { productVar: "WAFFO_PRODUCT_STUDIO", kind: "subscription", period: "month", amount: "18.00" },
-  studio_yearly: { productVar: "WAFFO_PRODUCT_STUDIO_YEARLY", kind: "subscription", period: "year", amount: "180.00" },
-  day_pass: { productVar: "WAFFO_PRODUCT_DAY_PASS", kind: "onetime", period: "once", amount: "15.00" },
+  "studio-annual": { productVar: "WAFFO_PRODUCT_STUDIO_YEARLY", kind: "subscription", period: "year", amount: "180.00" },
+  "minutes-pass": { productVar: "WAFFO_PRODUCT_DAY_PASS", kind: "onetime", period: "once", amount: "15.00" },
 };
 
 // The site's public origin: the configured one when it is a plain https
@@ -137,7 +139,7 @@ export async function payPlan(request, env) {
   if (!active) return json(200, FREE_PLAN);
   const monthly = { videos_per_month: 2000, videos_remaining: null, transcription_minutes_per_month: 120, transcription_minutes_remaining: 0, playlists_per_month: 50 };
   const pass = { videos_per_month: 300, videos_remaining: null, transcription_minutes_per_month: 0, transcription_minutes_remaining: 0, playlists_per_month: 0 };
-  const base = entitlement.tier_id === "day_pass" ? pass : monthly;
+  const base = entitlement.tier_id === "minutes-pass" || entitlement.tier_id === "day_pass" ? pass : monthly;
   return json(200, { tier: String(entitlement.tier_id), ...base, renews_at: entitlement.period_end ?? null });
 }
 

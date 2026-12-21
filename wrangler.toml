@@ -50,6 +50,11 @@ NEXT_PUBLIC_SITE_URL = "https://prj-7f386536-c2d-yt-transcript.shipsite-preview.
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_7f386536-c2d"
 WAFFO_STORE_ID = "STO_7gqehTMLP2rQBNeqn23O7d"
+WAFFO_PRODUCT_PRO = "PROD_365KeQoc2tGrmJvSoVWEwS"
+WAFFO_PRODUCT_PRO_YEARLY = "PROD_2ueFzMhNMtliKT2h1VVkoe"
+WAFFO_PRODUCT_STUDIO = "PROD_1wGD3f6JcaG36Ta4ojRzs3"
+WAFFO_PRODUCT_STUDIO_YEARLY = "PROD_5hrhL5ILlWegUwBQUljcWD"
+WAFFO_PRODUCT_DAY_PASS = "PROD_0umvFhjG3CerR8HuFCDeWB"
 
 [env.production]
 name = "yt-transcript"
@@ -73,7 +78,12 @@ database_name = "yt-transcript-db-production"
 database_id = "985307bc-0132-49f3-8bfb-1afa3d58291e"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-7f386536-c2d-yt-transcript.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://yttranscript.online"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_7f386536-c2d"
 WAFFO_STORE_ID = "STO_7gqehTMLP2rQBNeqn23O7d"
+WAFFO_PRODUCT_PRO = "PROD_365KeQoc2tGrmJvSoVWEwS"
+WAFFO_PRODUCT_PRO_YEARLY = "PROD_2ueFzMhNMtliKT2h1VVkoe"
+WAFFO_PRODUCT_STUDIO = "PROD_1wGD3f6JcaG36Ta4ojRzs3"
+WAFFO_PRODUCT_STUDIO_YEARLY = "PROD_5hrhL5ILlWegUwBQUljcWD"
+WAFFO_PRODUCT_DAY_PASS = "PROD_0umvFhjG3CerR8HuFCDeWB"
