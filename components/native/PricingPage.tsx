@@ -1,6 +1,7 @@
 import type { SiteConfig } from "../../lib/site-config";
 import type { PageContent } from "../../lib/content";
 import { Closing, Faq, PlanCard, Plans, Section } from "../Layout";
+import RestorePurchase from "./RestorePurchase";
 import { PageShell } from "../site/SiteChrome";
 import { RichText, SectionBlocks } from "../site/PolicyParts";
 import { uiStringsFor } from "../../lib/ui-strings";
@@ -50,6 +51,9 @@ export default function PricingPage({ config, content }: { config: SiteConfig; c
           Already on a paid plan?{" "}
           <a href="/api/pay/portal" data-shipsite-billing-portal="true">Manage or cancel your subscription</a>{" "}
           — it opens the billing portal for your plan.
+        </p>
+        <p className="ss-small">
+          Paid without signing in? <RestorePurchase />
         </p>
       </Section>
       {rest.map((s: any) => <SectionBlocks key={s.id} section={s} />)}

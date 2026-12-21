@@ -131,16 +131,72 @@ async function entitlementOf(request, env) {
 
 // GET /api/pay/plan — this visitor's plan: the paid tier while an
 // entitlement is inside its paid period, the free plan otherwise.
-export async function payPlan(request, env) {
-  const { entitlement } = await entitlementOf(request, env);
+// Public allowances per tier, from the approved pricing contract — the same
+// numbers the pricing page states. GET /api/pay/plan lists them for every
+// visitor; buyer identity and private grants stay behind a verified session.
+const PLAN_LIMITS = {
+  free: { usage_per_month: 300, videos_per_batch: 1, playlists_per_month: 0, transcription_minutes_per_month: 0 },
+  pro: { usage_per_month: 2000, videos_per_batch: 50, playlists_per_month: 20, transcription_minutes_per_month: 150 },
+  "pro-annual": { usage_per_month: 2000, videos_per_batch: 50, playlists_per_month: 20, transcription_minutes_per_month: 150 },
+  studio: { usage_per_month: 6000, videos_per_batch: 200, playlists_per_month: 100, transcription_minutes_per_month: 500 },
+  "studio-annual": { usage_per_month: 6000, videos_per_batch: 200, playlists_per_month: 100, transcription_minutes_per_month: 500 },
+  "minutes-pass": { usage_per_month: 1500, videos_per_batch: 50, playlists_per_month: 10, transcription_minutes_per_month: 300 },
+};
+const PLAN_CATALOG = [
+  { id: "free", name: "Free", billing_period: "none", price_usd: 0, ...PLAN_LIMITS.free },
+  { id: "pro", name: "Pro", billing_period: "month", price_usd: 7, intro_price_usd: 1.39, ...PLAN_LIMITS.pro },
+  { id: "pro-annual", name: "Pro", billing_period: "year", price_usd: 70, ...PLAN_LIMITS["pro-annual"] },
+  { id: "studio", name: "Studio", billing_period: "month", price_usd: 18, ...PLAN_LIMITS.studio },
+  { id: "studio-annual", name: "Studio", billing_period: "year", price_usd: 180, ...PLAN_LIMITS["studio-annual"] },
+  { id: "minutes-pass", name: "31-Day Pass", billing_period: "once", price_usd: 15, ...PLAN_LIMITS["minutes-pass"] },
+];
+function planFor(entitlement) {
   const active = Boolean(entitlement)
     && entitlement.status === "active"
     && (!entitlement.period_end || new Date(String(entitlement.period_end)).getTime() > Date.now());
-  if (!active) return json(200, FREE_PLAN);
-  const monthly = { videos_per_month: 2000, videos_remaining: null, transcription_minutes_per_month: 120, transcription_minutes_remaining: 0, playlists_per_month: 50 };
-  const pass = { videos_per_month: 300, videos_remaining: null, transcription_minutes_per_month: 0, transcription_minutes_remaining: 0, playlists_per_month: 0 };
-  const base = entitlement.tier_id === "minutes-pass" || entitlement.tier_id === "day_pass" ? pass : monthly;
-  return json(200, { tier: String(entitlement.tier_id), ...base, renews_at: entitlement.period_end ?? null });
+  if (!active) return { ...FREE_PLAN, plans: PLAN_CATALOG };
+  const tierId = String(entitlement.tier_id);
+  const limits = PLAN_LIMITS[tierId] ?? PLAN_LIMITS.free;
+  return {
+    tier: tierId,
+    videos_per_month: limits.usage_per_month,
+    videos_remaining: null,
+    transcription_minutes_per_month: limits.transcription_minutes_per_month,
+    transcription_minutes_remaining: 0,
+    playlists_per_month: limits.playlists_per_month,
+    renews_at: entitlement.period_end ?? null,
+    plans: PLAN_CATALOG,
+  };
+}
+export async function payPlan(request, env) {
+  const { entitlement } = await entitlementOf(request, env);
+  // A cookie-free visitor sees only the free plan and the public catalog;
+  // this visitor's own tier or grant needs a verified session.
+  return json(200, planFor(entitlement));
+}
+
+// POST /api/pay/restore — a guest who paid without an account signs in with
+// the Google account the payment email belongs to, and the paid entitlement
+// is matched server-side to that verified session (never granted from a
+// return URL, never from a client-supplied email): the session email must
+// equal the buyer email recorded at checkout. On a match the entitlement is
+// rebound to this device's session, so the same plan returns on any device
+// the buyer signs in on.
+export async function payRestore(request, env) {
+  const session = await sessionOf(request, env).catch(() => null);
+  if (!session || !env.DB) {
+    return json(401, { restored: false, error: "sign_in_required", message: "Sign in with the Google account you paid with, then restore your purchase here." });
+  }
+  const row = await env.DB.prepare(
+    "SELECT id, user_sub, buyer_email, tier_id, status, period_end FROM shipsite_entitlements WHERE status IN ('active','canceled') AND lower(buyer_email) = lower(?) ORDER BY (status = 'active') DESC, period_end DESC LIMIT 1"
+  ).bind(String(session.user_email ?? "")).first().catch(() => null);
+  if (row && session.user_sub && row.user_sub !== String(session.user_sub)) {
+    await env.DB.prepare(
+      "UPDATE shipsite_entitlements SET user_sub = ? WHERE lower(buyer_email) = lower(?) AND status IN ('active','canceled')"
+    ).bind(String(session.user_sub), String(session.user_email ?? "")).run().catch(() => {});
+  }
+  const plan = planFor(row);
+  return json(200, { restored: plan.tier !== "free", plan });
 }
 
 // GET /api/pay/checkout?plan=<tier id>[&ref=][&offer=][&variant=][&moment=]

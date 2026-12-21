@@ -139,7 +139,6 @@ export default function YtTranscriptTool({ ui }: Props) {
             <div className="result-bar">
               <h2 className="title">{data.title || "Transcript"}</h2>
               <span className="meta">{fmtMinutes(data.duration_seconds)} · {data.cues.length === 1 ? ui.cueOne : fill(ui.cueCount, { n: data.cues.length.toLocaleString("en-US") })} · {trackName(data.track)}</span>
-              <label className="check"><input type="checkbox" checked={timestamps} onChange={(e) => setTimestamps(e.target.checked)} /> {ui.timestamps}</label>
               <input type="search" placeholder={ui.searchPlaceholder} value={query} aria-label={ui.searchLabel} onChange={(e) => setQuery(e.target.value)} />
               <span className="meta">{query.trim() ? (shown.length ? (shown.length === 1 ? ui.matchOne : fill(ui.matchCount, { n: shown.length.toLocaleString("en-US") })) : ui.noMatch) : ""}</span>
             </div>
@@ -158,20 +157,29 @@ export default function YtTranscriptTool({ ui }: Props) {
             <div className="result-bar actions">
               <button type="button" className="btn-secondary" onClick={copy}>{copied ? ui.copied : ui.copy}</button>
               <button type="button" className="btn-secondary" data-shipsite-export="txt" data-tool-download="txt" onClick={() => download(`${fileBase}.txt`, "text/plain;charset=utf-8", text)}>{fill(ui.download, { format: "TXT" })}</button>
-              <button type="button" className="btn-secondary" data-shipsite-export="srt" data-tool-download="srt" onClick={() => download(`${fileBase}.srt`, "application/x-subrip;charset=utf-8", toSrt(data.cues))}>{fill(ui.download, { format: "SRT" })}</button>
-              <button type="button" className="btn-secondary" data-shipsite-export="vtt" data-tool-download="vtt" onClick={() => download(`${fileBase}.vtt`, "text/vtt;charset=utf-8", toVtt(data.cues))}>{fill(ui.download, { format: "VTT" })}</button>
             </div>
           </div>
         ) : null
       }
       options={
-        data && data.tracks.length > 1 ? (
-          <Field label={ui.trackLabel} htmlFor="track">
-            <select id="track" value={trackIndex} onChange={(e) => { const i = Number(e.target.value); setTrackIndex(i); run(url, i); }}>
-              {data.tracks.map((t, i) => <option key={i} value={i}>{trackName(t)}</option>)}
-            </select>
-          </Field>
-        ) : <p className="meta">{data ? trackName(data.track) : ui.trackLabel}</p>
+        data ? (
+          <Fields>
+            {data.tracks.length > 1 ? (
+              <Field label={ui.trackLabel} htmlFor="track">
+                <select id="track" value={trackIndex} onChange={(e) => { const i = Number(e.target.value); setTrackIndex(i); run(url, i); }}>
+                  {data.tracks.map((t, i) => <option key={i} value={i}>{trackName(t)}</option>)}
+                </select>
+              </Field>
+            ) : <p className="meta">{ui.trackLabel}: {trackName(data.track)}</p>}
+            <Field label={ui.timestamps} htmlFor="timestamps">
+              <label className="check"><input id="timestamps" type="checkbox" checked={timestamps} onChange={(e) => setTimestamps(e.target.checked)} /> {ui.timestamps}</label>
+            </Field>
+            <div className="result-bar actions">
+              <button type="button" className="btn-secondary" data-shipsite-export="srt" data-tool-download="srt" onClick={() => download(`${fileBase}.srt`, "application/x-subrip;charset=utf-8", toSrt(data.cues))}>{fill(ui.download, { format: "SRT" })}</button>
+              <button type="button" className="btn-secondary" data-shipsite-export="vtt" data-tool-download="vtt" onClick={() => download(`${fileBase}.vtt`, "text/vtt;charset=utf-8", toVtt(data.cues))}>{fill(ui.download, { format: "VTT" })}</button>
+            </div>
+          </Fields>
+        ) : null
       }
       optionsLabel={ui.moreOptions}
     />
