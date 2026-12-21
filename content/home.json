@@ -26,7 +26,7 @@
         },
         {
           "title": "Read and search it",
-          "body": "The transcript arrives as cue lines — a timestamp and its sentence. Search narrows the list as you type and counts the matches; the Timestamps switch hides the times."
+          "body": "Search narrows the list as you type and counts the matches; the Timestamps switch hides the times."
         }
       ]
     },
@@ -57,7 +57,7 @@
     {
       "id": "closing",
       "title": "Read instead of watch",
-      "body": "Reading beats watching when you need a quote, a fact or the exact minute it was said. Paste your link above, press Get transcript, and read. For the other ways to get one — on your phone, in YouTube Studio, or when a video has no captions — see [How to get a YouTube transcript](/how-to-get-youtube-transcript/)."
+      "body": "Reading beats watching when you need a quote, a fact or the exact minute it was said. Paste your link above, press Get transcript, and read."
     }
   ],
   "faq": [

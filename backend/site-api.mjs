@@ -37,11 +37,12 @@ async function events(request, env, ctx) {
   const name = String(body?.name ?? ""), path = String(body?.path ?? "").slice(0, 200), props = body?.props && typeof body.props === "object" ? { ...body.props } : {};
   if (!/^[a-z][a-z0-9_]{0,47}$/i.test(name)) return json(400, { error: "invalid" });
   if (probe) props.probe = 1;
-  delete props.sid; delete props.attempt_id; // aggregate only: no identifiers are kept
+  const sid = String(body?.sid ?? "").slice(0, 64);
+  delete props.sid; delete props.attempt_id; // identifiers stay out of props; the visit id goes in its own column
   if (!env.DB) return json(202, { ok: true });
   // A public visitor cannot write the server's own funnel events.
   if (/^(purchase|refund|paid_task|checkout_started|checkout_completed|trial_task)$/.test(name)) return json(202, { ok: true });
-  ctx.waitUntil(env.DB.prepare("INSERT INTO shipsite_events (id,name,path,props,created_at) VALUES (?,?,?,?,?)").bind(rid("ev"), name, path, JSON.stringify(props), now()).run().catch(() => null));
+  ctx.waitUntil(env.DB.prepare("INSERT INTO shipsite_events (id,name,path,props,occurred_at,sid,created_at) VALUES (?,?,?,?,?,?,?)").bind(`evt_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`, name, path, JSON.stringify(props), now(), sid || null, now()).run().catch(() => null));
   return json(202, { ok: true });
 }
 
