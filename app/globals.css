@@ -77,6 +77,10 @@ select{width:100%;min-height:48px;background-image:linear-gradient(45deg,transpa
 .button-primary{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:700;font-size:18px;min-height:52px;padding:8px 24px;border:2px solid var(--accent);border-radius:10px;background:var(--accent);color:#fff;cursor:pointer;text-decoration:none}
 .button-primary:hover{background:var(--secondary);border-color:var(--secondary)}
 .button-primary:active{background:#7d241b;border-color:#7d241b;transform:translateY(1px)}
+/* the kit fills plan actions with inline-size:100%; content-box sizing adds this
+   button's own padding and border on top of that width and pushes it past the
+   card edge on phone widths — stretch to the container instead */
+.ss-plan-action > :where(a, button){inline-size:auto;align-self:stretch}
 .button-primary:focus-visible,.btn-secondary:focus-visible,.link-button:focus-visible{outline:3px solid var(--secondary);outline-offset:2px}
 .contact-form{display:grid;gap:16px;max-width:640px;padding:24px;background:var(--surface);border-radius:var(--radius);grid-column:content}
 .contact-form label{font-weight:600}

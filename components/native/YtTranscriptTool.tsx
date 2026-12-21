@@ -161,6 +161,9 @@ export default function YtTranscriptTool({ ui }: Props) {
               <button type="button" className="btn-secondary" data-shipsite-export="srt" data-tool-download="srt" onClick={() => download(`${fileBase}.srt`, "application/x-subrip;charset=utf-8", toSrt(data.cues))}>{fill(ui.download, { format: "SRT" })}</button>
               <button type="button" className="btn-secondary" data-shipsite-export="vtt" data-tool-download="vtt" onClick={() => download(`${fileBase}.vtt`, "text/vtt;charset=utf-8", toVtt(data.cues))}>{fill(ui.download, { format: "VTT" })}</button>
             </div>
+            <p className="meta" data-shipsite-review-prompt>
+              Did this transcript do what you needed? <a href="/contact/">Tell us what to improve</a> — every report makes the next transcript better.
+            </p>
           </div>
         ) : null
       }

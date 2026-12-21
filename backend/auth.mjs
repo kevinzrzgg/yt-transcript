@@ -44,7 +44,7 @@ function sessionToken(request) {
   return match ? decodeURIComponent(match[1]) : null;
 }
 
-async function readSession(request, env) {
+export async function readSession(request, env) {
   const token = sessionToken(request);
   if (!token || !env.DB) return null;
   const row = await env.DB.prepare("SELECT id, user_sub, user_email, expires_at FROM shipsite_sessions WHERE token_hash = ?")
