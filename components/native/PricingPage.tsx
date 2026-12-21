@@ -30,6 +30,7 @@ export default function PricingPage({ config, content }: { config: SiteConfig; c
               terms={<RichText text={it.body} />} />
           ))}
         </Plans>
+        <p style={{ marginTop: "12px" }}>Already subscribed? <a href="/api/pay/portal" data-shipsite-billing-portal="true">Manage or cancel your subscription</a>.</p>
         <p className="ss-small">{ui.salesPausedNote}</p>
       </Section>
       {rest.map((s: any) => <SectionBlocks key={s.id} section={s} />)}

@@ -2,10 +2,13 @@
 // the plan declares. Google sign-in runs on the owner's own client
 // (GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET, backend/auth.mjs) and turns on
 // the moment those secrets are on the Worker. Selling is not connected yet:
-// those routes answer 503 not_connected and no page links to them, so a
-// visitor never meets raw JSON.
+// those routes answer 503 not_connected, so a visitor never meets raw JSON —
+// except the billing portal (backend/pay.mjs), which the pricing page links
+// and which hands subscribers to the hosted portal and everyone else to the
+// contact page.
 import { handleTranscript } from "./transcript.mjs";
 import { authConfig, authRoute } from "./auth.mjs";
+import { payPortal } from "./pay.mjs";
 
 const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
 const rid = (p) => `${p}_${crypto.randomUUID().replace(/-/g, "").slice(0, 24)}`;
@@ -63,6 +66,7 @@ export async function apiRoute(request, env, ctx) {
   if (pathname.startsWith("/api/auth/")) return authRoute(request, env, ctx);
   if (pathname === "/api/pay/status") return json(200, { keysBound: false, ready: false, mode: "setup" });
   if (pathname === "/api/pay/plan") return json(200, { tier: "free", videos_per_month: 300, videos_remaining: null, transcription_minutes_per_month: 0, transcription_minutes_remaining: 0, playlists_per_month: 0, renews_at: null });
+  if (pathname === "/api/pay/portal") return payPortal(request, env, ctx);
   if (pathname.startsWith("/api/pay/")) return json(503, { error: "not_connected", message: "Plans are not connected on this site yet." });
   return json(404, { error: "not_found" });
 }
