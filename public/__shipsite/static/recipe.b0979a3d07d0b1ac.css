@@ -5,7 +5,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 button.ss-primary{font:inherit;font-weight:600;min-height:52px;padding:10px 24px;border:2px solid var(--accent);border-radius:10px;background:var(--accent);color:var(--on-accent);cursor:pointer}
 button.ss-primary:hover{background:#7a231b;border-color:#7a231b}
 button.ss-primary:active{background:#5e1a14;border-color:#5e1a14;transform:translateY(1px)}
-button.ss-primary[aria-disabled=true]{background:#c9948e;border-color:#c9948e;color:var(--text);opacity:1}
+button.ss-primary:where(:disabled,[aria-disabled=true]){background:#c9948e;border-color:#c9948e;color:var(--text);opacity:1}
 .btn-secondary{font:inherit;font-weight:600;min-height:48px;padding:8px 16px;border:2px solid var(--secondary);border-radius:10px;background:var(--surface);color:var(--secondary);cursor:pointer}
 .btn-secondary:hover{background:var(--surface-alt)}
 .btn-secondary:active{border-color:var(--accent);color:var(--accent)}

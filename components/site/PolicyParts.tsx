@@ -82,11 +82,12 @@ export function UpdatedLine({ content }: { content: PageContent }) {
 
 import { Cards, Points, Section } from "../Layout";
 
-/** One content section as the kit draws it: cards, numbered steps or a table, then its paragraph. */
+/** One content section as the kit draws it: its paragraph first, then cards, numbered steps or a table. */
 export function SectionBlocks({ section }: { section: any }) {
   const s = section;
   return (
     <Section id={s.id} title={s.title}>
+      {s.body ? <SectionBody body={s.body} /> : null}
       {s.table ? <DataTable table={s.table} /> : null}
       {s.steps ? <Points ordered items={s.steps} /> : null}
       {s.items ? <Cards>{s.items.map((it: any) => (
@@ -95,7 +96,6 @@ export function SectionBlocks({ section }: { section: any }) {
           <SectionBody body={it.body} />
         </article>
       ))}</Cards> : null}
-      {s.body ? <SectionBody body={s.body} /> : null}
     </Section>
   );
 }
