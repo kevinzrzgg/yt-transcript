@@ -305,7 +305,7 @@ export async function payWebhook(request, env, ctx) {
     const refunded = Number(data.amount ?? data.refundAmount ?? NaN);
     await env.DB.batch([
       env.DB.prepare("UPDATE shipsite_pay_orders SET status = 'refunded' WHERE ref = ?").bind(order.ref),
-      env.DB.prepare("UPDATE shipsite_entitlements SET status = 'refunded', updated_at = ? WHERE waffo_order_id = ?").bind(now, orderId || order.waffo_order_id ?? ""),
+      env.DB.prepare("UPDATE shipsite_entitlements SET status = 'refunded', updated_at = ? WHERE waffo_order_id = ?").bind(now, orderId || (order.waffo_order_id ?? "")),
       env.DB.prepare("INSERT INTO shipsite_events (id,name,path,props,occurred_at,sid,created_at) VALUES (?,?,?,?,?,?,?)")
         .bind(`evt_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`, "refund", "/pricing/", JSON.stringify({
           order_id: digestOf(orderId || order.ref), tier: order.tier_id, provider: "waffo", mode: order.mode,
@@ -316,7 +316,7 @@ export async function payWebhook(request, env, ctx) {
   }
   if (type.includes("cancel") && !type.includes("renewal")) {
     await env.DB.prepare("UPDATE shipsite_entitlements SET status = 'canceled', updated_at = ? WHERE waffo_order_id = ?")
-      .bind(now, orderId || order.waffo_order_id ?? "").run().catch(() => null);
+      .bind(now, orderId || (order.waffo_order_id ?? "")).run().catch(() => null);
     return json(200, { ok: true });
   }
   if (type.includes("complete") || type.includes("succeed") || type.includes("activate") || type.includes("paid") || type.includes("renew")) {
@@ -324,7 +324,7 @@ export async function payWebhook(request, env, ctx) {
       // A renewal or duplicate callback: extend the period, never re-grant.
       const ms = order.period === "year" ? 365 * 864e5 : 31 * 864e5;
       await env.DB.prepare("UPDATE shipsite_entitlements SET status = 'active', period_end = ?, updated_at = ? WHERE waffo_order_id = ? AND period_end < ?")
-        .bind(new Date(now + ms).toISOString(), now, orderId || order.waffo_order_id ?? "", new Date(now).toISOString()).run().catch(() => null);
+        .bind(new Date(now + ms).toISOString(), now, orderId || (order.waffo_order_id ?? ""), new Date(now).toISOString()).run().catch(() => null);
       return json(200, { ok: true });
     }
     const waffoOrderId = orderId || order.ref;
