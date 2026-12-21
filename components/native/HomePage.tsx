@@ -45,6 +45,23 @@ export default function HomePage({ route, content, config }: Props) {
               </div>
             </figure>
           ) : null}
+          {section.id === "formats" ? (
+            <figure className="home-example" aria-label="The takeaway actions a read transcript shows beside its text">
+              <figcaption>
+                Everything the tool shows has its takeaway on the same card — Copy puts the whole transcript on your
+                clipboard, the Timestamps switch decides whether the lines keep their cue times, and the downloads save
+                it as a TXT, SRT or VTT file:
+              </figcaption>
+              <div className="example-cues">
+                <p><time>0:09</time><span>and that's pretty much all there is to say</span></p>
+              </div>
+              <div className="takeaway-actions">
+                <span className="takeaway-chip">Copy</span>
+                <span className="takeaway-chip">Timestamps: on</span>
+                <span className="takeaway-chip">Download TXT · SRT · VTT</span>
+              </div>
+            </figure>
+          ) : null}
           {section.items?.length ? (
             <ul className="home-list">
               {section.items.map((item) => (

@@ -17,6 +17,7 @@ _(none yet)_
 - 2026-12-20 · Yt Transcript 的视觉方向定为「摊开的字幕轨」：淡鼠尾草绿地面、白卡、砖红 cue 时间戳，结果是一列"时间戳 + 一句话"的字幕行；首屏不放视频、不放黄色横幅、不做下载按钮墙。 — why: 竞品一用黄色横幅和弹窗、竞品二用按钮墙、竞品三不给可读文字，都被判为访客读不到文字稿的原因；本站要赢在"文字直接在眼前、带时间戳、能搜"。 (from run_f7dbacff-19c-design)
 
 ## Open issues
+- 2026-12-21 · QA keeps finding: commerce:site-payment-redirect: Preview /api/pay/status reports keysBound=false. Trace worker.mjs and imports to /api/pay/checkout and /api/pay/status. Both must use Waffo with PAYMENT_TEST_MERCHANT_ID  — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_15da1d45-bc6-infra-qa)
 - 2026-12-21 · Google sign-in now authenticates directly with GOOGLE_CLIENT_ID/GOOGLE_CLIENT_SECRET (backend/auth.mjs, openid email profile, state+nonce in D1, sessions in shipsite_accounts/shipsite_sessions), preferring the owner's ow — why: Owner added their own Google client in Studio (2026-12-21); verified on yt-transcript-dev (config google:true, start 302 to accounts.google.com with own client_id+callback, forged state 400, session/me/logout OK); production still runs old code (start 503) unt (from run_417e0683-d03)
 - 2026-12-20 · Yt Transcript 首页草稿的工具卡在空态偏矮（不足页眉以下首屏三分之一）；工程师应让白卡占满首屏并保持空态高度。页脚联系邮箱站长尚未提供。 — why: 2026-12-20 设计渲染显示标题下卡片仅约 200px 高；P38 要求每页页脚有真实邮箱。 (from run_c3adc01b-a41)
 
