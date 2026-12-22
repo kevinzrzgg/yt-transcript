@@ -51,7 +51,13 @@ export function findJson(text, key) {
 }
 
 const trackCacheKey = (videoId) => new Request(`https://www.youtube.com/.track-cache/${videoId}`);
-const TRANSCRIPT_CACHE_TTL_MS = 5 * 60 * 60 * 1000;
+// The caption-track meta is cached for 7 days: it is stable for a published
+// video, and a long TTL keeps a warmed row alive across a YouTube block window.
+// The signed caption URLs inside the meta do expire — when a cue fetch fails on
+// cached meta, handleTranscript drops the row so the next call re-reads fresh
+// tracks instead of serving a dead one for the whole TTL.
+const TRANSCRIPT_CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+const CUES_CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
 export async function loadTracks(videoId, signal, env) {
   // YouTube's answer is intermittent from data-centre addresses and some Cloudflare
@@ -63,7 +69,9 @@ export async function loadTracks(videoId, signal, env) {
       const row = await env.DB.prepare("SELECT meta, created_at FROM transcript_cache WHERE video_id = ?").bind(videoId).first();
       if (row && Date.now() - Number(row.created_at) < TRANSCRIPT_CACHE_TTL_MS) {
         const meta = JSON.parse(row.meta);
-        return meta;
+        // cached: true lets handleTranscript drop this row when its signed caption
+        // URLs stop answering, instead of serving a dead meta for the whole TTL.
+        return { ...meta, cached: true };
       }
     } catch {}
   }
@@ -207,8 +215,27 @@ export async function handleTranscript(request, env, ctx, { limited } = { limite
     const cueUrl = withTrack(track.baseUrl, "json3");
     const cueCache = caches.default;
     const hit = await cueCache.match(cueUrl).catch(() => null);
-    if (hit) cues = (await hit.json()).events || [];
-    else {
+    if (hit) {
+      cues = (await hit.json()).events || [];
+      // Write through: a colo hit must keep the global D1 row warm too, so a
+      // video warmed in one colo answers from D1 everywhere else.
+      if (cues.length && env?.DB) {
+        try {
+          await env.DB.prepare("INSERT INTO transcript_cues (video_id, language, kind, cues, created_at) VALUES (?, ?, ?, ?, ?) ON CONFLICT(video_id, language, kind) DO UPDATE SET cues = excluded.cues, created_at = excluded.created_at")
+            .bind(videoId, track.language, track.kind, JSON.stringify(cues), Date.now()).run();
+        } catch {}
+      }
+    }
+    if (!cues.length && env?.DB) {
+      // caches.default is per colo, and a colo YouTube blocks would miss it on
+      // every call. The D1 row is global, so a warmed video answers everywhere.
+      try {
+        const row = await env.DB.prepare("SELECT cues, created_at FROM transcript_cues WHERE video_id = ? AND language = ? AND kind = ?")
+          .bind(videoId, track.language, track.kind).first();
+        if (row && Date.now() - Number(row.created_at) < CUES_CACHE_TTL_MS) cues = JSON.parse(row.cues);
+      } catch {}
+    }
+    if (!cues.length) {
       const cueFetch = async () => {
         const res = await fetch(cueUrl, { signal: AbortSignal.timeout(12000) });
         if (!res.ok) throw new Error(`http${res.status}`);
@@ -217,9 +244,21 @@ export async function handleTranscript(request, env, ctx, { limited } = { limite
       let events = [];
       for (let i = 0; i < 2 && !events.length; i++) events = await cueFetch().catch(() => []);
       cues = events;
-      if (events.length) await cueCache.put(cueUrl, new Response(JSON.stringify({ events }), {
-        headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=3600" },
-      })).catch(() => {});
+      if (events.length) {
+        await cueCache.put(cueUrl, new Response(JSON.stringify({ events }), {
+          headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=3600" },
+        })).catch(() => {});
+        if (env?.DB) {
+          try {
+            await env.DB.prepare("INSERT INTO transcript_cues (video_id, language, kind, cues, created_at) VALUES (?, ?, ?, ?, ?) ON CONFLICT(video_id, language, kind) DO UPDATE SET cues = excluded.cues, created_at = excluded.created_at")
+              .bind(videoId, track.language, track.kind, JSON.stringify(events), Date.now()).run();
+          } catch {}
+        }
+      } else if (meta.cached && env?.DB) {
+        // The cached track meta's signed caption URLs have expired (or its colo is
+        // blocked): drop the row so the next call re-reads fresh tracks.
+        try { await env.DB.prepare("DELETE FROM transcript_cache WHERE video_id = ?").bind(videoId).run(); } catch {}
+      }
     }
   } catch { cues = []; }
   if (!cues.length) return err(502, "empty_track", "The caption track came back empty. Try another track.", { video_id: videoId, title: meta.title, tracks: meta.tracks.map(({ baseUrl, ...t }) => t) });

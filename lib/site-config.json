@@ -245,6 +245,17 @@
       "navLabel": "Get a transcript",
       "lastModified": "2026-12-20",
       "canonical": "/how-to-get-youtube-transcript/"
+    },
+    {
+      "path": "/download-youtube-transcript/",
+      "contentKey": "download-youtube-transcript",
+      "role": "tool_variant",
+      "title": "Download YouTube Transcript as TXT, SRT or VTT",
+      "description": "Paste a YouTube link and download its transcript as a TXT, SRT or VTT file. Free, no sign-up, no daily limit — keep or drop the timestamps before you download.",
+      "index": true,
+      "navLabel": "Download transcript",
+      "lastModified": "2026-12-22",
+      "canonical": "/download-youtube-transcript/"
     }
   ],
   "nav": [
@@ -255,6 +266,10 @@
     {
       "label": "Get a transcript",
       "href": "/how-to-get-youtube-transcript/"
+    },
+    {
+      "label": "Download transcript",
+      "href": "/download-youtube-transcript/"
     },
     {
       "label": "Pricing",
@@ -1214,6 +1229,10 @@
         {
           "label": "YT Transcript",
           "href": "/"
+        },
+        {
+          "label": "Download transcript",
+          "href": "/download-youtube-transcript/"
         },
         {
           "label": "Pricing",

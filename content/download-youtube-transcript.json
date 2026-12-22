@@ -1,0 +1,108 @@
+{
+  "title": "Download YouTube Transcript as TXT, SRT or VTT",
+  "description": "Paste a YouTube link and download its transcript as a TXT, SRT or VTT file. Free, no sign-up, no daily limit — keep or drop the timestamps before you download.",
+  "h1": "Download a YouTube Transcript as TXT, SRT or VTT",
+  "heroText": "This page is the same free tool you'll find everywhere on this site, set up for the job of taking the transcript away: paste a YouTube link, press Get transcript, then download the file as TXT, SRT or VTT in one click. If you only need to read or copy the transcript, the [tool on the home page](/) shows it in about a second.",
+  "ctas": [
+    {
+      "label": "Download your transcript",
+      "href": "/download-youtube-transcript/#tool",
+      "primary": true
+    },
+    {
+      "label": "See the manual ways on YouTube",
+      "href": "/how-to-get-youtube-transcript/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-to-download",
+      "title": "How the download works",
+      "body": "The tool on this page is preset for downloading, so there is nothing to configure before your first file. The whole job is three steps.",
+      "items": [
+        {
+          "title": "Paste the YouTube link",
+          "body": "Drop the video's link into the box above. Whatever form you copied — a full watch URL, a youtu.be short link or the video ID — goes in as-is."
+        },
+        {
+          "title": "Press Get transcript",
+          "body": "The transcript appears on the page, laid out the same way it will read in your file. Check it's the right video and the right wording before you take it away."
+        },
+        {
+          "title": "Download as TXT, SRT or VTT",
+          "body": "Three download buttons sit under the transcript, one per format. Each one is a single click and hands you the file — no extra screens, no re-entering the link."
+        }
+      ]
+    },
+    {
+      "id": "sample-output",
+      "title": "What comes out of each download",
+      "body": "The differences between the three formats are easiest to see than to describe. Here is the same moment from a transcript as each download returns it.",
+      "items": [
+        {
+          "title": "TXT — plain text of the whole transcript",
+          "body": "With the Timestamps switch on, the lines come with their markers:\n\n0:12 So today we're going to look at why margins slip in the second quarter.\n0:19 The short version is that shipping costs don't scale the way people assume.\n0:26 And once you see the numbers, the fix is fairly obvious.\n\nWith the switch off, the same download is one clean block of prose with the markers gone — the same text the home page's without-timestamps copy gives."
+        },
+        {
+          "title": "SRT — numbered cues with timed ranges",
+          "body": "1\n00:00:12,000 --> 00:00:19,000\nSo today we're going to look at why margins slip in the second quarter.\n\n2\n00:00:19,000 --> 00:00:26,000\nThe short version is that shipping costs don't scale the way people assume.\n\nEach caption line becomes a numbered cue with its start and end time, in the structure subtitle files use."
+        },
+        {
+          "title": "VTT — the same timed cues, web format",
+          "body": "WEBVTT\n\n00:00:12.000 --> 00:00:19.000\nSo today we're going to look at why margins slip in the second quarter.\n\n00:00:19.000 --> 00:00:26.000\nThe short version is that shipping costs don't scale the way people assume.\n\nSame timed structure as the SRT, written the way web video players expect it, with the WEBVTT header at the top."
+        }
+      ]
+    },
+    {
+      "id": "timestamps-switch",
+      "title": "Keep or drop the timestamps",
+      "body": "The Timestamps switch above the download buttons decides what your file contains: leave it on and the timestamps travel with the download, turn it off and the file is clean prose. The downloaded file follows the switch — every format, every time."
+    },
+    {
+      "id": "links-and-tracks",
+      "title": "The links it accepts, and picking a caption track",
+      "body": "Two things are worth knowing before you paste, and both are handled in the tool itself.",
+      "items": [
+        {
+          "title": "Every link form YouTube produces",
+          "body": "The tool takes a full youtube.com/watch?v=… URL, a youtu.be short link, and a bare video ID pasted on its own — so whatever the app or share sheet handed you will work without trimming it down."
+        },
+        {
+          "title": "The Caption track select",
+          "body": "When a video carries more than one caption track — several languages, or manual and auto-generated versions of the same one — the Caption track select appears before you download. Pick the track you want; the file is built from the one you chose."
+        }
+      ]
+    },
+    {
+      "id": "how-it-handles-your-link",
+      "title": "What happens to your link",
+      "body": "There is no sign-up anywhere in this flow and no daily limit — the twentieth download of the day works exactly like the first. The file itself is generated in your browser: only the link travels to the server, which reads the caption track for that one request and nothing else."
+    },
+    {
+      "id": "which-format",
+      "title": "Which format for which job",
+      "body": "Pick by where the file is going. **TXT** is the format for notes and for pasting into an AI assistant — plain text, no cue structure in the way. **SRT and VTT** are subtitle files, for putting captions onto a video or loading them into a player that reads timed cues.\n\nIf you would rather take the transcript straight from YouTube itself, [how to get a YouTube transcript](/how-to-get-youtube-transcript/) walks through the built-in panel and the mobile workaround."
+    },
+    {
+      "id": "download-yours",
+      "title": "Download your transcript",
+      "body": "Your link, one press of Get transcript, and the file is yours — TXT for the notes, SRT or VTT for the subtitles. The tool is at the top of this page, ready when you are.",
+      "items": [
+        {
+          "title": "Go download it",
+          "body": "Scroll to the tool above, paste your link, and press Download TXT — or SRT, or VTT, whichever the job needs."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What if the video has no captions?",
+      "answer": "The download is built from the video's caption track, so a video with no captions — the language is unsupported, or the audio defeated the recognition — has no transcript to download. No tool can make a file from a track that doesn't exist."
+    },
+    {
+      "question": "Does this work for private or unlisted videos?",
+      "answer": "No. The tool reads the caption tracks of public videos only, and it never bypasses sign-in, age or region restrictions."
+    }
+  ]
+}
