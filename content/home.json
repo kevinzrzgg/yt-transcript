@@ -18,11 +18,13 @@
       "steps": [
         {
           "title": "Paste the video link",
-          "body": "A youtube.com/watch address, a youtu.be short link or the bare video ID — paste any of them in and press Get transcript. The words usually arrive in about a second."
+          "body": "A youtube.com/watch address, a youtu.be short link or the bare video ID — paste any of them in and press Get transcript.",
+          "detail": "The words usually arrive in about a second."
         },
         {
           "title": "Pick the caption track",
-          "body": "YouTube's own captions for that video come back. More than one language? The Caption track select lists every one; switching re-renders the transcript for the track you picked."
+          "body": "YouTube's own captions for that video come back.",
+          "detail": "More than one language? The Caption track select lists every one; switching re-renders the transcript for the track you picked."
         },
         {
           "title": "Read and search it",

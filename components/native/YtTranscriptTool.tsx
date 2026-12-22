@@ -135,7 +135,7 @@ export default function YtTranscriptTool({ ui }: Props) {
       }
       result={
         data ? (
-          <div className="result" ref={resultRef} data-tool-output>
+          <div className="result" ref={resultRef} data-tool-output data-state={data ? "success" : state}>
             <div className="result-bar">
               <h2 className="title">{data.title || "Transcript"}</h2>
               <span className="meta">{fmtMinutes(data.duration_seconds)} · {data.cues.length === 1 ? ui.cueOne : fill(ui.cueCount, { n: data.cues.length.toLocaleString("en-US") })} · {trackName(data.track)}</span>

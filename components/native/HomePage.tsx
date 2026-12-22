@@ -26,7 +26,7 @@ export default function HomePage({ route, content, config }: Props) {
               {section.steps.map((step) => (
                 <li key={step.title}>
                   <b>{step.title}</b>
-                  <div className="home-step-body"><RichText text={step.body} /></div>
+                  <div className="home-step-body"><RichText text={step.body} />{step.detail ? <p className="home-step-detail">{step.detail}</p> : null}</div>
                 </li>
               ))}
             </ol>
