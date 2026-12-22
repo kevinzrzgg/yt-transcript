@@ -205,14 +205,46 @@ export async function payRestore(request, env) {
 // amount before the visitor is redirected. The Pro intro is the first-period
 // coupon, restricted to a customer's first purchase on the platform.
 const GUEST_COOKIE = "yt_guest";
+
+// Funnel instrumentation (buy → checkout open → payment): the checkout step
+// names are funnel events, which the public events endpoint refuses from the
+// client, so the Worker records them here where they cannot be skipped.
+function refPathOf(request) {
+  try {
+    const ref = request.headers.get("referer");
+    if (!ref) return "/pricing/";
+    return new URL(ref, request.url).pathname || "/pricing/";
+  }
+  catch { return "/pricing/"; }
+}
+function trackCheckout(env, ctx, name, path, props) {
+  if (!env?.DB || !ctx) return;
+  const now = Date.now();
+  ctx.waitUntil(env.DB
+    .prepare("INSERT INTO shipsite_events (id,name,path,props,occurred_at,sid,created_at) VALUES (?,?,?,?,?,?,?)")
+    .bind(`evt_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`, name, path, JSON.stringify(props), now, null, now)
+    .run()
+    .catch(() => null));
+}
+
 export async function payCheckout(request, env, ctx) {
   const url = new URL(request.url);
-  const tier = TIERS[String(url.searchParams.get("plan") ?? "")];
-  if (!tier) return json(400, { error: "invalid_plan" });
+  const planId = String(url.searchParams.get("plan") ?? "");
+  const tier = TIERS[planId];
+  if (!tier) {
+    trackCheckout(env, ctx, "checkout_error", refPathOf(request), { reason: "invalid_plan", plan: planId });
+    return json(400, { error: "invalid_plan" });
+  }
   const site = storeOf(env);
-  if (!site || !waffoCredentials(env)) return json(503, { error: "not_connected", message: "Plans are not connected on this site yet." });
+  if (!site || !waffoCredentials(env)) {
+    trackCheckout(env, ctx, "checkout_error", refPathOf(request), { reason: "not_connected", plan: planId });
+    return json(503, { error: "not_connected", message: "Plans are not connected on this site yet." });
+  }
   const productId = productOf(env, tier);
-  if (!productId) return json(503, { error: "not_connected", message: "Plans are not connected on this site yet." });
+  if (!productId) {
+    trackCheckout(env, ctx, "checkout_error", refPathOf(request), { reason: "not_connected", plan: planId });
+    return json(503, { error: "not_connected", message: "Plans are not connected on this site yet." });
+  }
   const coupon = tier.couponVar && typeof env[tier.couponVar] === "string" && env[tier.couponVar].startsWith("CPN_") ? env[tier.couponVar] : null;
 
   const session = await sessionOf(request, env).catch(() => null);
@@ -232,7 +264,19 @@ export async function payCheckout(request, env, ctx) {
     if (value) metadata[`shipsite_${key}`] = value.slice(0, 120);
   }
 
-  let checkoutUrl = null, sessionId = null;
+  // No database means the order cannot be bound to the buyer or guest session
+  // before the redirect, so an anonymous checkout could never be restored or
+  // granted: count the login-required attempt and hand browsers to sign-in,
+  // scripts a 401 (the funnel's checkout_login_required step).
+  if (!env.DB && !session) {
+    trackCheckout(env, ctx, "checkout_login_required", refPathOf(request), { plan: planId, mode: metadata.shipsite_mode, reason: "order_unbound" });
+    if ((request.headers.get("Accept") ?? "").includes("text/html")) {
+      return redirect(`${base}/login/?next=${encodeURIComponent(`/api/pay/checkout?plan=${encodeURIComponent(planId)}`)}`);
+    }
+    return json(401, { error: "sign_in_required" });
+  }
+
+  let checkoutUrl = null, sessionId = null, providerFailed = false;
   try {
     const answer = await waffo(env, "/v1/actions/checkout/create-session", {
       productId,
@@ -244,10 +288,21 @@ export async function payCheckout(request, env, ctx) {
     });
     checkoutUrl = answer?.checkoutUrl ?? answer?.url ?? null;
     sessionId = answer?.sessionId ?? null;
-  } catch { /* falls through to the not-connected answer */ }
+  } catch (err) {
+    providerFailed = err instanceof Error && err.message !== "fetch failed";
+  }
   if (typeof checkoutUrl !== "string" || !/^https:\/\//i.test(checkoutUrl)) {
+    trackCheckout(env, ctx, "checkout_error", refPathOf(request), { plan: planId, mode: metadata.shipsite_mode, reason: providerFailed ? "provider_error" : "not_connected" });
     return json(503, { error: "not_connected", message: "Plans are not connected on this site yet." });
   }
+
+  // Funnel: the hosted checkout page opened — the step between the buy CTA and
+  // the payment itself. Same order_id digest as checkout_started, so the steps
+  // join; refPathOf says which page the visitor bought from.
+  trackCheckout(env, ctx, "checkout_open", refPathOf(request), {
+    order_id: digestOf(sessionId ?? checkoutUrl), tier: planId, period: tier.period,
+    provider: "waffo", mode: metadata.shipsite_mode, amount_usd: Number(tier.amount), intro: Boolean(tier.intro),
+  });
 
   if (env.DB) {
     await ctx.waitUntil(env.DB
