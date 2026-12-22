@@ -2,7 +2,7 @@
   "title": "Yt Transcript – Free YouTube Transcript with Timestamps",
   "description": "Paste a YouTube link and read its transcript with timestamps. Free, no sign-up, no daily count. Copy the text or download it as TXT, SRT or VTT.",
   "h1": "Yt Transcript",
-  "heroText": "Yt Transcript turns a YouTube link into text in about a second: the video's caption track opens as timestamped paragraphs you can read and copy. It is free, needs no sign-in and has no daily count. The steps below show how to get a YouTube transcript.",
+  "heroText": "A free YouTube transcript generator: paste a link and read its caption track as timestamped text in about 1–3 seconds. Switch caption tracks, then copy or download TXT, SRT or VTT — no sign-in, no daily count.",
   "ctas": [
     {
       "label": "Get my transcript",
@@ -13,8 +13,8 @@
   "sections": [
     {
       "id": "how-it-works",
-      "title": "How it works",
-      "body": "One link, three steps, and the words are on the screen — no account, no extension, no upload.",
+      "title": "From link to transcript: how the generator works",
+      "body": "One link, three steps, and the words are on the screen: this yt transcript generator needs no account, no extension, no upload.",
       "steps": [
         {
           "title": "Paste the video link",
@@ -33,28 +33,38 @@
       ]
     },
     {
-      "id": "formats",
-      "title": "Ways to take it with you",
-      "body": "Everything the tool shows has a takeaway beside it: Copy puts the whole transcript on your clipboard, the Timestamps switch decides whether the lines keep their cue times, and the download buttons save it as a TXT, SRT or VTT file. For the other routes — on your phone, through YouTube Studio, or when a video has no captions — see [How to get a YouTube transcript](/how-to-get-youtube-transcript/)."
+      "id": "caption-track",
+      "title": "It reads the video's own caption track — nothing is invented",
+      "body": "What comes back is the caption track YouTube already holds for that video, word for word — the tool does not transcribe, guess or smooth anything over. The timestamps ride on each line because they come from the track's own cue times, so a quote carries the exact minute it was said. When a video has more than one track — an automatic one and the creator's manually uploaded file — the Caption track select switches between them, and the manual one usually reads better.\n\nOnly the link travels: the server reads the caption track for that one request. No video or audio is fetched or kept, and nothing is stored once you leave."
     },
     {
-      "id": "limitations",
-      "title": "What free leaves out",
-      "body": "Free reads the captions a video already has, one link at a time. The paid plans start where that ends.",
+      "id": "no-captions",
+      "title": "When a video has no captions",
+      "body": "The tool never invents a fallback: if a video has no caption track at all, it says so in plain words instead of showing an empty screen. That is the one gap this transcript generator cannot close by reading captions, because there is nothing written to read — cloud transcription on the [paid plans](/pricing/) covers it, turning speech into text by the minute. Free reads one link at a time; playlists and whole channels belong to the plans too. For the manual routes — on your phone, through YouTube Studio — see [How to get a YouTube transcript](/how-to-get-youtube-transcript/)."
+    },
+    {
+      "id": "who-uses",
+      "title": "Who uses it: students, creators, researchers",
+      "body": "Anyone who needs the words of a video rather than the video itself — and for all three, the free tool is enough: paste the link and read.",
       "items": [
         {
-          "title": "One video at a time",
-          "body": "Free takes a single link per go. Playlists and whole channels belong to the [paid plans](/pricing/)."
+          "title": "Students",
+          "body": "Pull exact quotes from a lecture into your notes, with the timestamp to find it again, and search a two-hour recording for the one definition you missed."
         },
         {
-          "title": "Videos with no captions",
-          "body": "The tool says so in plain words and points to the plans whose cloud transcription turns speech into text by minutes."
+          "title": "Creators",
+          "body": "Check the captions on your own uploads, turn a spoken script into show notes or a blog post, and hand your editor an SRT that matches the cut."
         },
         {
-          "title": "Where the work runs",
-          "body": "Only the link travels: the server reads the caption track for that one request. No video or audio is fetched or kept."
+          "title": "Researchers",
+          "body": "Cite what was said and when: a timestamped transcript turns a video into a searchable, quotable source you can reference line by line."
         }
       ]
+    },
+    {
+      "id": "formats",
+      "title": "After it generates: copy, or download TXT, SRT, VTT",
+      "body": "Everything the tool shows has a takeaway beside it: Copy puts the whole transcript on your clipboard, the Timestamps switch decides whether the lines keep their cue times, and the download buttons save it as a TXT, SRT or VTT file. When you want the file itself, see how to [download youtube transcript](/download-youtube-transcript/) — the three formats explained with examples, from the same tool. For the other routes — on your phone, through YouTube Studio, or when a video has no captions — see [How to get a YouTube transcript](/how-to-get-youtube-transcript/)."
     },
     {
       "id": "closing",
