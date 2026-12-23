@@ -21,6 +21,29 @@
       "body": "Every video that has captions carries one or more caption tracks — a timed list of short text lines that YouTube plays over the video. A transcript is that same track laid out as continuous text you can read, search, copy and keep. Nothing is transcribed from scratch: you are taking the captions YouTube already has and making them portable.\n\nThere are four routes to it. The fastest is to paste the video's link into the [free tool](/) on the home page — no account, and the transcript is ready to copy or download in a few seconds. The other three are manual: the transcript panel on the YouTube desktop site, a workaround on mobile, and understanding what auto-generated captions can and cannot give you. Each is covered in turn below, with its limits stated plainly, so you can pick the right one for your video."
     },
     {
+      "id": "free",
+      "title": "How to Get a YouTube Transcript for Free",
+      "body": "The fastest free route is the [free tool](/) on this site's home page. It reads the video's own caption track, the same text YouTube's transcript panel shows, and lays it out as readable, searchable lines — with no account to create, no trial to start and no per-video limit. Four steps, under a minute:",
+      "steps": [
+        {
+          "title": "Copy the video's link",
+          "body": "In the YouTube app, tap Share, then Copy link. In a desktop browser, copy the URL from the address bar. Shorts links and a bare video ID work the same way."
+        },
+        {
+          "title": "Paste it into the free tool",
+          "body": "Open the [free tool](/) on the home page and paste the link. A full youtube.com/watch?v=… URL, a youtu.be short link and a bare video ID all go in as-is."
+        },
+        {
+          "title": "Read the transcript",
+          "body": "The caption track comes back laid out as timestamped lines. If the video has more than one track, pick the one you want first; type in the search box to jump to any word or phrase."
+        },
+        {
+          "title": "Copy it or download a file",
+          "body": "Copy the text with or without timestamps, or save a TXT, SRT or VTT file. The [download youtube transcript](/download-youtube-transcript/) guide explains which format suits notes, subtitles or an AI assistant."
+        }
+      ]
+    },
+    {
       "id": "desktop-panel",
       "title": "Method 1: the built-in transcript panel on desktop",
       "body": "YouTube's own panel is the quickest manual way when you are at a computer. It opens the caption track alongside the video, and from there you can select the text and copy it.",
@@ -122,6 +145,10 @@
     }
   ],
   "faq": [
+    {
+      "question": "How do I get a transcript of a YouTube video?",
+      "answer": "The quickest free way is to paste the video's link into the [free tool](/) on the home page: it reads the video's own caption track and returns it as timestamped text you can copy or [download as a TXT, SRT or VTT file](/download-youtube-transcript/). On a desktop browser you can also do it without leaving YouTube: open the video, expand the description and click Show transcript. If the video has no caption track, there is nothing written to read on either path — see the troubleshooting section below."
+    },
     {
       "question": "Do Shorts links work too?",
       "answer": "Yes. A Shorts link is read the same way as a regular watch link — paste it into the tool and the transcript comes back the same."
