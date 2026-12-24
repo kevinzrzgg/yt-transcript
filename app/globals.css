@@ -58,6 +58,9 @@ main{display:block}
 .cue.hit{border-left:4px solid var(--accent);background:var(--surface-alt)}
 .cue span{white-space:pre-wrap;overflow-wrap:anywhere}
 .btn-secondary{font:inherit;font-weight:600;min-height:48px;padding:8px 16px;border:2px solid var(--secondary);border-radius:10px;background:var(--surface);color:var(--secondary);cursor:pointer}
+/* one secondary look site-wide: the kit's transparent .ss-secondary chip takes the
+   same outline style as .btn-secondary (globals loads after frame.css, so this wins) */
+.ss-secondary{background:var(--surface);border:2px solid var(--secondary);border-radius:10px;color:var(--secondary);font-weight:600;min-height:48px;padding:8px 16px}
 .btn-secondary:hover{background:var(--surface-alt);border-color:var(--accent);color:var(--accent)}
 .btn-secondary:active{background:var(--surface-alt);transform:translateY(1px)}
 .link-button{font:inherit;font-weight:600;background:none;border:0;padding:4px 6px;color:var(--accent);text-decoration:underline;cursor:pointer;min-height:36px}
@@ -78,6 +81,9 @@ select{width:100%;min-height:48px;background-image:linear-gradient(45deg,transpa
 .policy-index{display:flex;flex-wrap:wrap;gap:8px 20px;padding-block:16px;grid-column:content}
 .policy-index a{color:var(--secondary);text-decoration:underline;text-underline-offset:3px;min-height:24px;display:inline-block}
 .policy-index a:hover{color:var(--accent)}
+/* kit buttons stretch inside flex actions/CTA rows: keep padding+border inside
+   the stretched width so they never push past the viewport */
+.button-primary,.btn-secondary,.link-button{box-sizing:border-box}
 .button-primary{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:700;font-size:18px;min-height:52px;padding:8px 24px;border:2px solid var(--accent);border-radius:10px;background:var(--accent);color:#fff;cursor:pointer;text-decoration:none}
 .button-primary:hover{background:var(--secondary);border-color:var(--secondary)}
 .button-primary:active{background:#7d241b;border-color:#7d241b;transform:translateY(1px)}
