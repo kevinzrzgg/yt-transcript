@@ -47,10 +47,11 @@ function download(name: string, mime: string, text: string) {
 
 const SAMPLE_URL = "https://www.youtube.com/watch?v=jNQXAC9IVRw";
 
-// The public example plays a canned transcript ("Me at the zoo", YouTube's
-// first video) instead of a network call, so the sample always shows a
-// verifiable result even when YouTube's answer is intermittent. The
-// customer's own Get transcript run keeps the live fetch.
+// The public example ("Me at the zoo", YouTube's first video) plays a canned
+// transcript instead of a network call. It is on screen from the first paint:
+// a working, verifiable result sits below the empty customer input before any
+// interaction, and "Try an example video" reloads it. The customer's own Get
+// transcript run keeps the live fetch.
 const SAMPLE_TRANSCRIPT: Transcript = {
   video_id: "jNQXAC9IVRw",
   title: "Me at the zoo",
@@ -66,14 +67,14 @@ const SAMPLE_TRANSCRIPT: Transcript = {
 
 export default function YtTranscriptTool({ ui }: Props) {
   const [url, setUrl] = useState("");
-  const [state, setState] = useState<"idle" | "working" | "success" | "error">("idle");
+  const [state, setState] = useState<"idle" | "working" | "success" | "error">("success");
   const [error, setError] = useState<string | null>(null);
-  const [data, setData] = useState<Transcript | null>(null);
+  const [data, setData] = useState<Transcript | null>(SAMPLE_TRANSCRIPT);
   const [trackIndex, setTrackIndex] = useState(0);
   const [query, setQuery] = useState("");
   const [timestamps, setTimestamps] = useState(true);
   const [copied, setCopied] = useState(false);
-  const [isSample, setIsSample] = useState(false);
+  const [isSample, setIsSample] = useState(true);
   const resultRef = useRef<HTMLDivElement>(null);
   const live = useRef(false);
 
@@ -159,9 +160,6 @@ export default function YtTranscriptTool({ ui }: Props) {
             <PrimaryAction data-jtbd-action="transcript" onClick={() => { if (ready) run(url); else document.getElementById("url")?.focus(); }}>
               {state === "working" ? ui.working : ui.go}
             </PrimaryAction>
-            <span data-product-demo="public-sample">
-              <button type="button" className="link-button" data-demo-sample data-shipsite-sample onClick={loadSample}>Try an example video</button>
-            </span>
           </Field>
           {state === "error" ? (
             <p className="tool-error" role="alert">
@@ -177,13 +175,16 @@ export default function YtTranscriptTool({ ui }: Props) {
               <div className="bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={50}><i /></div>
             </div>
           ) : null}
+          <p className="meta" data-product-demo="public-sample">
+            <button type="button" className="link-button" data-demo-sample data-shipsite-sample onClick={loadSample}>Try an example video</button>
+          </p>
         </Fields>
       }
       result={
         data ? (
           <div className="result" ref={resultRef} data-tool-output data-state={data ? "success" : state} data-demo-result={isSample ? "" : undefined}>
             <div className="result-bar">
-              <h2 className="title">{data.title || "Transcript"}</h2>
+              <h2 className="title">{data.title || "Transcript"}{isSample ? <span className="meta"> · example</span> : null}</h2>
               <span className="meta">{fmtMinutes(data.duration_seconds)} · {data.cues.length === 1 ? ui.cueOne : fill(ui.cueCount, { n: data.cues.length.toLocaleString("en-US") })} · {trackName(data.track)}</span>
               <input type="search" placeholder={ui.searchPlaceholder} value={query} aria-label={ui.searchLabel} onChange={(e) => setQuery(e.target.value)} />
               <span className="meta">{query.trim() ? (shown.length ? (shown.length === 1 ? ui.matchOne : fill(ui.matchCount, { n: shown.length.toLocaleString("en-US") })) : ui.noMatch) : ""}</span>

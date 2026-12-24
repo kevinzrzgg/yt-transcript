@@ -53,7 +53,7 @@ export function DataTable({ table }: { table: PageTable }) {
         <tbody>
           {table.rows.map((row) => (
             <tr key={row.cells.join("|")}>
-              {row.cells.map((cell, n) => (n === 0 ? <th key={n} scope="row">{cell}</th> : <td key={n}>{cell}</td>))}
+              {row.cells.map((cell, n) => (n === 0 ? <th key={n} scope="row"><RichText text={cell} /></th> : <td key={n}><RichText text={cell} /></td>))}
             </tr>
           ))}
         </tbody>
