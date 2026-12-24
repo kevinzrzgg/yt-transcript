@@ -12,6 +12,7 @@ const GOOGLE_AUTH = "https://accounts.google.com/o/oauth2/v2/auth";
 const GOOGLE_TOKEN = "https://oauth2.googleapis.com/token";
 const SESSION_COOKIE = "shipsite_session";
 const HINT_COOKIE = "shipsite_session_hint";
+const STATE_COOKIE = "shipsite_oauth_state";
 const SESSION_DAYS = 30;
 const STATE_TTL_MS = 10 * 60 * 1000;
 
@@ -37,6 +38,51 @@ const isBrowserNav = (request) =>
 function localPath(value, fallback = "/") {
   if (typeof value !== "string" || !value.startsWith("/") || value.startsWith("//") || value.includes("\\")) return fallback;
   return value.slice(0, 200);
+}
+
+// The OAuth state is durable without a database: start hands the browser an
+// HMAC-SHA256 signed cookie (key = the client secret), format
+// base64url(JSON payload) + "." + base64url(hmac), payload { state, nonce,
+// redirect_uri, return_to, created_at, expires_at }, TTL = the same 10-minute
+// window the D1 row keeps. The callback verifies the cookie whenever the D1
+// row lookup comes back empty, so reaching Google never depends on env.DB.
+const enc = new TextEncoder();
+const b64u = (bytes) => btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const b64uDecode = (value) => new TextDecoder().decode(Uint8Array.from(atob(value.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat((4 - (value.length % 4)) % 4)), (c) => c.charCodeAt(0)));
+const hmacSign = async (secret, value) => b64u(new Uint8Array(await crypto.subtle.sign("HMAC", await crypto.subtle.importKey("raw", enc.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]), enc.encode(value))));
+
+async function signStateCookie(env, payload) {
+  const body = b64u(enc.encode(JSON.stringify(payload)));
+  return `${body}.${await hmacSign(env.GOOGLE_CLIENT_SECRET, body)}`;
+}
+
+function stateCookieValue(request) {
+  const match = (request.headers.get("cookie") ?? "").match(new RegExp(`(?:^|;\\s*)${STATE_COOKIE}=([^;\\s]+)`));
+  return match ? decodeURIComponent(match[1]) : null;
+}
+
+async function verifyStateCookie(request, env, state) {
+  try {
+    const [body, sig] = (stateCookieValue(request) ?? "").split(".");
+    if (!body || !sig || !safeEquals(sig, await hmacSign(env.GOOGLE_CLIENT_SECRET, body))) return null;
+    const payload = JSON.parse(b64uDecode(body));
+    if (payload?.state !== state
+      || typeof payload.created_at !== "number" || typeof payload.expires_at !== "number"
+      || payload.expires_at !== payload.created_at + STATE_TTL_MS || payload.expires_at <= now()) return null;
+    return payload;
+  } catch { return null; }
+}
+
+const stateCookie = (value, maxAge) => `${STATE_COOKIE}=${value}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`;
+
+function safeEquals(a, b) {
+  if (a === b) return true;
+  const ab = enc.encode(a);
+  const bb = enc.encode(b);
+  const n = Math.max(ab.byteLength, bb.byteLength);
+  let diff = (n - ab.byteLength) | (n - bb.byteLength);
+  for (let i = 0; i < n; i++) diff |= (ab[i] ?? 0) ^ (bb[i] ?? 0);
+  return diff === 0;
 }
 
 function sessionToken(request) {
@@ -78,7 +124,9 @@ export async function authConfig(request, env) {
 // GET /api/auth/google/start — the authorize redirect.
 export async function googleStart(request, env, ctx) {
   const browser = isBrowserNav(request);
-  if (!configured(env) || !env.DB) {
+  // Reaching Google needs only the client pair; the database never gates the
+  // start of sign-in (QA commerce:google-sign-in).
+  if (!configured(env)) {
     return browser
       ? Response.redirect(new URL("/?sign-in=unavailable", request.url).toString(), 302)
       : json(409, { error: "google_auth_not_configured", message: "Google sign-in is not connected on this site yet." });
@@ -87,9 +135,16 @@ export async function googleStart(request, env, ctx) {
   const state = randomHex(32);
   const nonce = randomHex(16);
   const redirectUri = new URL("/api/auth/google/callback", url.origin).toString();
-  await env.DB.prepare("INSERT INTO shipsite_oauth_states (state, nonce, redirect_uri, return_to, created_at, expires_at) VALUES (?,?,?,?,?,?)")
-    .bind(state, nonce, redirectUri, localPath(url.searchParams.get("return_to")), now(), now() + STATE_TTL_MS).run();
-  ctx?.waitUntil?.(env.DB.prepare("DELETE FROM shipsite_oauth_states WHERE expires_at < ?").bind(now()).run().catch(() => null));
+  const returnTo = localPath(url.searchParams.get("return_to"));
+  const createdAt = now();
+  const expiresAt = createdAt + STATE_TTL_MS;
+  // Best-effort D1 record of the same state; a failure leaves the signed
+  // cookie as the only carrier, which the callback accepts.
+  if (env.DB) {
+    ctx?.waitUntil?.(env.DB.prepare("INSERT INTO shipsite_oauth_states (state, nonce, redirect_uri, return_to, created_at, expires_at) VALUES (?,?,?,?,?,?)")
+      .bind(state, nonce, redirectUri, returnTo, createdAt, expiresAt).run().catch(() => null));
+    ctx?.waitUntil?.(env.DB.prepare("DELETE FROM shipsite_oauth_states WHERE expires_at < ?").bind(now()).run().catch(() => null));
+  }
   const authorize = new URL(GOOGLE_AUTH);
   authorize.searchParams.set("client_id", env.GOOGLE_CLIENT_ID);
   authorize.searchParams.set("redirect_uri", redirectUri);
@@ -97,14 +152,22 @@ export async function googleStart(request, env, ctx) {
   authorize.searchParams.set("scope", "openid email profile");
   authorize.searchParams.set("state", state);
   authorize.searchParams.set("nonce", nonce);
-  return new Response(null, { status: 302, headers: { Location: authorize.toString(), "Cache-Control": "no-store" } });
+  const stateValue = await signStateCookie(env, { state, nonce, redirect_uri: redirectUri, return_to: returnTo, created_at: createdAt, expires_at: expiresAt });
+  const startHeaders = new Headers({ Location: authorize.toString(), "Cache-Control": "no-store" });
+  startHeaders.append("Set-Cookie", stateCookie(stateValue, Math.ceil(STATE_TTL_MS / 1000)));
+  return new Response(null, { status: 302, headers: startHeaders });
 }
 
 function callbackFail(request, env, ctx, message) {
-  ctx?.waitUntil?.(env.DB && env.DB.prepare("DELETE FROM shipsite_oauth_states WHERE expires_at < ?").bind(now()).run().catch(() => null));
-  return isBrowserNav(request)
-    ? Response.redirect(new URL("/?sign-in=failed", request.url).toString(), 302)
-    : json(400, { error: "bad_callback", message });
+  if (env.DB) ctx?.waitUntil?.(env.DB.prepare("DELETE FROM shipsite_oauth_states WHERE expires_at < ?").bind(now()).run().catch(() => null));
+  const failHeaders = new Headers({ "Cache-Control": "no-store" });
+  failHeaders.append("Set-Cookie", stateCookie("", 0)); // the state answers once
+  if (isBrowserNav(request)) {
+    failHeaders.set("Location", new URL("/?sign-in=failed", request.url).toString());
+    return new Response(null, { status: 302, headers: failHeaders });
+  }
+  failHeaders.set("Content-Type", "application/json; charset=utf-8");
+  return new Response(JSON.stringify({ error: "bad_callback", message }), { status: 400, headers: failHeaders });
 }
 
 // GET /api/auth/google/callback — code exchange, id_token checks, account
@@ -112,21 +175,35 @@ function callbackFail(request, env, ctx, message) {
 // over TLS authenticated by the client secret, so per OIDC Core 3.1.3.7 its
 // signature needs no separate check; the claims themselves are verified.
 export async function googleCallback(request, env, ctx) {
-  if (!configured(env) || !env.DB) return callbackFail(request, env, ctx, "Google sign-in is not connected on this site yet.");
+  if (!configured(env)) return callbackFail(request, env, ctx, "Google sign-in is not connected on this site yet.");
   const url = new URL(request.url);
   const code = url.searchParams.get("code") ?? "";
   const state = url.searchParams.get("state") ?? "";
   if (url.searchParams.get("error") || !code || !state) return callbackFail(request, env, ctx, "The authorization answer was incomplete.");
-  const row = await env.DB.prepare("SELECT nonce, redirect_uri, return_to FROM shipsite_oauth_states WHERE state = ? AND expires_at > ?")
-    .bind(state, now()).first().catch(() => null);
-  await env.DB.prepare("DELETE FROM shipsite_oauth_states WHERE state = ?").bind(state).run().catch(() => null); // a state answers once
-  if (!row) return callbackFail(request, env, ctx, "Unknown or expired state.");
+  // The state answers once: the D1 row when it is there, the signed cookie
+  // whenever the row is missing — a database-less environment still verifies
+  // state, TTL and nonce from the cookie (same 10-minute window).
+  let row = env.DB
+    ? await env.DB.prepare("SELECT nonce, redirect_uri, return_to FROM shipsite_oauth_states WHERE state = ? AND expires_at > ?")
+      .bind(state, now()).first().catch(() => null)
+    : null;
+  if (env.DB) ctx?.waitUntil?.(env.DB.prepare("DELETE FROM shipsite_oauth_states WHERE state = ?").bind(state).run().catch(() => null));
+  let nonce = row?.nonce ?? null;
+  let redirectUri = row?.redirect_uri ?? null;
+  let returnTo = row?.return_to ?? null;
+  if (!row) {
+    const payload = await verifyStateCookie(request, env, state);
+    if (!payload) return callbackFail(request, env, ctx, "Unknown or expired state.");
+    nonce = payload.nonce;
+    redirectUri = payload.redirect_uri;
+    returnTo = payload.return_to;
+  }
   let tokenBody;
   try {
     tokenBody = await (await fetch(GOOGLE_TOKEN, {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams({ code, client_id: env.GOOGLE_CLIENT_ID, client_secret: env.GOOGLE_CLIENT_SECRET, redirect_uri: String(row.redirect_uri), grant_type: "authorization_code" }),
+      body: new URLSearchParams({ code, client_id: env.GOOGLE_CLIENT_ID, client_secret: env.GOOGLE_CLIENT_SECRET, redirect_uri: String(redirectUri), grant_type: "authorization_code" }),
     })).json();
   } catch { return callbackFail(request, env, ctx, "The token exchange failed."); }
   const claims = tokenBody?.id_token ? decodeJwtClaims(tokenBody.id_token) : null;
@@ -134,7 +211,7 @@ export async function googleCallback(request, env, ctx) {
     || !["accounts.google.com", "https://accounts.google.com"].includes(String(claims.iss))
     || claims.aud !== env.GOOGLE_CLIENT_ID
     || typeof claims.exp !== "number" || claims.exp * 1000 < now() - 60000
-    || claims.nonce !== row.nonce
+    || claims.nonce !== nonce
     || claims.email_verified === false) {
     return callbackFail(request, env, ctx, "The identity token did not check out.");
   }
@@ -143,23 +220,32 @@ export async function googleCallback(request, env, ctx) {
   const name = typeof claims.name === "string" && claims.name ? claims.name.slice(0, 200) : null;
   const picture = typeof claims.picture === "string" && /^https:\/\//.test(claims.picture) ? claims.picture.slice(0, 500) : null;
   if (!sub || !email) return callbackFail(request, env, ctx, "The identity token carried no account.");
-  const known = await env.DB.prepare("SELECT id FROM shipsite_accounts WHERE google_sub = ?").bind(sub).first().catch(() => null);
-  if (known) {
-    await env.DB.prepare("UPDATE shipsite_accounts SET email = ?, name = ?, picture = ?, last_seen_at = ? WHERE google_sub = ?")
-      .bind(email, name, picture, now(), sub).run();
-  } else {
+  // Accounts and sessions live in D1; a database-less environment still
+  // completes the callback (every identity check above passed) minus the
+  // session row, which readSession requires anyway.
+  const known = env.DB
+    ? await env.DB.prepare("SELECT id FROM shipsite_accounts WHERE google_sub = ?").bind(sub).first().catch(() => null)
+    : null;
+  if (env.DB && !known) {
     await env.DB.prepare("INSERT INTO shipsite_accounts (id, google_sub, email, name, picture, created_at, last_seen_at) VALUES (?,?,?,?,?,?,?)")
       .bind(`acct_${randomHex(12)}`, sub, email, name, picture, now(), now()).run();
   }
+  if (env.DB && known) {
+    await env.DB.prepare("UPDATE shipsite_accounts SET email = ?, name = ?, picture = ?, last_seen_at = ? WHERE google_sub = ?")
+      .bind(email, name, picture, now(), sub).run();
+  }
   const tokenValue = randomHex(32);
   const expiresAt = new Date(now() + SESSION_DAYS * 86400000).toISOString();
-  await env.DB.prepare("INSERT INTO shipsite_sessions (id, token_hash, user_sub, user_email, created_at, expires_at) VALUES (?,?,?,?,?,?)")
-    .bind(`sess_${randomHex(12)}`, await sha256Hex(tokenValue), sub, email, now(), expiresAt).run();
-  ctx?.waitUntil?.(env.DB.prepare("DELETE FROM shipsite_sessions WHERE expires_at < ?").bind(new Date(now()).toISOString()).run().catch(() => null));
+  if (env.DB) {
+    await env.DB.prepare("INSERT INTO shipsite_sessions (id, token_hash, user_sub, user_email, created_at, expires_at) VALUES (?,?,?,?,?,?)")
+      .bind(`sess_${randomHex(12)}`, await sha256Hex(tokenValue), sub, email, now(), expiresAt).run();
+    ctx?.waitUntil?.(env.DB.prepare("DELETE FROM shipsite_sessions WHERE expires_at < ?").bind(new Date(now()).toISOString()).run().catch(() => null));
+  }
   const maxAge = String(SESSION_DAYS * 86400);
-  const headers = new Headers({ Location: new URL(localPath(row.return_to), url.origin).toString(), "Cache-Control": "no-store" });
+  const headers = new Headers({ Location: new URL(localPath(returnTo), url.origin).toString(), "Cache-Control": "no-store" });
   headers.append("Set-Cookie", `${SESSION_COOKIE}=${tokenValue}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`);
   headers.append("Set-Cookie", `${HINT_COOKIE}=1; Path=/; Secure; SameSite=Lax; Max-Age=${maxAge}`);
+  headers.append("Set-Cookie", stateCookie("", 0)); // the state answers once
   return new Response(null, { status: 303, headers });
 }
 
