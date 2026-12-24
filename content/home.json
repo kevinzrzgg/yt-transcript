@@ -64,7 +64,26 @@
     {
       "id": "formats",
       "title": "After it generates: copy, or download TXT, SRT, VTT",
-      "body": "Everything the tool shows has a takeaway beside it: Copy puts the whole transcript on your clipboard, the Timestamps switch decides whether the lines keep their cue times, and the download buttons save it as a TXT, SRT or VTT file. When you want the file itself, see how to [download youtube transcript](/download-youtube-transcript/) — the three formats explained with examples, from the same tool. For the other routes — on your phone, through YouTube Studio, or when a video has no captions — see [How to get a YouTube transcript](/how-to-get-youtube-transcript/)."
+      "body": "Everything the tool shows has a takeaway beside it: Copy puts the whole transcript on your clipboard, the Timestamps switch decides whether the lines keep their cue times, and the download buttons save it as a TXT, SRT or VTT file. When you want the file itself, see how to [download youtube transcript](/download-youtube-transcript/) — the three formats explained with examples, from the same tool."
+    },
+    {
+      "id": "limitations",
+      "title": "What free leaves out",
+      "body": "The free tool draws two lines.",
+      "items": [
+        {
+          "title": "One video at a time",
+          "body": "Free reads a single link. A playlist or a whole channel comes back as a set of transcripts on the [paid plans](/pricing/)."
+        },
+        {
+          "title": "Videos with no captions",
+          "body": "When a video has no caption track, free shows its title, length and an empty track list. A stronger cloud model on the site's server can transcribe its speech; those minutes are sold, never given free."
+        },
+        {
+          "title": "Where the work runs",
+          "body": "The free transcript is made in your browser on your own device and no video or audio is uploaded. A paid transcription sends the audio to the site's server."
+        }
+      ]
     },
     {
       "id": "closing",

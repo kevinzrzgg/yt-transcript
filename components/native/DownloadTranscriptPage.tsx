@@ -36,11 +36,13 @@ export default function DownloadTranscriptPage({ route, content, config }: Props
   const sections = content.sections ?? [];
   const faq = content.faq ?? [];
   const ctas = (content as { ctas?: Cta[] }).ctas ?? [];
+  const updated = config.routes.find((r) => r.path === route.path)?.lastModified;
   return (
     <PageShell config={config} path={route.path} language={language}>
       <HeroTool id="tool" title={content.h1} lead={content.heroText}>
         <YtTranscriptTool ui={ui} />
       </HeroTool>
+      {updated ? <p className="policy-updated">{ui.lastUpdated} <time dateTime={updated}>{updated}</time></p> : null}
       {ctas.length ? (
         <div className="ss-lines hero-ctas">
           {ctas.map((cta) => (
