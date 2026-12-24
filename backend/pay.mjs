@@ -276,7 +276,7 @@ export async function payCheckout(request, env, ctx) {
     return json(401, { error: "sign_in_required" });
   }
 
-  let checkoutUrl = null, sessionId = null, providerFailed = false;
+  let checkoutUrl = null, sessionId = null, providerFailed = false, providerDetail = null;
   try {
     const answer = await waffo(env, "/v1/actions/checkout/create-session", {
       productId,
@@ -289,11 +289,17 @@ export async function payCheckout(request, env, ctx) {
     checkoutUrl = answer?.checkoutUrl ?? answer?.url ?? null;
     sessionId = answer?.sessionId ?? null;
   } catch (err) {
-    providerFailed = err instanceof Error && err.message !== "fetch failed";
+    // The provider's own error name (e.g. waffo_401) — never the payload,
+    // key material or signature. Kept short so the 503 body stays a detail,
+    // not a leak.
+    providerFailed = true;
+    providerDetail = err instanceof Error ? err.message : "unknown";
+    if (!/^[\w .-]{1,120}$/.test(providerDetail)) providerDetail = providerDetail.slice(0, 120);
   }
   if (typeof checkoutUrl !== "string" || !/^https:\/\//i.test(checkoutUrl)) {
-    trackCheckout(env, ctx, "checkout_error", refPathOf(request), { plan: planId, mode: metadata.shipsite_mode, reason: providerFailed ? "provider_error" : "not_connected" });
-    return json(503, { error: "not_connected", message: "Plans are not connected on this site yet." });
+    const detail = providerFailed ? String(providerDetail ?? "unknown") : "no_checkout_url";
+    trackCheckout(env, ctx, "checkout_error", refPathOf(request), { plan: planId, mode: metadata.shipsite_mode, reason: providerFailed ? "provider_error" : "not_connected", providerDetail: detail });
+    return json(503, { error: "not_connected", message: "Plans are not connected on this site yet.", detail });
   }
 
   // Funnel: the hosted checkout page opened — the step between the buy CTA and
