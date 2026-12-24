@@ -175,7 +175,40 @@
     {
       "id": "trust",
       "title": "Payment",
-      "body": "You pay by card through a hosted checkout that shows any tax for your country before you pay. Cancellation and refunds follow the [refund policy](/refund-policy/)."
+      "body": "You pay by card through a hosted checkout that shows any tax for your country before you pay. Cancellation and refunds follow the [refund policy](/refund-policy/).",
+      "table": {
+        "caption": "Paying, renewing, cancelling and refunds",
+        "columns": [
+          "Step",
+          "What happens"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Paying",
+              "By card only, on a hosted checkout page that shows any tax for your country before you confirm the payment."
+            ]
+          },
+          {
+            "cells": [
+              "Renewing",
+              "Monthly plans renew monthly and yearly plans yearly; the 31-Day Pass never renews."
+            ]
+          },
+          {
+            "cells": [
+              "Cancelling",
+              "Any time on the billing portal (the Manage or cancel link above); the plan runs to the end of the period you paid for."
+            ]
+          },
+          {
+            "cells": [
+              "Refunds",
+              "Full refund when none of a paid period's transcription minutes were used — see the [refund policy](/refund-policy/)."
+            ]
+          }
+        ]
+      }
     }
   ],
   "faq": [
