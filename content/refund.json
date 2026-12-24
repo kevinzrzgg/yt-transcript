@@ -80,6 +80,16 @@
       "id": "cancelling",
       "title": "Cancelling a plan",
       "body": "You can cancel at any time: use the Manage or cancel your subscription link on the [pricing page](/pricing/) (it opens your billing portal), or ask on the [contact page](/contact/).",
+      "table": {
+        "caption": "What cancelling changes, plan by plan",
+        "columns": ["Plan", "After you cancel", "Your minutes"],
+        "rows": [
+          { "cells": ["Pro, monthly", "Plan ends on the last day of the paid month; nothing is charged again", "Kept to that last day"] },
+          { "cells": ["Pro, yearly", "Plan runs to the end of the paid year", "Kept to that last day"] },
+          { "cells": ["Studio", "Same rule as Pro, monthly or yearly", "Kept to the last day of the paid period"] },
+          { "cells": ["31-Day Pass", "Needs no cancellation: it never renews and ends on day 31", "Kept for the 31 days"] }
+        ]
+      },
       "items": [
         {
           "title": "When it takes effect",

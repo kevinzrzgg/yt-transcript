@@ -44,6 +44,15 @@
       "id": "limitations",
       "title": "What free leaves out",
       "body": "The free tool draws two lines: it reads captions, and it reads one link at a time. For the manual routes — on your phone, through YouTube Studio — see [How to get a YouTube transcript](/how-to-get-youtube-transcript/).",
+      "table": {
+        "caption": "What the free tool does, and what a plan adds",
+        "columns": ["Case", "Free tool", "Paid plan"],
+        "rows": [
+          { "cells": ["One link", "Reads the transcript in full", "Reads the transcript in full"] },
+          { "cells": ["A playlist or a channel", "One link at a time", "Returns a set of transcripts"] },
+          { "cells": ["A video with no captions", "Shows an empty track list", "Cloud transcription reads its speech"] }
+        ]
+      },
       "items": [
         {
           "title": "One video at a time",
