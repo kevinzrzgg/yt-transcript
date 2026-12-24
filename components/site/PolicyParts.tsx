@@ -31,12 +31,18 @@ function location_Host() {
 }
 
 export function DataTable({ table }: { table: PageTable }) {
+  // Tables with an unnamed row-header column (pricing comparison) carry one cell
+  // more than there are named columns and get an empty corner header cell, so
+  // every plan name lines up over its own column. Tables whose first column is
+  // named (Cookie, Plan) have exactly one cell per column and need no corner.
+  const needsCorner = table.rows.some((row) => row.cells.length === table.columns.length + 1);
   return (
     <div className="ss-scroll policy-table">
       <table>
         {table.caption ? <caption>{table.caption}</caption> : null}
         <thead>
           <tr>
+            {needsCorner ? <th scope="col"></th> : null}
             {table.columns.map((c) => (
               <th key={c} scope="col">
                 {c}

@@ -103,6 +103,11 @@ async function loadTracksInner(videoId, signal) {
   let playability = null;
   let title = "";
   let length = 0;
+  // true once a response proves we actually read this video (a player answer
+  // with status OK, or a real watch page carrying its title meta). Without it,
+  // a missing captionTracks only means YouTube never answered, not that the
+  // video has no captions.
+  let answered = false;
   let fetched = false;
   // YouTube's answer per client is intermittent from data-centre addresses: the
   // same request can come back LOGIN_REQUIRED one call and OK the next, so give
@@ -127,6 +132,7 @@ async function loadTracksInner(videoId, signal) {
       length = Number(j.videoDetails?.lengthSeconds || 0) || length;
       if (tracks?.length) { html = JSON.stringify(j); playability = JSON.stringify(j.playabilityStatus || null); break; }
       if (status === "ERROR" || status === "UNPLAYABLE" || status === "PRIVATE") return { status: "unavailable" };
+      if (status === "OK") answered = true;
     } catch (e) { if (signal?.aborted) throw e; }
     }
   }
@@ -140,14 +146,21 @@ async function loadTracksInner(videoId, signal) {
       if (findJson(page, "captionTracks")) {
         html = page;
         playability = findJson(page, "playabilityStatus");
-        title = (page.match(/<meta name="title" content="([^"]*)"/) || [])[1] || title;
-        length = Number((page.match(/"lengthSeconds":"(\d+)"/) || [])[1] || length);
       }
+      title = (page.match(/<meta name="title" content="([^"]*)"/) || [])[1] || title;
+      length = Number((page.match(/"lengthSeconds":"(\d+)"/) || [])[1] || length);
+      if (title) answered = true;
     }
   }
   if (playability && /"status":\s*"(ERROR|UNPLAYABLE|LOGIN_REQUIRED|PRIVATE)"/.test(playability)) return { status: "unavailable" };
   const raw = findJson(html, "captionTracks");
-  if (!raw) return { status: "no_captions", title: decode(title), length };
+  if (!raw) {
+    // A caption-less video always comes with its title from a real answer. If
+    // YouTube never answered at all (blocked or consent page), say so instead
+    // of claiming the video has no captions.
+    if (answered) return { status: "no_captions", title: decode(title), length };
+    return { status: "fetch_failed", title: decode(title), length };
+  }
   let tracks;
   try { tracks = JSON.parse(raw); } catch { return { status: "no_captions", title: decode(title), length }; }
   const list = tracks.map((t, i) => ({

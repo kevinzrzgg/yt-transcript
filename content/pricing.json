@@ -99,6 +99,7 @@
               "Needed",
               "Needed",
               "Needed",
+              "Needed",
               "Needed"
             ]
           },
@@ -109,7 +110,8 @@
               "150 a month",
               "150 a month",
               "500 a month",
-              "500 a month"
+              "500 a month",
+              "300 for 31 days"
             ]
           },
           {
@@ -119,7 +121,8 @@
               "Up to 2,000 a month",
               "Up to 2,000 a month",
               "Up to 6,000 a month",
-              "Up to 6,000 a month"
+              "Up to 6,000 a month",
+              "Up to 1,500"
             ]
           },
           {
@@ -129,7 +132,8 @@
               "Up to 50",
               "Up to 50",
               "Up to 200",
-              "Up to 200"
+              "Up to 200",
+              "Up to 50"
             ]
           },
           {
@@ -139,7 +143,8 @@
               "20 a month",
               "20 a month",
               "100 a month",
-              "100 a month"
+              "100 a month",
+              "10"
             ]
           },
           {
@@ -149,7 +154,8 @@
               "Transcribed",
               "Transcribed",
               "Transcribed first in line",
-              "Transcribed first in line"
+              "Transcribed first in line",
+              "Transcribed"
             ]
           },
           {
@@ -159,7 +165,8 @@
               "Monthly",
               "Yearly",
               "Monthly",
-              "Yearly"
+              "Yearly",
+              "Never"
             ]
           }
         ]
