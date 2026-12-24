@@ -1,7 +1,7 @@
 import type { SiteConfig, Route } from "../../lib/site-config";
 import type { PageContent } from "../../lib/content";
 import { uiStringsFor } from "../../lib/ui-strings";
-import { RichText } from "../site/PolicyParts";
+import { DataTable, RichText } from "../site/PolicyParts";
 import { PageShell } from "../site/SiteChrome";
 import { HeroTool, Section, Closing, Faq } from "@/components/Layout";
 import YtTranscriptTool from "./YtTranscriptTool";
@@ -21,6 +21,7 @@ export default function HomePage({ route, content, config }: Props) {
       {sections.map((section, i) => (
         <Section key={section.id} id={section.id} title={section.title}>
           {section.body ? <RichText text={section.body} /> : null}
+          {section.table ? <DataTable table={section.table} /> : null}
           {section.steps?.length ? (
             <ol className="home-steps">
               {section.steps.map((step) => (
@@ -73,7 +74,7 @@ export default function HomePage({ route, content, config }: Props) {
         </Section>
       ))}
       {faq.length ? <Faq items={faq} /> : null}
-      <Closing title={ui.backToTool} action={<a className="button-primary" href="#tool">{ui.go}</a>} />
+      <Closing id="closing" title={ui.backToTool} action={<a className="button-primary" href="#tool">{ui.go}</a>} />
     </PageShell>
   );
 }

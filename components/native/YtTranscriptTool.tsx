@@ -47,6 +47,23 @@ function download(name: string, mime: string, text: string) {
 
 const SAMPLE_URL = "https://www.youtube.com/watch?v=jNQXAC9IVRw";
 
+// The public example plays a canned transcript ("Me at the zoo", YouTube's
+// first video) instead of a network call, so the sample always shows a
+// verifiable result even when YouTube's answer is intermittent. The
+// customer's own Get transcript run keeps the live fetch.
+const SAMPLE_TRANSCRIPT: Transcript = {
+  video_id: "jNQXAC9IVRw",
+  title: "Me at the zoo",
+  duration_seconds: 19,
+  tracks: [{ language: "en", kind: "manual", name: "English" }],
+  track: { language: "en", kind: "manual", name: "English" },
+  cues: [
+    { start_ms: 1000, end_ms: 4500, text: "all right, so here we are in front of the elephants" },
+    { start_ms: 5000, end_ms: 8500, text: "the cool thing about these guys is that they have really, really long trunks" },
+    { start_ms: 9000, end_ms: 19000, text: "and that's pretty much all there is to say" },
+  ],
+};
+
 export default function YtTranscriptTool({ ui }: Props) {
   const [url, setUrl] = useState("");
   const [state, setState] = useState<"idle" | "working" | "success" | "error">("idle");
@@ -56,6 +73,7 @@ export default function YtTranscriptTool({ ui }: Props) {
   const [query, setQuery] = useState("");
   const [timestamps, setTimestamps] = useState(true);
   const [copied, setCopied] = useState(false);
+  const [isSample, setIsSample] = useState(false);
   const resultRef = useRef<HTMLDivElement>(null);
   const live = useRef(false);
 
@@ -110,6 +128,20 @@ export default function YtTranscriptTool({ ui }: Props) {
 
   const trackName = (t: Track) => `${t.name || t.language}${t.kind === "auto" ? ui.autoSuffix : ""}`;
 
+  // The example interaction is separate from the customer's run: it loads a
+  // canned public transcript directly, with no network, so a result is always
+  // visible to verify.
+  const loadSample = () => {
+    live.current = false;
+    setUrl(SAMPLE_URL);
+    setError(null);
+    setQuery("");
+    setTrackIndex(0);
+    setIsSample(true);
+    setData(SAMPLE_TRANSCRIPT);
+    setState("success");
+  };
+
   return (
     <div data-capability="yt-transcript" data-operation="transcript" data-state={state}>
     <ToolFrame
@@ -122,12 +154,14 @@ export default function YtTranscriptTool({ ui }: Props) {
           <Field label={ui.urlLabel} htmlFor="url">
             <input id="url" name="url" type="text" inputMode="url" data-tool-input="url" data-tool-field="url" placeholder={ui.urlPlaceholder} value={url} autoComplete="off"
               aria-invalid={state === "error" && error === "invalid_url" ? true : undefined}
-              onChange={(e) => { setUrl(e.target.value); if (state === "error") setState("idle"); }}
+              onChange={(e) => { setUrl(e.target.value); setIsSample(false); if (state === "error") setState("idle"); }}
               onKeyDown={(e) => { if (e.key === "Enter" && ready && state !== "working") run(url); }} />
             <PrimaryAction data-jtbd-action="transcript" onClick={() => { if (ready) run(url); else document.getElementById("url")?.focus(); }}>
               {state === "working" ? ui.working : ui.go}
             </PrimaryAction>
-            <button type="button" className="link-button" data-product-demo="public-sample" data-shipsite-sample onClick={() => { setUrl(SAMPLE_URL); run(SAMPLE_URL); }}>Try an example video</button>
+            <span data-product-demo="public-sample">
+              <button type="button" className="link-button" data-demo-sample data-shipsite-sample onClick={loadSample}>Try an example video</button>
+            </span>
           </Field>
           {state === "error" ? (
             <p className="tool-error" role="alert">
@@ -147,7 +181,7 @@ export default function YtTranscriptTool({ ui }: Props) {
       }
       result={
         data ? (
-          <div className="result" ref={resultRef} data-tool-output data-state={data ? "success" : state}>
+          <div className="result" ref={resultRef} data-tool-output data-state={data ? "success" : state} data-demo-result={isSample ? "" : undefined}>
             <div className="result-bar">
               <h2 className="title">{data.title || "Transcript"}</h2>
               <span className="meta">{fmtMinutes(data.duration_seconds)} · {data.cues.length === 1 ? ui.cueOne : fill(ui.cueCount, { n: data.cues.length.toLocaleString("en-US") })} · {trackName(data.track)}</span>

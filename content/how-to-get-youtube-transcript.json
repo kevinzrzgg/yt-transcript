@@ -1,8 +1,8 @@
 {
   "title": "How to Get a YouTube Transcript (3 Working Methods)",
-  "description": "Get a YouTube transcript free: the built-in panel, mobile, and auto-generated captions — or paste the link into the free transcript generator and download TXT, SRT or VTT.",
+  "description": "Get a YouTube transcript free: the built-in panel, mobile and auto captions — or paste the link into the free generator and download TXT, SRT or VTT.",
   "h1": "How to Get a YouTube Transcript",
-  "heroText": "A YouTube transcript is the video's own caption track turned back into readable text. The fastest route is to paste the link into the [free tool](/); the manual ways are below if you would rather stay on YouTube.",
+  "heroText": "A YouTube transcript is the video's own caption track turned back into readable text. The manual ways from YouTube itself are below; the [free tool](/) does it in one paste if you would rather not leave the site.",
   "ctas": [
     {
       "label": "Paste a link and get the transcript",
@@ -18,25 +18,25 @@
     {
       "id": "get-youtube-transcript",
       "title": "Get a YouTube transcript for free",
-      "body": "The fastest way to get a YouTube transcript is to paste the video's link into the [free tool](/) on the home page. It works as a YouTube transcript generator: it reads the video's own caption track and returns readable, searchable text in seconds, with no account to create and no per-video limit. Copy it with or without timestamps, or save it as a TXT, SRT or VTT file — the [download guide](/download-youtube-transcript/) explains which format suits which use."
+      "body": "The fastest way to get a YouTube transcript is to paste the video's link into the [free tool](/) on the home page: no account to create and no per-video limit. Copy the transcript with or without timestamps, or save it as a TXT, SRT or VTT file — the [download guide](/download-youtube-transcript/) explains which format suits which use."
     },
     {
       "id": "what-a-transcript-is",
       "title": "What you are actually getting",
-      "body": "Every video that has captions carries one or more caption tracks — a timed list of short text lines that YouTube plays over the video. A transcript is that same track laid out as continuous text you can read, search, copy and keep. Nothing is transcribed from scratch: you are taking the captions YouTube already has and making them portable.\n\nThere are four routes to it. The fastest is to paste the video's link into the [free tool](/) on the home page — no account, and the transcript is ready to copy or download in a few seconds. The other three are manual: the transcript panel on the YouTube desktop site, a workaround on mobile, and understanding what auto-generated captions can and cannot give you. Each is covered in turn below, with its limits stated plainly, so you can pick the right one for your video."
+      "body": "Every video that has captions carries one or more caption tracks — a timed list of short text lines that YouTube plays over the video. A transcript is that same track laid out as continuous text you can read, search, copy and keep. Nothing is transcribed from scratch: you are taking the captions YouTube already has and making them portable.\n\nThere are four routes to it. The first, and the fastest, is the site's own [free tool](/) — the next section walks through it. The other three are manual: the transcript panel on the YouTube desktop site, a workaround on mobile, and understanding what auto-generated captions can and cannot give you. Each is covered in turn below, with its limits stated plainly, so you can pick the right one for your video."
     },
     {
       "id": "free",
       "title": "How to Get a YouTube Transcript for Free",
-      "body": "The fastest free route is the [free tool](/) on this site's home page. It reads the video's own caption track, the same text YouTube's transcript panel shows, and lays it out as readable, searchable lines — with no account to create, no trial to start and no per-video limit. Four steps, under a minute:",
+      "body": "The [free tool](/) on this site's home page takes the link and lays the transcript out in seconds — no account to create, no trial to start and no per-video limit. Four steps, under a minute:",
       "steps": [
         {
           "title": "Copy the video's link",
-          "body": "In the YouTube app, tap Share, then Copy link. In a desktop browser, copy the URL from the address bar. Shorts links and a bare video ID work the same way."
+          "body": "In the YouTube app, tap Share, then Copy link. In a desktop browser, copy the URL from the address bar."
         },
         {
           "title": "Paste it into the free tool",
-          "body": "Open the [free tool](/) on the home page and paste the link. A full youtube.com/watch?v=… URL, a youtu.be short link and a bare video ID all go in as-is."
+          "body": "Open the [free tool](/) on the home page and paste the link."
         },
         {
           "title": "Read the transcript",
