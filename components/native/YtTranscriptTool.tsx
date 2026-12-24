@@ -48,9 +48,10 @@ function download(name: string, mime: string, text: string) {
 const SAMPLE_URL = "https://www.youtube.com/watch?v=jNQXAC9IVRw";
 
 // The public example ("Me at the zoo", YouTube's first video) plays a canned
-// transcript instead of a network call, and it is on screen from the first
-// paint: a working, verifiable result sits below the input before any
-// interaction. The customer's own Get transcript run keeps the live fetch.
+// transcript instead of a network call. It is on screen from the first paint:
+// a working, verifiable result sits below the empty customer input before any
+// interaction, and "Try an example video" reloads it. The customer's own Get
+// transcript run keeps the live fetch.
 const SAMPLE_TRANSCRIPT: Transcript = {
   video_id: "jNQXAC9IVRw",
   title: "Me at the zoo",
@@ -65,7 +66,7 @@ const SAMPLE_TRANSCRIPT: Transcript = {
 };
 
 export default function YtTranscriptTool({ ui }: Props) {
-  const [url, setUrl] = useState(SAMPLE_URL);
+  const [url, setUrl] = useState("");
   const [state, setState] = useState<"idle" | "working" | "success" | "error">("success");
   const [error, setError] = useState<string | null>(null);
   const [data, setData] = useState<Transcript | null>(SAMPLE_TRANSCRIPT);
