@@ -70,7 +70,7 @@ export default function PricingPage({ config, content }: { config: SiteConfig; c
         <p className="ss-small">
           Already on a paid plan?{" "}
           <a href="/api/pay/portal" data-shipsite-billing-portal="true">Manage or cancel your subscription</a>{" "}
-          — it opens the billing portal for your plan.
+          — the portal's plan page shows your next renewal date and your past charges.
         </p>
         <p className="ss-small">
           Paid without signing in? <RestorePurchase />
