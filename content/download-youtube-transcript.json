@@ -37,7 +37,7 @@
     {
       "id": "sample-output",
       "title": "What comes out of each download",
-      "body": "The differences between the three formats are easiest to see than to describe. Here is the same moment from a transcript as each download returns it.",
+      "body": "The differences between the three formats are easier to see than to describe. Here are lines from one transcript as each download returns them.",
       "items": [
         {
           "title": "TXT — plain text of the whole transcript",
@@ -45,11 +45,11 @@
         },
         {
           "title": "SRT — numbered cues with timed ranges",
-          "body": "1\n00:00:12,000 --> 00:00:19,000\nSo today we're going to look at why margins slip in the second quarter.\n\n2\n00:00:19,000 --> 00:00:26,000\nThe short version is that shipping costs don't scale the way people assume.\n\nEach caption line becomes a numbered cue with its start and end time, in the structure subtitle files use."
+          "body": "1\n00:03:41,000 --> 00:03:47,000\nBy March the numbers had already turned.\n\n2\n00:03:47,000 --> 00:03:54,000\nNobody had connected the freight contract to it.\n\nEach caption line becomes a numbered cue with its start and end time, in the structure subtitle files use."
         },
         {
           "title": "VTT — the same timed cues, web format",
-          "body": "WEBVTT\n\n00:00:12.000 --> 00:00:19.000\nSo today we're going to look at why margins slip in the second quarter.\n\n00:00:19.000 --> 00:00:26.000\nThe short version is that shipping costs don't scale the way people assume.\n\nSame timed structure as the SRT, written the way web video players expect it, with the WEBVTT header at the top."
+          "body": "WEBVTT\n\n00:07:12.000 --> 00:07:18.000\nFreight was billed per shipment, so small orders paid the same as large ones.\n\n00:07:18.000 --> 00:07:25.000\nOnce the team saw that, the fix wrote itself.\n\nSame timed structure as the SRT, written the way web video players expect it, with the WEBVTT header at the top."
         }
       ]
     },
