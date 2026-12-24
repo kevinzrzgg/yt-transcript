@@ -23,7 +23,17 @@
     {
       "id": "what-a-transcript-is",
       "title": "What you are actually getting",
-      "body": "Every video that has captions carries one or more caption tracks — a timed list of short text lines that YouTube plays over the video. A transcript is that same track laid out as continuous text you can read, search, copy and keep. Nothing is transcribed from scratch: you are taking the captions YouTube already has and making them portable.\n\nThere are four routes to it. The first, and the fastest, is the site's own [free tool](/) — the next section walks through it. The other three are manual: the transcript panel on the YouTube desktop site, a workaround on mobile, and understanding what auto-generated captions can and cannot give you. Each is covered in turn below, with its limits stated plainly, so you can pick the right one for your video."
+      "body": "Every video that has captions carries one or more caption tracks — a timed list of short text lines that YouTube plays over the video. A transcript is that same track laid out as continuous text you can read, search, copy and keep. Nothing is transcribed from scratch: you are taking the captions YouTube already has and making them portable.\n\nThere are four routes to it. The first, and the fastest, is the site's own [free tool](/) — the next section walks through it. The other three are manual: the transcript panel on the YouTube desktop site, a workaround on mobile, and understanding what auto-generated captions can and cannot give you. Each is covered in turn below, with its limits stated plainly, so you can pick the right one for your video.",
+      "table": {
+        "caption": "The four routes to a transcript, and each one's limit",
+        "columns": ["Route", "What you do", "The limit"],
+        "rows": [
+          { "cells": ["The free tool", "Paste the video's link into the tool on the home page", "Reads the video's own caption track, so the video must have one"] },
+          { "cells": ["Desktop transcript panel", "Expand the description and click Show transcript on the watch page", "Desktop site only, and the video needs at least one caption track"] },
+          { "cells": ["On a phone", "Use a browser's desktop mode, or the free tool", "The YouTube app has no transcript button"] },
+          { "cells": ["Auto vs manual captions", "Check which kind of caption track the video has", "Auto-generated tracks have no punctuation, and some videos have no track at all"] }
+        ]
+      }
     },
     {
       "id": "free",
@@ -79,21 +89,28 @@
       "id": "mobile",
       "title": "Method 2: getting a transcript on your phone",
       "body": "The YouTube app has no transcript button — the Show transcript panel is a desktop-site feature. You have two working ways around that on a phone.",
-      "items": [
-        {
-          "title": "Open the video in your mobile browser",
-          "body": "Instead of the app, load the video in Chrome or Safari. If the transcript option does not appear, use the browser menu's Request desktop site (or Desktop website) option so the page renders the desktop layout, then follow the same steps as Method 1: expand the description, tap Show transcript, and copy from there."
-        },
-        {
-          "title": "Or use the tool on the home page",
-          "body": "The [free tool](/) works in a mobile browser the same as on a desktop: paste the link, get the transcript, copy it or download a file. This is usually the less fiddly path on a phone — no desktop-mode toggling, no selecting text against a touch screen."
-        }
-      ]
+      "table": {
+        "caption": "The two ways to get a transcript on a phone",
+        "columns": ["Way", "What you do"],
+        "rows": [
+          { "cells": ["A mobile browser in desktop mode", "Load the video in Chrome or Safari; if the transcript option does not appear, use the browser menu's Request desktop site (or Desktop website) option so the page renders the desktop layout, then follow the same steps as Method 1: expand the description, tap Show transcript, and copy from there"] },
+          { "cells": ["The free tool on the home page", "The [free tool](/) works in a mobile browser the same as on a desktop: paste the link, get the transcript, copy it or download a file. This is usually the less fiddly path on a phone — no desktop-mode toggling, no selecting text against a touch screen"] }
+        ]
+      }
     },
     {
       "id": "auto-vs-manual-captions",
       "title": "Method 3: auto-generated captions vs manual captions",
-      "body": "Not every caption track is the same, and knowing which kind your video has tells you what the transcript will look like.\n\nManual captions are written (or at least corrected) by the creator and uploaded to the video. They have punctuation, capitalisation and sensible line breaks, so the transcript reads like prose.\n\nAuto-generated captions are produced by YouTube's speech recognition. When a video has no manual captions, YouTube listens to the audio and writes its best guess line by line. Whether a track exists at all depends on that system: it supports a set of languages, and it can fail on poor audio, heavy music, multiple speakers talking over each other, or strong accents. When it does work, the raw output has no punctuation — the words are right or nearly right, but the sentences are not.\n\nAnd sometimes the honest answer is simply that there is no transcript to get: the video's language is unsupported, or the audio defeated the recognition, and no caption track was ever created. In that case neither the panel nor any caption tool can help, because there is nothing stored to read — [our paid plans](/pricing/) exist partly for that case."
+      "body": "Not every caption track is the same, and knowing which kind your video has tells you what the transcript will look like.\n\nManual captions are written (or at least corrected) by the creator and uploaded to the video. They have punctuation, capitalisation and sensible line breaks, so the transcript reads like prose.\n\nAuto-generated captions are produced by YouTube's speech recognition. When a video has no manual captions, YouTube listens to the audio and writes its best guess line by line. Whether a track exists at all depends on that system: it supports a set of languages, and it can fail on poor audio, heavy music, multiple speakers talking over each other, or strong accents. When it does work, the raw output has no punctuation — the words are right or nearly right, but the sentences are not.\n\nAnd sometimes the honest answer is simply that there is no transcript to get: the video's language is unsupported, or the audio defeated the recognition, and no caption track was ever created. In that case neither the panel nor any caption tool can help, because there is nothing stored to read — [our paid plans](/pricing/) exist partly for that case.",
+      "table": {
+        "caption": "Manual captions and auto-generated captions compared",
+        "columns": ["", "Manual captions", "Auto-generated captions"],
+        "rows": [
+          { "cells": ["Written by", "The creator, or at least corrected by them", "YouTube's speech recognition, line by line"] },
+          { "cells": ["How it reads", "Like prose: punctuation, capitalisation and sensible line breaks", "The words are right or nearly right, but the sentences are not — no punctuation"] },
+          { "cells": ["When a track exists", "When the creator uploads it", "When the language is supported and the audio is parseable — it can fail on poor audio, heavy music, multiple speakers talking over each other, or strong accents"] }
+        ]
+      }
     },
     {
       "id": "use-the-tool",
@@ -121,11 +138,27 @@
     {
       "id": "formats",
       "title": "Formats: copy it or download it",
-      "body": "However you get the transcript, the last step is taking it somewhere useful. The tool gives you four ways out.\n\n**Copy the text.** With or without timestamps, straight to your clipboard, ready to paste into notes, an email or a chat.\n\n**Download as TXT.** A plain text file of the whole transcript — the format for reading, printing, or filing the video in your notes app.\n\n**Download as SRT.** The standard subtitle format video editors and players understand: numbered cues with start and end times. Use it when you are putting the captions back onto a video in an editor or re-uploading captions to YouTube.\n\n**Download as VTT.** The Web Video Text Track format used by HTML5 web players. Same timed structure as SRT, in the format browsers expect.\n\nIf you want the file itself rather than text on a screen, the guide to [download youtube transcript](/download-youtube-transcript/) files walks through TXT, SRT and VTT with examples, straight from the same tool set up for exactly that.\n\nThe without-timestamps copy deserves a word of its own, because it is the one AI assistants want. Language models deal best with a single block of clean prose — timestamps between every line fragment the text and waste their attention. The same example, as the two copy modes return it:",
+      "body": "However you get the transcript, the last step is taking it somewhere useful. The tool gives you four ways out. If you want the file itself rather than text on a screen, the guide to [download youtube transcript](/download-youtube-transcript/) files walks through TXT, SRT and VTT with examples, straight from the same tool set up for exactly that.",
       "items": [
         {
+          "title": "Copy the text",
+          "body": "With or without timestamps, straight to your clipboard, ready to paste into notes, an email or a chat."
+        },
+        {
+          "title": "Download as TXT",
+          "body": "A plain text file of the whole transcript — the format for reading, printing, or filing the video in your notes app."
+        },
+        {
+          "title": "Download as SRT",
+          "body": "The standard subtitle format video editors and players understand: numbered cues with start and end times. Use it when you are putting the captions back onto a video in an editor or re-uploading captions to YouTube."
+        },
+        {
+          "title": "Download as VTT",
+          "body": "The Web Video Text Track format used by HTML5 web players. Same timed structure as SRT, in the format browsers expect."
+        },
+        {
           "title": "Example: the same transcript, two ways",
-          "body": "With timestamps:\n\n0:12 So today we're going to look at why margins slip in the second quarter.\n0:19 The short version is that shipping costs don't scale the way people assume.\n0:26 And once you see the numbers, the fix is fairly obvious.\n\nWithout timestamps, the same three cue lines come back as a single block: the 0:12, 0:19 and 0:26 markers are gone, there is no cue numbering, and the sentences run straight into each other as one paragraph of clean prose.\n\nThat block pastes cleanly into ChatGPT, Claude, a summary prompt or a document, with nothing to strip out first."
+          "body": "The without-timestamps copy deserves a word of its own, because it is the one AI assistants want: language models deal best with a single block of clean prose, and timestamps between every line fragment the text and waste their attention.\n\nWith timestamps:\n\n0:12 So today we're going to look at why margins slip in the second quarter.\n0:19 The short version is that shipping costs don't scale the way people assume.\n0:26 And once you see the numbers, the fix is fairly obvious.\n\nWithout timestamps, the same three cue lines come back as a single block: the 0:12, 0:19 and 0:26 markers are gone, there is no cue numbering, and the sentences run straight into each other as one paragraph of clean prose.\n\nThat block pastes cleanly into ChatGPT, Claude, a summary prompt or a document, with nothing to strip out first."
         }
       ]
     },
@@ -133,20 +166,15 @@
       "id": "troubleshooting",
       "title": "When a transcript will not come",
       "body": "Three things stop a transcript from appearing. Each has a cause you can check in seconds.",
-      "items": [
-        {
-          "title": "No Show transcript button",
-          "body": "The panel only appears when the video has at least one caption track. If the button is missing, the creator removed the captions or YouTube never generated any — there is genuinely nothing for the panel to show, and the tool will come back empty for the same reason."
-        },
-        {
-          "title": "Auto-captions missing on a video that should have them",
-          "body": "Speech recognition skips languages it does not support and gives up on audio it cannot parse — heavy background music, overlapping speakers, very poor recording. If the video is in a supported language and the audio is clean, the track usually appears within a while of upload; if not, it likely never will."
-        },
-        {
-          "title": "Private or age-restricted videos",
-          "body": "This site reads only the public caption tracks of public videos. Private, unlisted-protected and age-restricted videos block that access, so neither the tool nor YouTube's own panel can read them — no workaround is offered, because none should be."
-        }
-      ]
+      "table": {
+        "caption": "What stops a transcript, and why",
+        "columns": ["What you see", "Why"],
+        "rows": [
+          { "cells": ["No Show transcript button", "The panel only appears when the video has at least one caption track; if the button is missing, the creator removed the captions or YouTube never generated any — there is genuinely nothing for the panel to show, and the tool will come back empty for the same reason"] },
+          { "cells": ["Auto-captions missing on a video that should have them", "Speech recognition skips languages it does not support and gives up on audio it cannot parse — heavy background music, overlapping speakers, very poor recording. If the video is in a supported language and the audio is clean, the track usually appears within a while of upload; if not, it likely never will"] },
+          { "cells": ["Private or age-restricted videos", "This site reads only the public caption tracks of public videos. Private, unlisted-protected and age-restricted videos block that access, so neither the tool nor YouTube's own panel can read them — no workaround is offered, because none should be"] }
+        ]
+      }
     }
   ],
   "faq": [

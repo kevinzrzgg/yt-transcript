@@ -112,36 +112,29 @@
     {
       "id": "refunds",
       "title": "Asking for a refund",
-      "body": "Every refund request is read. Money taken for a plan that was not delivered is refunded.",
-      "items": [
-        {
-          "title": "First month",
-          "body": "New customers pay a low first-month price on Pro. If the plan does not suit you, cancel and ask within that first month."
-        },
-        {
-          "title": "What to send",
-          "body": "Use the [contact form](/contact/) with the address you paid with, the plan name, the date of the charge and what went wrong."
-        },
-        {
-          "title": "How you get it",
-          "body": "A refund goes back to the card or method you paid with. The payment provider sets how long the bank takes to show it."
-        }
-      ]
+      "body": "Every refund request is read; send it through the [contact form](/contact/). Money taken for a plan that was not delivered is refunded.",
+      "table": {
+        "caption": "How a refund is asked for and given",
+        "columns": ["Step", "What happens"],
+        "rows": [
+          { "cells": ["Send the request", "Use the contact form with the address you paid with, the plan name, the date of the charge and what went wrong."] },
+          { "cells": ["First month", "New customers pay a low first-month price on Pro. If the plan does not suit you, cancel and ask within that first month."] },
+          { "cells": ["Get the money back", "A refund goes back to the card or method you paid with. The payment provider sets how long the bank takes to show it."] }
+        ]
+      }
     },
     {
       "id": "what-has-no-refund",
       "title": "What has no price to refund",
-      "body": "The free tool costs nothing, so there is nothing to refund on it.",
-      "items": [
-        {
-          "title": "Free use",
-          "body": "Copying a transcript or downloading it runs on your own device with speech recognition for videos that carry captions, with no sign-in."
-        },
-        {
-          "title": "A video with no captions",
-          "body": "The free tool cannot read it. That is what the paid cloud model is for, and the [pricing page](/pricing/) shows how many minutes each plan includes."
-        }
-      ]
+      "body": "The free tool costs nothing, so there is nothing to refund on it — the [pricing page](/pricing/) shows how many minutes each paid plan includes.",
+      "table": {
+        "caption": "What has no price to refund",
+        "columns": ["Case", "Why there is nothing to refund"],
+        "rows": [
+          { "cells": ["Free use", "Copying a transcript or downloading it runs on your own device with speech recognition for videos that carry captions, with no sign-in."] },
+          { "cells": ["A video with no captions", "The free tool cannot read it. That is what the paid cloud model is for."] }
+        ]
+      }
     }
   ],
   "schema": {
