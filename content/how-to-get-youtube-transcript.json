@@ -1,6 +1,6 @@
 {
   "title": "How to Get a YouTube Transcript (3 Working Methods)",
-  "description": "Three working ways to get a YouTube transcript: the built-in panel, mobile, and auto-generated captions — or paste the link into the free tool and download it.",
+  "description": "Get a YouTube transcript free: the built-in panel, mobile, and auto-generated captions — or paste the link into the free transcript generator and download TXT, SRT or VTT.",
   "h1": "How to Get a YouTube Transcript",
   "heroText": "A YouTube transcript is the video's own caption track turned back into readable text. The fastest route is to paste the link into the [free tool](/); the manual ways are below if you would rather stay on YouTube.",
   "ctas": [
@@ -15,6 +15,11 @@
     }
   ],
   "sections": [
+    {
+      "id": "get-youtube-transcript",
+      "title": "Get a YouTube transcript for free",
+      "body": "The fastest way to get a YouTube transcript is to paste the video's link into the [free tool](/) on the home page. It works as a YouTube transcript generator: it reads the video's own caption track and returns readable, searchable text in seconds, with no account to create and no per-video limit. Copy it with or without timestamps, or save it as a TXT, SRT or VTT file — the [download guide](/download-youtube-transcript/) explains which format suits which use."
+    },
     {
       "id": "what-a-transcript-is",
       "title": "What you are actually getting",
@@ -148,6 +153,10 @@
     {
       "question": "How do I get a transcript of a YouTube video?",
       "answer": "The quickest free way is to paste the video's link into the [free tool](/) on the home page: it reads the video's own caption track and returns it as timestamped text you can copy or [download as a TXT, SRT or VTT file](/download-youtube-transcript/). On a desktop browser you can also do it without leaving YouTube: open the video, expand the description and click Show transcript. If the video has no caption track, there is nothing written to read on either path — see the troubleshooting section below."
+    },
+    {
+      "question": "Is there a free YouTube transcript generator?",
+      "answer": "Yes — the [free tool](/) on the home page works as one. Paste the video's link and it reads the video's own captions and lays the transcript out instantly, with no sign-up and no limit on videos per day."
     },
     {
       "question": "Do Shorts links work too?",
