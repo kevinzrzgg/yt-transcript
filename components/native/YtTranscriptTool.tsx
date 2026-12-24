@@ -67,10 +67,22 @@ export default function YtTranscriptTool({ ui }: Props) {
     setState("working");
     setError(null);
     live.current = true;
+    const ask = () =>
+      fetch(`/api/transcript?url=${encodeURIComponent(value.trim())}${track !== undefined ? `&lang=${encodeURIComponent((data?.tracks ?? [])[t]?.language ?? "")}&kind=${encodeURIComponent((data?.tracks ?? [])[t]?.kind ?? "")}` : ""}`, { signal: AbortSignal.timeout(30000) });
     try {
-      const res = await fetch(`/api/transcript?url=${encodeURIComponent(value.trim())}${track !== undefined ? `&lang=${encodeURIComponent((data?.tracks ?? [])[t]?.language ?? "")}&kind=${encodeURIComponent((data?.tracks ?? [])[t]?.kind ?? "")}` : ""}`, { signal: AbortSignal.timeout(30000) });
-      const body = await res.json().catch(() => ({}));
-      if (!live.current) return;
+      let res = await ask();
+      let body = await res.json().catch(() => ({}));
+      // YouTube's answer is intermittent from server addresses (the API's own
+      // message says "Try again"), so retry once automatically before showing
+      // an error, so an intermittent miss does not leave the visitor with no
+      // result.
+      if (res.status === 502 && body?.error === "provider_error" && live.current) {
+        await new Promise((r) => setTimeout(r, 1500));
+        if (!live.current) return;
+        res = await ask();
+        body = await res.json().catch(() => ({}));
+        if (!live.current) return;
+      }
       if (!res.ok) { setError(body.error || "network"); setState("error"); return; }
       setData(body);
       setTrackIndex(body.tracks.findIndex((x: Track) => x.language === body.track.language && x.kind === body.track.kind));
