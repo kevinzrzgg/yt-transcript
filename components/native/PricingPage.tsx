@@ -10,23 +10,25 @@ import { uiStringsFor } from "../../lib/ui-strings";
 export default function PricingPage({ config, content }: { config: SiteConfig; content: any }) {
   const ui = uiStringsFor(config.language || "en");
   const updated = config.routes.find((r) => r.path === "/pricing/")?.lastModified;
-  const prices: Record<string, [string, string | null]> = {
-    Free: ["$0", null], Pro: ["$1.39", "/mo first month"], "Pro (yearly)": ["$5.83", "/mo"],
-    Studio: ["$18", "/mo"], "Studio (yearly)": ["$15", "/mo"], "31-Day Pass": ["$15", "once"],
-  };
-  // The pricing contract's tier ids: every tier for sale gets its own
-  // checkout link, the monthly and the annual tier alike.
-  // Tier ids are the pricing contract's: free, pro, pro-annual, studio,
-  // studio-annual, minutes-pass.
-  const tierOf: Record<string, string> = {
-    Pro: "pro", "Pro (yearly)": "pro-annual", Studio: "studio", "Studio (yearly)": "studio-annual", "31-Day Pass": "minutes-pass",
-  };
-  const cta: Record<string, string> = {
-    Pro: "Get Pro", "Pro (yearly)": "Get Pro yearly", Studio: "Get Studio",
-    "Studio (yearly)": "Get Studio yearly", "31-Day Pass": "Buy the 31-Day Pass",
-  };
   const planSection = content.sections.find((s: any) => s.id === "plans");
   const rest = content.sections.filter((s: any) => s.id !== "plans");
+  const byTitle = new Map<string, any>((planSection?.items ?? []).map((it: any) => [it.title, it]));
+  const bodyOf = (title: string) => <RichText text={byTitle.get(title)?.body ?? ""} />;
+
+  // The owner's reference image: no shared Monthly/Yearly switcher above the
+  // cards — each paid card carries its own small Annual switch. The switch
+  // swaps that card between the monthly tier and the annual tier: its price,
+  // per-month note, terms and checkout link. Both variants stay in the HTML,
+  // so every tier (pro, pro-annual, studio, studio-annual, minutes-pass) keeps
+  // its checkout link in the served page; the card's CSS shows the one the
+  // switch selects. Default is monthly, with the intro first-month price.
+  const annualSwitch = (id: string) => (
+    <label className="plan-billing">
+      <input type="checkbox" id={id} className="plan-billing-input" />
+      Annual
+    </label>
+  );
+
   return (
     <PageShell config={config} path="/pricing/">
       <div className="ss-lines pricing-hero">
@@ -36,16 +38,34 @@ export default function PricingPage({ config, content }: { config: SiteConfig; c
       </div>
       <Section id="plans" title={planSection?.title}>
         <RichText text={planSection?.body ?? ""} />
-        <Plans periods={{ month: "Monthly", year: "Yearly" }}>
-          {planSection?.items?.map((it: any) => (
-            <PlanCard key={it.title} name={it.title} price={prices[it.title]?.[0] ?? ""} period={prices[it.title]?.[1]} billing={/yearly/i.test(it.title ?? "") ? "year" : "month"}
-              terms={<RichText text={it.body} />}
-              action={tierOf[it.title] ? (
-                <a className="button-primary" href={`/api/pay/checkout?plan=${tierOf[it.title]}`} data-shipsite-checkout="true" data-product={tierOf[it.title]}>
-                  {cta[it.title] ?? "Get started"}
-                </a>
-              ) : undefined} />
-          ))}
+        <Plans>
+          <PlanCard name="Free" price="$0" terms={bodyOf("Free")} />
+          <PlanCard name="Pro"
+            price={<><span className="when-month">$1.39</span><span className="when-year">$5.83</span></>}
+            period={<><span className="when-month">/mo first month</span><span className="when-year">/mo</span></>}
+            terms={<>
+              <span className="when-month">{bodyOf("Pro")}</span>
+              <span className="when-year"><span className="ss-small">Billed yearly.</span> {bodyOf("Pro (yearly)")}</span>
+            </>}
+            children={annualSwitch("billing-pro")}
+            action={<>
+              <a className="button-primary when-month" href="/api/pay/checkout?plan=pro" data-shipsite-checkout="true" data-product="pro">Get Pro</a>
+              <a className="button-primary when-year" href="/api/pay/checkout?plan=pro-annual" data-shipsite-checkout="true" data-product="pro-annual">Get Pro yearly</a>
+            </>} />
+          <PlanCard name="Studio"
+            price={<><span className="when-month">$18</span><span className="when-year">$15</span></>}
+            period={<><span className="when-month">/mo</span><span className="when-year">/mo</span></>}
+            terms={<>
+              <span className="when-month">{bodyOf("Studio")}</span>
+              <span className="when-year"><span className="ss-small">Billed yearly.</span> {bodyOf("Studio (yearly)")}</span>
+            </>}
+            children={annualSwitch("billing-studio")}
+            action={<>
+              <a className="button-primary when-month" href="/api/pay/checkout?plan=studio" data-shipsite-checkout="true" data-product="studio">Get Studio</a>
+              <a className="button-primary when-year" href="/api/pay/checkout?plan=studio-annual" data-shipsite-checkout="true" data-product="studio-annual">Get Studio yearly</a>
+            </>} />
+          <PlanCard name="31-Day Pass" price="$15" period="once" terms={bodyOf("31-Day Pass")}
+            action={<a className="button-primary" href="/api/pay/checkout?plan=minutes-pass" data-shipsite-checkout="true" data-product="minutes-pass">Buy the 31-Day Pass</a>} />
         </Plans>
         <p className="ss-small">
           Already on a paid plan?{" "}
