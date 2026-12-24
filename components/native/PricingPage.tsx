@@ -5,6 +5,7 @@ import RestorePurchase from "./RestorePurchase";
 import { PageShell } from "../site/SiteChrome";
 import { RichText, SectionBlocks } from "../site/PolicyParts";
 import { uiStringsFor } from "../../lib/ui-strings";
+import { ShipsitePlanAction } from "../ShipsitePlanAction";
 
 /** Pricing as a rate card: the plans first, the comparison after, questions last. */
 export default function PricingPage({ config, content }: { config: SiteConfig; content: any }) {
@@ -40,30 +41,38 @@ export default function PricingPage({ config, content }: { config: SiteConfig; c
         <RichText text={planSection?.body ?? ""} />
         <Plans>
           <PlanCard name="Free" price="$0" terms={bodyOf("Free")} />
-          <PlanCard name="Pro"
-            price={<><span className="when-month">$1.39</span><span className="when-year">$5.83</span></>}
-            period={<><span className="when-month">/mo first month</span><span className="when-year">/mo</span></>}
-            terms={<>
-              <span className="when-month">{bodyOf("Pro")}</span>
-              <span className="when-year"><span className="ss-small">Billed yearly.</span> {bodyOf("Pro (yearly)")}</span>
-            </>}
-            children={annualSwitch("billing-pro")}
-            action={<>
+          {/* Pro and Studio swap whole reading blocks with their Annual switch,
+              so each billing variant gets its own terms paragraph: the visible
+              paragraph holds only the text the visitor reads, keeping the
+              measure at 45-90 characters a line (pricing reading rhythm). */}
+          <article className="ss-plan">
+            <h3 className="ss-plan-name">Pro</h3>
+            <p className="ss-plan-price">
+              <span className="ss-plan-amount"><span className="when-month">$1.39</span><span className="when-year">$5.83</span></span>
+              <span className="ss-plan-period"><span className="when-month">/mo first month</span><span className="when-year">/mo</span></span>
+            </p>
+            <p className="ss-plan-terms when-month">{bodyOf("Pro")}</p>
+            <p className="ss-plan-terms when-year"><span className="ss-small">Billed yearly.</span> {bodyOf("Pro (yearly)")}</p>
+            {annualSwitch("billing-pro")}
+            <ShipsitePlanAction>
               <a className="button-primary when-month" href="/api/pay/checkout?plan=pro" data-shipsite-checkout="true" data-product="pro">Get Pro</a>
               <a className="button-primary when-year" href="/api/pay/checkout?plan=pro-annual" data-shipsite-checkout="true" data-product="pro-annual">Get Pro yearly</a>
-            </>} />
-          <PlanCard name="Studio"
-            price={<><span className="when-month">$18</span><span className="when-year">$15</span></>}
-            period={<><span className="when-month">/mo</span><span className="when-year">/mo</span></>}
-            terms={<>
-              <span className="when-month">{bodyOf("Studio")}</span>
-              <span className="when-year"><span className="ss-small">Billed yearly.</span> {bodyOf("Studio (yearly)")}</span>
-            </>}
-            children={annualSwitch("billing-studio")}
-            action={<>
+            </ShipsitePlanAction>
+          </article>
+          <article className="ss-plan">
+            <h3 className="ss-plan-name">Studio</h3>
+            <p className="ss-plan-price">
+              <span className="ss-plan-amount"><span className="when-month">$18</span><span className="when-year">$15</span></span>
+              <span className="ss-plan-period"><span className="when-month">/mo</span><span className="when-year">/mo</span></span>
+            </p>
+            <p className="ss-plan-terms when-month">{bodyOf("Studio")}</p>
+            <p className="ss-plan-terms when-year"><span className="ss-small">Billed yearly.</span> {bodyOf("Studio (yearly)")}</p>
+            {annualSwitch("billing-studio")}
+            <ShipsitePlanAction>
               <a className="button-primary when-month" href="/api/pay/checkout?plan=studio" data-shipsite-checkout="true" data-product="studio">Get Studio</a>
               <a className="button-primary when-year" href="/api/pay/checkout?plan=studio-annual" data-shipsite-checkout="true" data-product="studio-annual">Get Studio yearly</a>
-            </>} />
+            </ShipsitePlanAction>
+          </article>
           <PlanCard name="31-Day Pass" price="$15" period="once" terms={bodyOf("31-Day Pass")}
             action={<a className="button-primary" href="/api/pay/checkout?plan=minutes-pass" data-shipsite-checkout="true" data-product="minutes-pass">Buy the 31-Day Pass</a>} />
         </Plans>
