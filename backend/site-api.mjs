@@ -8,7 +8,7 @@
 // contact page.
 import { handleTranscript } from "./transcript.mjs";
 import { authConfig, authRoute } from "./auth.mjs";
-import { payPortal, payStatus, payPlan, payRestore, payCheckout, payReturn, payWebhook } from "./pay.mjs";
+import { payPortal, payStatus, payPlan, payRestore, payCheckout, payReturn, payWebhook, payAbandonedSummary, payRecoveryRun } from "./pay.mjs";
 
 const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
 const rid = (p) => `${p}_${crypto.randomUUID().replace(/-/g, "").slice(0, 24)}`;
@@ -71,6 +71,9 @@ export async function apiRoute(request, env, ctx) {
   if (pathname === "/api/pay/webhook") return request.method === "POST" ? payWebhook(request, env, ctx) : json(405, { error: "method" });
   if (pathname === "/api/pay/portal") return payPortal(request, env, ctx);
   if (pathname === "/api/pay/restore") return request.method === "POST" ? payRestore(request, env) : json(405, { error: "method" });
+  // Checkout recovery: GET answers aggregate counts only (funnel step 8);
+  // POST runs one token-gated recovery pass (mark abandoned, one reminder).
+  if (pathname === "/api/pay/abandoned") return request.method === "GET" ? payAbandonedSummary(request, env) : request.method === "POST" ? payRecoveryRun(request, env) : json(405, { error: "method" });
   if (pathname.startsWith("/api/pay/")) return json(503, { error: "not_connected", message: "Plans are not connected on this site yet." });
   return json(404, { error: "not_found" });
 }

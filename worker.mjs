@@ -174,6 +174,7 @@ export function publicHostRedirect(request, env) {
 // Keep only public content-addressed styles at the edge. Never substitute a
 // different version for a replay, or cache the HTML of a missing asset.
 import { apiRoute } from "./backend/site-api.mjs";
+import { runCheckoutRecovery } from "./backend/pay.mjs";
 
 async function retainedStyle(request, response, env, ctx) {
   const url = new URL(request.url);
@@ -250,5 +251,14 @@ export default {
     }
     const status = permanentRedirectStatus(response.status);
     return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
+  },
+
+  // Hourly checkout-recovery pass (wrangler.toml [env.*.triggers]): confirms
+  // each expired unpaid checkout against the payment provider, marks the
+  // confirmed ones abandoned and sends at most one consented reminder each.
+  // With no expired unpaid checkout in the table it reads one row and stops —
+  // nothing runs, nothing is faked.
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(runCheckoutRecovery(env).catch((err) => console.warn(`checkout-recovery: ${err?.message ?? err}`)));
   },
 };
