@@ -2,6 +2,10 @@
 .skip-link{position:absolute;left:8px;top:-60px;z-index:50;background:var(--surface);color:var(--accent);padding:10px 16px;border:2px solid var(--accent);border-radius:10px}
 .skip-link:focus{top:8px}
 .site-header{position:sticky;top:0;z-index:20;background:var(--background)}
+/* The how-to page's input sits under a one-line hint. A sticky header would cover
+   it at 320×568, so the header scrolls away on that page only. The class is on
+   body: the header is a sibling of main, not a descendant of the page wrapper. */
+body.page-how-to .site-header{position:static}
 .site-header-row{display:flex;align-items:center;gap:24px;max-width:1120px;margin:0 auto;padding:10px 24px;min-height:60px}
 .brand{display:inline-flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-family:var(--heading-font);font-weight:600;font-size:18px}
 .brand svg{flex:none}
@@ -32,6 +36,13 @@ main{display:block}
 .ss-hero{max-width:1120px;margin:0 auto;padding:24px 24px 0}
 .ss-hero-head{margin-bottom:12px}
 .ss-hero-head h1{font-size:clamp(26px,3vw,38px);margin:0}
+/* The how-to hint is a span inside the H1 so the kit keeps it above the tool.
+   It reads as body type, not a second heading line. The header is not sticky
+   here, so the input stays visible at 320×568 and on desktop. */
+body.page-how-to .ss-hero { scroll-margin-top: 8px; }
+body.page-how-to .ss-hero-head h1 { display: flex; flex-direction: column; align-items: center; gap: var(--space-2xs-xs); }
+body.page-how-to .guide-tool-hint { display: block; font-family: var(--font-body, inherit); font-size: var(--text-body); font-weight: 400; line-height: 1.5; letter-spacing: 0; color: var(--muted); max-inline-size: 42rem; text-wrap: balance; }
+body.page-how-to .ss-hero-tool .ss-tool { min-height: 0; justify-content: flex-start; }
 .ss-tool{background:var(--surface);border-radius:var(--radius);padding:28px;min-height:420px;display:flex;flex-direction:column;gap:20px}
 .ss-tool-body{display:grid;gap:20px}
 .ss-tool-part{display:flex;flex-direction:column;gap:12px}

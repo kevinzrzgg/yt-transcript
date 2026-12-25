@@ -1,10 +1,13 @@
-import { Fragment } from "react";
+"use client";
+
+import { Fragment, useEffect } from "react";
 import type { PageContent } from "../../lib/content";
 import type { Route, SiteConfig } from "../../lib/site-config";
-import { Closing, Cards, Faq, Points, Section } from "../Layout";
+import { Closing, Cards, Faq, HeroTool, Points, Section } from "../Layout";
 import { PageShell } from "../site/SiteChrome";
 import { DataTable, RichText } from "../site/PolicyParts";
 import { uiStringsFor } from "../../lib/ui-strings";
+import YtTranscriptTool from "./YtTranscriptTool";
 
 type Props = { route: Route; content: PageContent; config: SiteConfig };
 
@@ -26,30 +29,25 @@ function Prose({ text }: { text: string }) {
   );
 }
 
-/** The how-to guide: the methods first (cards), troubleshooting after, questions last. */
+/** The how-to page: the tool under the H1, then the six opening answers, then the rest of the guide. */
 export default function HowToGetTranscriptPage({ route, content, config }: Props) {
   const language = config.language || "en";
   const ui = uiStringsFor(language);
   const sections = content.sections ?? [];
   const faq = content.faq ?? [];
-  const updated = config.routes.find((r) => r.path === route.path)?.lastModified;
-  const ctas = (content as { ctas?: { label: string; href: string; primary?: boolean }[] }).ctas ?? [];
+  const hint = content.heroText?.split(/(?<=\.)\s/)[0] ?? "";
+  useEffect(() => {
+    document.body.classList.add("page-how-to");
+    return () => document.body.classList.remove("page-how-to");
+  }, []);
   return (
-    <PageShell config={config} path={route.path}>
-      <div className="ss-lines pricing-hero">
-        <h1>{content.h1}</h1>
-        <p><RichText text={content.heroText} /></p>
-        {updated ? <p className="policy-updated">{ui.lastUpdated} <time dateTime={updated}>{updated}</time></p> : null}
-        {ctas.length ? (
-          <div className="hero-ctas">
-            {ctas.map((cta) => (
-              <a key={cta.label} href={cta.href} className={cta.primary ? "button-primary" : "ss-secondary"}>
-                {cta.label}
-              </a>
-            ))}
-          </div>
-        ) : null}
-      </div>
+    <PageShell config={config} path={route.path} language={language}>
+      <HeroTool
+        id="tool"
+        title={<>{content.h1}<span className="guide-tool-hint">{hint}</span></>}
+      >
+        <YtTranscriptTool ui={ui} />
+      </HeroTool>
       {sections.map((section) => (
         <Section key={section.id} id={section.id} title={section.title}>
           {section.body ? <Prose text={section.body} /> : null}
@@ -74,7 +72,7 @@ export default function HowToGetTranscriptPage({ route, content, config }: Props
       ))}
       {faq.length ? <Faq items={faq} /> : null}
       <Closing id="use" title={ui.useFreeTitle} line={ui.useFreeLine}
-        action={<a className="button-primary" href="/#tool">{ui.backToTool}</a>} />
+        action={<a className="button-primary" href="#tool">{ui.backToTool}</a>} />
     </PageShell>
   );
 }
