@@ -2,28 +2,55 @@
   "title": "How to Get a YouTube Transcript (3 Working Methods)",
   "description": "Get a YouTube transcript free: the built-in panel, mobile and auto captions — or paste the link into the free generator and download TXT, SRT or VTT.",
   "h1": "How to Get a YouTube Transcript",
-  "heroText": "A YouTube transcript is the video's own caption track turned back into readable text. The manual ways from YouTube itself are below; the [free tool](/) does it in one paste if you would rather not leave the site.",
-  "ctas": [
-    {
-      "label": "Paste a link and get the transcript",
-      "href": "/",
-      "primary": true
-    },
-    {
-      "label": "See what the paid plans add",
-      "href": "/pricing/"
-    }
-  ],
+  "heroText": "Paste a YouTube link above and read the timestamped transcript, then copy it or download TXT, SRT or VTT.",
   "sections": [
     {
       "id": "get-youtube-transcript",
-      "title": "Get a YouTube transcript for free",
-      "body": "The fastest way to get a YouTube transcript is to paste the video's link into the [free tool](/) on the home page: no account to create and no per-video limit. Copy the transcript with or without timestamps, or save it as a TXT, SRT or VTT file — the [download guide](/download-youtube-transcript/) explains which format suits which use."
+      "title": "Get a YouTube transcript",
+      "body": "To get a YouTube transcript, paste the video link into the free youtube transcript generator on this page. It returns the caption track as timestamped lines you can read without leaving the page. The same generator is also on the [home tool](/). When the file matters more than the on-screen text, the [download guide](/download-youtube-transcript/) walks through TXT, SRT and VTT."
+    },
+    {
+      "id": "three-steps",
+      "title": "Three steps on this page",
+      "steps": [
+        {
+          "title": "Paste the link",
+          "body": "Drop a YouTube watch, Shorts or youtu.be link into the box under the heading, or type the video ID."
+        },
+        {
+          "title": "Read the timestamped lines",
+          "body": "Press Get transcript. Each cue shows its time and the words, and you can search inside the text."
+        },
+        {
+          "title": "Copy or download",
+          "body": "Copy the words, or save TXT, SRT or VTT. The [download guide](/download-youtube-transcript/) says which file fits which job."
+        }
+      ]
+    },
+    {
+      "id": "example-loaded",
+      "title": "Example loaded in the tool",
+      "body": "The empty result offers Me at the zoo, YouTube's first public video (https://www.youtube.com/watch?v=jNQXAC9IVRw). Press Try an example video and the link fills the box, which you can edit before you run it. The worked lines sit in the result, not above the input:\n\n0:01 all right, so here we are in front of the elephants\n0:04 the cool thing about these guys is that they have really, really long trunks\n0:09 and that's pretty much all there is to say"
+    },
+    {
+      "id": "copy-or-download",
+      "title": "Copy or download TXT, SRT, VTT",
+      "body": "After the transcript appears, Copy puts the text on your clipboard with or without timestamps. Download saves a file: TXT for notes and quotes, SRT or VTT when a player or editor needs timed cues. The [download guide](/download-youtube-transcript/) shows a worked file of each kind. The [home tool](/) offers the same three downloads."
+    },
+    {
+      "id": "page-and-panel",
+      "title": "This page and the YouTube panel",
+      "body": "This page's generator and YouTube's own transcript panel both read the same caption track. Use the box above when you want the text, a search and a file without opening the video. Use the panel on youtube.com when you are already watching and only need to scan a line. Mobile and auto-caption limits are in the methods further down."
+    },
+    {
+      "id": "when-no-captions",
+      "title": "When no captions come back",
+      "body": "If the video has no caption track, the generator says so instead of inventing words. Turn captions on in YouTube first, or pick another language track when one is listed. A private, deleted or age-gated video cannot be read from a public link. The methods below cover the desktop panel, the mobile workaround and what auto-generated captions leave out."
     },
     {
       "id": "what-a-transcript-is",
       "title": "What you are actually getting",
-      "body": "Every video that has captions carries one or more caption tracks — a timed list of short text lines that YouTube plays over the video. A transcript is that same track laid out as continuous text you can read, search, copy and keep. Nothing is transcribed from scratch: you are taking the captions YouTube already has and making them portable.\n\nThere are four routes to it. The first, and the fastest, is the site's own [free tool](/) — the next section walks through it. The other three are manual: the transcript panel on the YouTube desktop site, a workaround on mobile, and understanding what auto-generated captions can and cannot give you. Each is covered in turn below, with its limits stated plainly, so you can pick the right one for your video.",
+      "body": "Every video that has captions carries one or more caption tracks — a timed list of short text lines that YouTube plays over the video. A transcript is that same track laid out as continuous text you can read, search, copy and keep. Nothing is transcribed from scratch: you are taking the captions YouTube already has and making them portable.\n\nThere are four routes to it. The first is the generator on this page, also linked from the [home tool](/). The other three are manual: the transcript panel on the YouTube desktop site, a workaround on mobile, and understanding what auto-generated captions can and cannot give you. Each is covered in turn below, with its limits stated plainly, so you can pick the right one for your video.",
       "table": {
         "caption": "The four routes to a transcript, and each one's limit",
         "columns": ["Route", "What you do", "The limit"],
@@ -38,23 +65,15 @@
     {
       "id": "free",
       "title": "How to Get a YouTube Transcript for Free",
-      "body": "The [free tool](/) on this site's home page takes the link and lays the transcript out in seconds — no account to create, no trial to start and no per-video limit. Four steps, under a minute:",
+      "body": "The generator above, and the same one on the [home tool](/), needs no account, no trial and no per-video limit. A few details that sit outside the three steps at the top:",
       "steps": [
         {
-          "title": "Copy the video's link",
-          "body": "In the YouTube app, tap Share, then Copy link. In a desktop browser, copy the URL from the address bar."
+          "title": "Where the link comes from",
+          "body": "In the YouTube app, tap Share, then Copy link. In a desktop browser, copy the URL from the address bar. A Shorts or youtu.be link works the same way."
         },
         {
-          "title": "Paste it into the free tool",
-          "body": "Open the [free tool](/) on the home page and paste the link."
-        },
-        {
-          "title": "Read the transcript",
-          "body": "The caption track comes back laid out as timestamped lines. If the video has more than one track, pick the one you want first; type in the search box to jump to any word or phrase."
-        },
-        {
-          "title": "Copy it or download a file",
-          "body": "Copy the text with or without timestamps, or save a TXT, SRT or VTT file. The [download youtube transcript](/download-youtube-transcript/) guide explains which format suits notes, subtitles or an AI assistant."
+          "title": "More than one caption track",
+          "body": "If the video has more than one track, pick the one you want before you read. The search box jumps to any word or phrase inside the lines."
         }
       ]
     },

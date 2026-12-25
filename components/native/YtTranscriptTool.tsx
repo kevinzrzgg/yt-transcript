@@ -48,10 +48,9 @@ function download(name: string, mime: string, text: string) {
 const SAMPLE_URL = "https://www.youtube.com/watch?v=jNQXAC9IVRw";
 
 // The public example ("Me at the zoo", YouTube's first video) plays a canned
-// transcript instead of a network call. It is on screen from the first paint:
-// a working, verifiable result sits below the empty customer input before any
-// interaction, and "Try an example video" reloads it. The customer's own Get
-// transcript run keeps the live fetch.
+// transcript instead of a network call. It stays one click away inside the
+// empty result ("Try an example video") so the visitor can edit the URL. The
+// customer's own Get transcript run keeps the live fetch.
 const SAMPLE_TRANSCRIPT: Transcript = {
   video_id: "jNQXAC9IVRw",
   title: "Me at the zoo",
@@ -67,14 +66,14 @@ const SAMPLE_TRANSCRIPT: Transcript = {
 
 export default function YtTranscriptTool({ ui }: Props) {
   const [url, setUrl] = useState("");
-  const [state, setState] = useState<"idle" | "working" | "success" | "error">("success");
+  const [state, setState] = useState<"idle" | "working" | "success" | "error">("idle");
   const [error, setError] = useState<string | null>(null);
-  const [data, setData] = useState<Transcript | null>(SAMPLE_TRANSCRIPT);
+  const [data, setData] = useState<Transcript | null>(null);
   const [trackIndex, setTrackIndex] = useState(0);
   const [query, setQuery] = useState("");
   const [timestamps, setTimestamps] = useState(true);
   const [copied, setCopied] = useState(false);
-  const [isSample, setIsSample] = useState(true);
+  const [isSample, setIsSample] = useState(false);
   const resultRef = useRef<HTMLDivElement>(null);
   const live = useRef(false);
 
@@ -175,9 +174,11 @@ export default function YtTranscriptTool({ ui }: Props) {
               <div className="bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={50}><i /></div>
             </div>
           ) : null}
-          <p className="meta" data-product-demo="public-sample">
-            <button type="button" className="link-button" data-demo-sample data-shipsite-sample onClick={loadSample}>Try an example video</button>
-          </p>
+          {data ? (
+            <p className="meta" data-product-demo="public-sample">
+              <button type="button" className="link-button" data-demo-sample onClick={loadSample}>Try an example video</button>
+            </p>
+          ) : null}
         </Fields>
       }
       result={
@@ -206,7 +207,12 @@ export default function YtTranscriptTool({ ui }: Props) {
               <button type="button" className="btn-secondary" data-shipsite-export="txt" data-tool-download="txt" onClick={() => download(`${fileBase}.txt`, "text/plain;charset=utf-8", text)}>{fill(ui.download, { format: "TXT" })}</button>
             </div>
           </div>
-        ) : null
+        ) : (
+          <div className="result" data-tool-output data-state="empty" data-product-demo="public-sample">
+            <p className="meta">Paste a YouTube link to read its timestamped transcript here. Or load the example and edit the URL.</p>
+            <button type="button" className="link-button" data-demo-sample data-shipsite-sample onClick={loadSample}>Try an example video</button>
+          </div>
+        )
       }
       options={
         data ? (
