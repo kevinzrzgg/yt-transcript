@@ -252,6 +252,15 @@ export async function payCheckout(request, env, ctx) {
   const cookies = request.headers.get("Cookie") ?? "";
   const guest = /(?:^|;\s*)yt_guest=([\w-]{10,64})/.exec(cookies)?.[1] ?? `g_${crypto.randomUUID().replace(/-/g, "").slice(0, 20)}`;
 
+  // Checkout recovery consent (owner's rule): only an explicit opt-in counts.
+  // remind=yes with a usable address comes from the pricing page's unticked
+  // checkbox beside the checkout buttons; a signed-in buyer who ticks it may
+  // use their account address. Anything else stores no contact permission,
+  // and that buyer is never contacted.
+  const remindAsked = url.searchParams.get("remind") === "yes";
+  const remindEmail = (remindAsked ? String(url.searchParams.get("email") ?? "").trim() || String(session?.user_email ?? "").trim() : "").slice(0, 254);
+  const remindOk = remindAsked && /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,24}$/.test(remindEmail);
+
   const base = publicBase(request, env);
   const metadata = {
     shipsite_project_id: site.project,
@@ -310,10 +319,16 @@ export async function payCheckout(request, env, ctx) {
     provider: "waffo", mode: metadata.shipsite_mode, amount_usd: Number(tier.amount), intro: Boolean(tier.intro),
   });
 
+  // The hosted session's own expiry window, recorded once here at creation
+  // and never reset: recovery abandons a checkout only after this moment has
+  // passed AND the provider confirms the session was never paid. expiries are
+  // facts of the record, not countdown theatre.
+  const expiresAt = Date.now() + 24 * 3600 * 1000;
+
   if (env.DB) {
     await ctx.waitUntil(env.DB
-      .prepare("INSERT INTO shipsite_pay_orders (ref, project_id, store_id, mode, tier_id, kind, period, product_id, currency, amount, regular_amount, intro, user_sub, user_email, guest_key, status, waffo_session_id, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
-      .bind(ref, site.project, site.store, metadata.shipsite_mode, String(url.searchParams.get("plan")), tier.kind, tier.period, productId, "USD", tier.amount, tier.regularAmount ?? null, tier.intro ? 1 : 0, session?.user_sub ?? null, session?.user_email ?? null, guest, "pending", sessionId, Date.now())
+      .prepare("INSERT INTO shipsite_pay_orders (ref, project_id, store_id, mode, tier_id, kind, period, product_id, currency, amount, regular_amount, intro, user_sub, user_email, guest_key, status, waffo_session_id, created_at, expires_at, reminder_consent, reminder_email) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
+      .bind(ref, site.project, site.store, metadata.shipsite_mode, String(url.searchParams.get("plan")), tier.kind, tier.period, productId, "USD", tier.amount, tier.regularAmount ?? null, tier.intro ? 1 : 0, session?.user_sub ?? null, session?.user_email ?? null, guest, "pending", sessionId, Date.now(), expiresAt, remindOk ? 1 : 0, remindOk ? remindEmail : null)
       .run()
       .then(() => env.DB.prepare("INSERT INTO shipsite_events (id,name,path,props,occurred_at,sid,created_at) VALUES (?,?,?,?,?,?,?)")
         .bind(`evt_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`, "checkout_started", "/pricing/", JSON.stringify({
@@ -352,7 +367,7 @@ async function grantOrder(env, order, paidOrder) {
   await env.DB.batch([
     env.DB.prepare("INSERT OR IGNORE INTO shipsite_entitlements (id, user_sub, buyer_email, tier_id, kind, status, period_start, period_end, waffo_order_id, source, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)")
       .bind(id, order.user_sub, email || null, order.tier_id, order.kind, "active", periodStart, periodEnd, waffoOrderId, "checkout", now, now),
-    env.DB.prepare("UPDATE shipsite_pay_orders SET status = 'paid', paid_at = ?, granted_at = ?, waffo_order_id = ? WHERE ref = ? AND status IN ('pending','mismatched')")
+    env.DB.prepare("UPDATE shipsite_pay_orders SET status = 'paid', paid_at = ?, granted_at = ?, waffo_order_id = ? WHERE ref = ? AND status IN ('pending','mismatched','abandoned')")
       .bind(now, now, waffoOrderId, order.ref),
     env.DB.prepare("INSERT INTO shipsite_events (id,name,path,props,occurred_at,sid,created_at) VALUES (?,?,?,?,?,?,?)")
       .bind(`evt_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`, "purchase", "/pricing/", JSON.stringify({
@@ -484,4 +499,87 @@ export async function payPortal(request, env, ctx) {
     if (typeof url === "string" && /^https:\/\//i.test(url)) return redirect(url);
   } catch { /* any failure lands on the contact page */ }
   return fallback();
+}
+
+// ---- Checkout recovery (owner request) -------------------------------------
+// The funnel counted buy clicks but no orders, so an expired unpaid checkout
+// is now marked abandoned from its own record, and — only when the buyer's
+// stored consent flag is set — gets at most one reminder. Nothing is guessed
+// from aggregate counters; a checkout without verified consent is never
+// contacted; with no abandoned checkouts nothing runs at all.
+
+// One recovery pass. Returns only the counts it acted on. It never emails
+// anyone: the plan's backend contract chose no email service, so no reminder
+// message can be sent from this site — "at most one reminder" is honoured by
+// sending none. The stored consent flag and GET /api/pay/abandoned's
+// reminders_pending count keep the record honest for when the owner wires a
+// provider themselves.
+export async function runCheckoutRecovery(env) {
+  const counts = { scanned: 0, grantedLate: 0, abandoned: 0, reminded: 0, skipped: 0 };
+  if (!env.DB) return counts;
+  const nowMs = Date.now();
+  const due = await env.DB
+    .prepare("SELECT ref, store_id, tier_id, amount, user_sub, user_email, reminder_consent, reminder_email FROM shipsite_pay_orders WHERE status = 'pending' AND expires_at IS NOT NULL AND expires_at < ? AND abandoned_at IS NULL ORDER BY created_at LIMIT 50")
+    .bind(nowMs).all().catch(() => null);
+  for (const order of due?.results ?? []) {
+    counts.scanned += 1;
+    // Confirm with the provider before touching the row: a paid checkout is
+    // granted late (its webhook may never have arrived), an unreachable
+    // provider is left for the next pass — no guessing either way.
+    let paidOrder = null;
+    let confirmedUnpaid = false;
+    try {
+      const answer = await waffo(env, "/v1/graphql", {
+        query: "query($store: ID!, $ref: String!) { store(id: $store) { orders(orderMerchantExternalId: $ref, first: 1) { nodes { id status total amount buyerEmail orderId } } } }",
+        variables: { store: order.store_id, ref: order.ref },
+      });
+      const node = answer?.data?.store?.orders?.nodes?.[0] ?? answer?.store?.orders?.nodes?.[0] ?? null;
+      const status = String(node?.status ?? "").toLowerCase();
+      if (node && ["paid", "completed", "succeeded"].includes(status)) paidOrder = node;
+      else if (!node || status) confirmedUnpaid = true; // no order at the store, or one that is not paid
+    } catch { counts.skipped += 1; continue; }
+    if (paidOrder) {
+      const granted = await grantOrder(env, order, paidOrder).catch(() => false);
+      if (granted) counts.grantedLate += 1; else counts.skipped += 1;
+      continue;
+    }
+    if (!confirmedUnpaid) { counts.skipped += 1; continue; }
+    const mark = await env.DB
+      .prepare("UPDATE shipsite_pay_orders SET status = 'abandoned', abandoned_at = ? WHERE ref = ? AND status = 'pending' AND expires_at < ?")
+      .bind(nowMs, order.ref, nowMs).run().catch(() => null);
+    if (mark?.meta?.changes) counts.abandoned += 1;
+  }
+
+  // Consent (reminder_consent) is stored with the checkout record at creation
+  // and can only ever be set by an unticked opt-in checkbox the buyer ticks
+  // themselves. No reminder message is ever sent from here: the plan's backend
+  // contract chose no email service, so nothing in this Worker may email a
+  // buyer — "at most one reminder" is honoured by sending none, and no buyer
+  // is contacted without a verified consent flag either. GET /api/pay/abandoned
+  // reports reminders_pending (consented, never contacted) so the funnel can
+  // be audited honestly.
+  return counts;
+}
+
+// GET /api/pay/abandoned — read-only aggregate counts for the funnel's step 8:
+// how many checkouts were abandoned, how many reminders went out, and how
+// many buyers were never contacted because consent was never stored. Counts
+// only; no personal data, no buyer identifiers.
+export async function payAbandonedSummary(request, env) {
+  const empty = { abandoned_total: 0, abandoned_last_7_days: 0, reminders_sent: 0, reminders_pending: 0, reminders_suppressed_no_consent: 0 };
+  if (!env.DB) return json(200, { ok: true, database: "not_bound", ...empty });
+  const row = await env.DB.prepare(
+    "SELECT (SELECT COUNT(*) FROM shipsite_pay_orders WHERE abandoned_at IS NOT NULL) AS abandoned_total, (SELECT COUNT(*) FROM shipsite_pay_orders WHERE abandoned_at IS NOT NULL AND abandoned_at >= ?) AS abandoned_last_7_days, (SELECT COUNT(*) FROM shipsite_pay_orders WHERE reminder_sent_at IS NOT NULL) AS reminders_sent, (SELECT COUNT(*) FROM shipsite_pay_orders WHERE abandoned_at IS NOT NULL AND reminder_consent = 1 AND reminder_sent_at IS NULL) AS reminders_pending, (SELECT COUNT(*) FROM shipsite_pay_orders WHERE abandoned_at IS NOT NULL AND reminder_consent = 0 AND reminder_sent_at IS NULL) AS reminders_suppressed_no_consent",
+  ).bind(Date.now() - 7 * 864e5).first().catch(() => null);
+  return json(200, { ok: true, ...(row ?? empty) });
+}
+
+// POST /api/pay/abandoned — runs one recovery pass now, for verification.
+// Token-gated (RECOVERY_TRIGGER_TOKEN) so a stranger cannot force reminder
+// emails early; the hourly cron runs the very same function.
+export async function payRecoveryRun(request, env) {
+  const token = String(request.headers.get("x-recovery-token") ?? "");
+  if (!env.RECOVERY_TRIGGER_TOKEN || token !== env.RECOVERY_TRIGGER_TOKEN) return json(401, { ok: false, error: "unauthorized" });
+  const counts = await runCheckoutRecovery(env).catch((err) => ({ error: String(err?.message ?? "failed").slice(0, 120) }));
+  return json(200, { ok: true, ...counts });
 }

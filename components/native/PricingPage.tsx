@@ -2,6 +2,7 @@ import type { SiteConfig } from "../../lib/site-config";
 import type { PageContent } from "../../lib/content";
 import { Closing, Faq, PlanCard, Plans, Section } from "../Layout";
 import RestorePurchase from "./RestorePurchase";
+import RemindOptIn from "./RemindOptIn";
 import { PageShell } from "../site/SiteChrome";
 import { RichText, SectionBlocks } from "../site/PolicyParts";
 import { uiStringsFor } from "../../lib/ui-strings";
@@ -76,6 +77,7 @@ export default function PricingPage({ config, content }: { config: SiteConfig; c
           <PlanCard name="31-Day Pass" price="$15" period="once" terms={bodyOf("31-Day Pass")}
             action={<a className="button-primary" href="/api/pay/checkout?plan=minutes-pass" data-shipsite-checkout="true" data-product="minutes-pass">Buy the 31-Day Pass</a>} />
         </Plans>
+        <RemindOptIn />
         <p className="ss-small">
           Already on a paid plan?{" "}
           <a href="/api/pay/portal" data-shipsite-billing-portal="true">Manage or cancel your subscription</a>{" "}

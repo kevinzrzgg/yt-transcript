@@ -178,3 +178,11 @@ p,li{text-wrap:pretty}
 .ss-lead{text-wrap:balance;max-inline-size:55rem}
 /* reading width: the page's one measure */
 .ss-flow :is(p,li),.ss-faq :is(p,li),.policy-checked{max-inline-size:var(--reading-measure)}
+/* checkout reminder opt-in: one unticked checkbox with its own email box,
+   beside the checkout calls to action — the consent is explicit or absent,
+   and an unticked box adds nothing to any checkout link */
+.reminder-optin{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:24px;max-inline-size:var(--reading-measure)}
+.reminder-optin label{display:inline-flex;align-items:center;gap:10px;font-size:16px;color:var(--text);cursor:pointer}
+.reminder-optin input[type=checkbox]{inline-size:20px;block-size:20px;accent-color:var(--accent);flex:none}
+.reminder-optin input[type=email]{inline-size:min(18rem,100%);padding:8px 12px;font-size:16px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text)}
+.reminder-optin input[type=email]:focus-visible{outline:3px solid var(--secondary);outline-offset:2px}
