@@ -1,6 +1,6 @@
 {
-  "title": "Yt Transcript – Free YouTube Transcript with Timestamps",
-  "description": "Paste a YouTube link and get the full transcript with timestamps. Search, copy or download TXT, SRT and VTT. Free, no sign-up.",
+  "title": "YT Transcript Generator – Free YouTube Transcript with Timestamps",
+  "description": "Free YT transcript generator: paste a YouTube link and read its timestamped captions in seconds. No sign-up, no daily count. Copy the text or download TXT, SRT or VTT.",
   "brandName": "Yt Transcript",
   "domain": "yt-transcript.shipsite-preview.dev",
   "language": "en",
@@ -9,8 +9,8 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Yt Transcript – Free YouTube Transcript with Timestamps",
-      "description": "Paste a YouTube link and read its transcript with timestamps. Free, no sign-up, no daily count. Copy the text or download it as TXT, SRT or VTT.",
+      "title": "YT Transcript Generator – Free YouTube Transcript with Timestamps",
+      "description": "Free YT transcript generator: paste a YouTube link and read its timestamped captions in seconds. No sign-up, no daily count. Copy the text or download TXT, SRT or VTT.",
       "index": true,
       "canonical": "/",
       "navLabel": "YT Transcript",

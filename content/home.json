@@ -1,6 +1,6 @@
 {
-  "title": "Yt Transcript – Free YouTube Transcript with Timestamps",
-  "description": "Paste a YouTube link and read its transcript with timestamps. Free, no sign-up, no daily count. Copy the text or download it as TXT, SRT or VTT.",
+  "title": "YT Transcript Generator – Free YouTube Transcript with Timestamps",
+  "description": "Free YT transcript generator: paste a YouTube link and read its timestamped captions in seconds. No sign-up, no daily count. Copy the text or download TXT, SRT or VTT.",
   "h1": "Yt Transcript",
   "heroText": "A free YouTube transcript generator: paste a link and read its caption track as timestamped text in about 1–3 seconds. Switch caption tracks, then copy or download TXT, SRT or VTT — no sign-in, no daily count.",
   "ctas": [
@@ -11,6 +11,11 @@
     }
   ],
   "sections": [
+    {
+      "id": "generator",
+      "title": "A free YT transcript generator",
+      "body": "Paste a YouTube link and this YT transcript generator reads the caption track as timestamped text in about 1–3 seconds. Switch caption tracks, then copy or download TXT, SRT or VTT — no sign-in, no daily count."
+    },
     {
       "id": "how-it-works",
       "title": "From link to transcript: how the generator works",
