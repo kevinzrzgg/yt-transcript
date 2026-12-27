@@ -14,7 +14,7 @@
     {
       "id": "generator",
       "title": "A free YT transcript generator",
-      "body": "Paste a YouTube link and this YT transcript generator reads the caption track as timestamped text in about 1–3 seconds. Switch caption tracks, then copy or download TXT, SRT or VTT — no sign-in, no daily count."
+      "body": "The transcript is the video's own caption track, word for word — not a summary and not a re-typing — so what you read here is exactly what YouTube plays under the video. Because it is real text, you can select any line and quote a sentence with its time attached for notes or citations. That fidelity is what makes this YT transcript generator worth a bookmark."
     },
     {
       "id": "how-it-works",
@@ -68,6 +68,21 @@
           "body": "Free shows the video's title and an empty track list; a paid cloud transcription reads its speech, those minutes are sold."
         }
       ]
+    },
+    {
+      "id": "text-only",
+      "title": "Extract the text only (no timestamps)",
+      "body": "Some jobs want the words without the clock. Switch the Timestamps toggle off and this yt transcript extractor strips every cue time from the read: “Me at the zoo” stops being a run of 0:00 and 0:04 marks and becomes three plain sentences you can paste straight into a document. Copy grabs the clean text, or save it as a TXT file. When you need the times again — for a citation, or to find a moment in a long talk — one switch brings them back. Try it on your own video: [extract the text only](#url)."
+    },
+    {
+      "id": "which-videos",
+      "title": "Which videos you can get a transcript for",
+      "body": "A youtube transcript extractor reads what YouTube itself carries: caption tracks. Any public video that has captions — manual or automatic, 19 seconds or two hours — comes back in full, and when a video carries several tracks, the Caption track select moves between them. What has nothing to read: videos whose owner turned captions off, private videos you cannot open, and live streams still on the air. Paste the address and the tool shows you the tracks it found: [check your video](#url)."
+    },
+    {
+      "id": "no-result",
+      "title": "When nothing comes back: the usual causes",
+      "body": "An empty result has a cause, and it is usually one line long. A mistyped address is the commonest: copy the link from YouTube's Share button instead of the address bar, and the yt transcript generator takes it from there. Live streams carry no captions while they run, a region-blocked video hides its tracks, and an age-restricted video asks for a sign-in on YouTube itself before anything reads. Fix the link and press Get transcript again — the generator needs nothing but a video that has captions. No video handy? The example button loads “Me at the zoo” so you can see a full read appear: [open the tool](#url)."
     }
   ],
   "faq": [
