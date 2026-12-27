@@ -46,6 +46,18 @@ export default function HomePage({ route, content, config }: Props) {
               </div>
             </figure>
           ) : null}
+          {section.id === "text-only" ? (
+            <figure className="home-example" aria-label="The same example transcript with the Timestamps switch off">
+              <figcaption>
+                The same “Me at the zoo” lines with the Timestamps switch off — plain text, no clock:
+              </figcaption>
+              <div className="example-cues example-plain">
+                <p><span>all right, so here we are in front of the elephants</span></p>
+                <p><span>the cool thing about these guys is that they have really, really long trunks</span></p>
+                <p><span>and that's pretty much all there is to say</span></p>
+              </div>
+            </figure>
+          ) : null}
           {section.id === "formats" ? (
             <figure className="home-example home-formats" aria-label="The takeaways the result carries: Copy, TXT, SRT and VTT, with or without timestamps">
               <figcaption>
