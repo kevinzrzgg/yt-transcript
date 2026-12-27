@@ -2,6 +2,8 @@
 // it as timestamped cues. Only the link leaves the visitor's browser; no video
 // or audio is fetched or kept by this route.
 
+import { recordTrialTask } from "./trial-task.mjs";
+
 const ID = /^[a-zA-Z0-9_-]{11}$/;
 
 export function parseVideoId(input) {
@@ -212,10 +214,57 @@ export function withTrack(baseUrl, format) {
   return u.toString();
 }
 
+// The server's own trial-task settlement: one aggregate row per logical
+// transcript job, written from the server's final decision, never from the
+// browser path (site-api's /api/_site/events already refuses the name there).
+// Access records the entitlement actually consumed by this route — the tool
+// reserves no plan entitlement, so a delivery consumes free access; it is
+// never read from the visitor's current plan, the price or the page's claims.
+// There is no numeric 30-day free limit (the free tool is unlimited per its
+// pricing copy), no paid upstream and no prior continuous accounting, so
+// allowance, costMicros and coveredFrom stay unset (null) rather than estimated.
+function settleTrialTask(env, ctx, request, jobId, outcome) {
+  const probe = request.headers.get("x-shipsite-probe") === "1" || request.headers.has("x-shipsite-qa-visit");
+  const task = {
+    projectId: env?.SHIPSITE_PROJECT_ID,
+    jobId,
+    outcome,
+    completedAt: new Date().toISOString(),
+    // First-party aggregate measurement: the site's policy (site-config
+    // runtimePrivacy, requiresConsent:false) runs analytics in aggregate mode
+    // with no consent gate; nothing here reads or stores an identifier.
+    analyticsAllowed: true,
+    production: env?.SHIPSITE_ENVIRONMENT === "production",
+    realVisitor: !probe,
+    probe,
+    access: "free",
+    hit: false,
+  };
+  const write = env?.DB ? recordTrialTask(env.DB, task).catch(() => false) : Promise.resolve(false);
+  if (ctx?.waitUntil) { ctx.waitUntil(write); return write; }
+  return write;
+}
+
 export async function handleTranscript(request, env, ctx, { limited } = { limited: false }) {
-  if (limited) return err(429, "rate_limited", "Too many requests. Wait a minute and try again.");
   const url = new URL(request.url);
+  // One trial_task row per logical job: the id is minted once per request and
+  // reused by every settlement of the same job, so a replayed settlement is
+  // deduplicated by the row's INSERT OR IGNORE. Internal retries (client
+  // rotation, the second cue fetch) stay inside this one request.
   const videoId = parseVideoId(url.searchParams.get("url") ?? url.searchParams.get("v"));
+  const jobId = `transcript:${videoId ?? "invalid"}:${url.searchParams.get("lang") ?? ""}:${url.searchParams.get("kind") ?? ""}:${crypto.randomUUID().slice(0, 12)}`;
+  let response;
+  if (limited) response = err(429, "rate_limited", "Too many requests. Wait a minute and try again.");
+  else {
+    try { response = await transcriptResponse(request, env, url, videoId); }
+    catch { response = err(502, "provider_error", "YouTube did not answer. Try again."); }
+  }
+  const settled = settleTrialTask(env, ctx, request, jobId, response.status === 200 ? "ok" : "error");
+  if (!ctx?.waitUntil) await settled;
+  return response;
+}
+
+async function transcriptResponse(request, env, url, videoId) {
   if (!videoId) return err(400, "invalid_url", "Paste a YouTube link");
   const meta = await loadTracks(videoId, AbortSignal.timeout(12000), env).catch(() => ({ status: "fetch_failed" }));
   if (meta.status === "no_captions") return err(404, "no_captions", "This video has no captions.", { video_id: videoId, title: meta.title || "" });
