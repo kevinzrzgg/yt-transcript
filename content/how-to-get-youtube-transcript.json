@@ -7,7 +7,7 @@
     {
       "id": "get-youtube-transcript",
       "title": "Get a YouTube transcript",
-      "body": "To get a YouTube transcript, paste the video link into the free youtube transcript generator on this page. It returns the caption track as timestamped lines you can read without leaving the page. The same generator is also on the [home tool](/). When the file matters more than the on-screen text, the [download guide](/download-youtube-transcript/) walks through TXT, SRT and VTT."
+      "body": "To get a YouTube transcript, paste the video link into the free youtube transcript generator on this page. It returns the caption track as timestamped lines you can read without leaving the page. The same generator is also on the [home tool](/). When the file matters more than the on-screen text, the [download guide](/download-youtube-transcript/) walks through TXT, SRT and VTT. And for the shortest path — the text itself, ready to search and copy — the dedicated [YouTube transcript extractor](/youtube-transcript-extractor/) runs the same tool preset for that job."
     },
     {
       "id": "three-steps",

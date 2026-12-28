@@ -1,0 +1,77 @@
+{
+  "title": "YouTube Transcript Extractor – Free, No Sign-Up",
+  "description": "Paste a YouTube link and extract its transcript in seconds — timestamped, searchable, copyable, downloadable as TXT, SRT or VTT. Free, no sign-up, no daily count.",
+  "h1": "YouTube Transcript Extractor",
+  "heroText": "Paste a youtube.com/watch link, a youtu.be short link or a bare video ID, press Get transcript, and the video's transcript is extracted on the spot — searchable, with a match count, ready to copy or download. This is the same tool that runs on the [home page](/), preset here as its extractor: nothing to configure before your first extract.",
+  "ctas": [
+    {
+      "label": "Extract your transcript",
+      "href": "/youtube-transcript-extractor/#tool",
+      "primary": true
+    },
+    {
+      "label": "See the manual ways on YouTube",
+      "href": "/how-to-get-youtube-transcript/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-extraction-means",
+      "title": "What you're extracting",
+      "body": "The extractor hands back the video's own caption track, word for word — not a summary, and not a cleaned-up re-typing. When a video has manual captions, those are the words you get; when it only has automatic captions, the extractor falls back to those. It is the same track YouTube plays under the video, laid out to read and search. If you'd rather see the transcript inside YouTube itself first, [how to get a YouTube transcript](/how-to-get-youtube-transcript/) walks through the built-in panel and the mobile workaround — for getting the text out, the extractor here is the fastest method.",
+      "items": [
+        {
+          "title": "What an extract looks like",
+          "body": "With the Timestamps switch on, the transcript renders as timed lines:\n\n0:12 So today we're going to look at why margins slip in the second quarter.\n0:19 The short version is that shipping costs don't scale the way people assume.\n0:26 And once you see the numbers, the fix is fairly obvious.\n\nType in the search box and the match count tells you how many lines hit before you scroll to them."
+        }
+      ]
+    },
+    {
+      "id": "copy-the-text",
+      "title": "Copy the extracted text",
+      "body": "The Copy button puts the whole transcript on your clipboard in one press. The Timestamps switch decides whether the lines keep their cue times — leave it off and one click extracts plain text without timestamps.",
+      "items": [
+        {
+          "title": "A check you can repeat",
+          "body": "Paste the link, wait for the transcript to render, toggle Timestamps off, press Copy, and paste anywhere — what lands is the same transcript you saw on the page, minus the timestamps."
+        }
+      ]
+    },
+    {
+      "id": "download-the-extract",
+      "title": "Download what you extracted",
+      "body": "Under the transcript, the TXT, SRT and VTT buttons save the file straight from your browser — no extra screen between the press and the file. What each format contains, and which one suits which job, [downloading a YouTube transcript](/download-youtube-transcript/) covers in detail with a sample of each file; the buttons here produce those same three."
+    },
+    {
+      "id": "free-terms",
+      "title": "The terms, stated once",
+      "body": "Using the extractor costs nothing and asks nothing of you: no sign-up, no daily count — the tenth extract of the day works exactly like the first. It takes one public video at a time. For a whole playlist or an entire channel in one go, [the pricing page](/pricing/) covers the batch export plans. And if a video has no captions at all, the tool says so plainly: you'll see the video's title with an empty track list, plus a pointer to the paid transcription that can produce a transcript from the audio."
+    },
+    {
+      "id": "take-it-somewhere",
+      "title": "Taking the text somewhere",
+      "body": "Most people extract a transcript in order to use it elsewhere. Paste the full text or a timestamped quote into your notes, or hand the whole transcript to an AI assistant with the source link kept alongside — the timestamps make any quote checkable against the video, and the link keeps the origin with the text."
+    },
+    {
+      "id": "extract-yours",
+      "title": "Extract yours now",
+      "body": "The tool is at the top of this page, ready when you are.",
+      "items": [
+        {
+          "title": "Go extract it",
+          "body": "Scroll up, paste your link, and press Get transcript — then copy it, download it, or both."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the extractor work on a phone?",
+      "answer": "Yes. The tool runs in your browser, so it works in a mobile browser the same as on a desktop — paste the link, press Get transcript, and copy or download from the phone itself."
+    },
+    {
+      "question": "What happens to the link I paste?",
+      "answer": "Only the link travels to the site's server, which reads that video's caption track for that one request and nothing else — the transcript itself is rendered and copied in your browser."
+    }
+  ]
+}

@@ -24,13 +24,13 @@ export default function RestorePurchase() {
   };
 
   return (
-    <p className="restore-purchase">
+    <span className="restore-purchase">
       <button type="button" className="link-button" data-shipsite-restore-purchase onClick={restore} disabled={state === "working"}>
         {state === "working" ? "Checking your account\u2026" : "Restore a purchase"}
       </button>
       {state === "restored" ? <span role="status"> — your paid plan is on this account again.</span> : null}
       {state === "none" ? <span role="status"> — no paid plan is recorded for this account\u2019s email.</span> : null}
       {state === "error" ? <span role="status"> — that did not go through; try again.</span> : null}
-    </p>
+    </span>
   );
 }
