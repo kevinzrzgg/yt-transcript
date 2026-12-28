@@ -256,6 +256,17 @@
       "navLabel": "Download transcript",
       "lastModified": "2026-12-22",
       "canonical": "/download-youtube-transcript/"
+    },
+    {
+      "path": "/youtube-transcript-extractor/",
+      "contentKey": "youtube-transcript-extractor",
+      "role": "tool_variant",
+      "title": "YouTube Transcript Extractor – Free, No Sign-Up",
+      "description": "Paste a YouTube link and extract its transcript in seconds — timestamped, searchable, copyable, downloadable as TXT, SRT or VTT. Free, no sign-up, no daily count.",
+      "index": true,
+      "navLabel": "Transcript Extractor",
+      "lastModified": "2026-12-28",
+      "canonical": "/youtube-transcript-extractor/"
     }
   ],
   "nav": [
@@ -270,6 +281,10 @@
     {
       "label": "Download transcript",
       "href": "/download-youtube-transcript/"
+    },
+    {
+      "label": "Transcript Extractor",
+      "href": "/youtube-transcript-extractor/"
     },
     {
       "label": "Pricing",
@@ -1233,6 +1248,10 @@
         {
           "label": "Download transcript",
           "href": "/download-youtube-transcript/"
+        },
+        {
+          "label": "Transcript extractor",
+          "href": "/youtube-transcript-extractor/"
         },
         {
           "label": "Pricing",
