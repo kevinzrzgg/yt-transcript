@@ -7,6 +7,7 @@
 // and which hands subscribers to the hosted portal and everyone else to the
 // contact page.
 import { handleTranscript } from "./transcript.mjs";
+import { transcribePost, transcribeJobGet } from "./transcribe.mjs";
 import { authConfig, authRoute } from "./auth.mjs";
 import { payPortal, payStatus, payPlan, payRestore, payCheckout, payReturn, payWebhook, payAbandonedSummary, payRecoveryRun } from "./pay.mjs";
 
@@ -58,8 +59,8 @@ export async function apiRoute(request, env, ctx) {
   const { pathname } = new URL(request.url);
   const ip = request.headers.get("CF-Connecting-IP") ?? "local";
   if (pathname === "/api/transcript") return request.method === "GET" ? handleTranscript(request, env, ctx, { limited: limited(ip) }) : json(405, { error: "method" });
-  if (pathname === "/api/transcribe") return json(503, { error: "api_key_missing", message: "Transcribing a video without captions is not connected yet." });
-  if (pathname.startsWith("/api/transcribe/")) return json(404, { error: "job_not_found" });
+  if (pathname === "/api/transcribe") return request.method === "POST" ? transcribePost(request, env, ctx) : json(405, { error: "method" });
+  if (pathname.startsWith("/api/transcribe/")) return request.method === "GET" ? transcribeJobGet(request, env) : json(405, { error: "method" });
   if (pathname === "/api/_site/contact") return request.method === "POST" ? contact(request, env) : json(405, { error: "method" });
   if (pathname === "/api/_site/events") return events(request, env, ctx);
   if (pathname === "/api/auth/config") return authConfig(request, env);

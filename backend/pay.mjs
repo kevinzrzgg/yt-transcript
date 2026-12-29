@@ -118,7 +118,9 @@ export async function payStatus(request, env) {
   return json(200, { keysBound, mode, ready, project: env.SHIPSITE_PROJECT_ID ?? null, store: env.WAFFO_STORE_ID ?? null, products });
 }
 
-async function entitlementOf(request, env) {
+// Also read by the transcription meter (backend/transcribe.mjs): the session
+// and the entitlement it is inside, with no grant to an anonymous caller.
+export async function entitlementOf(request, env) {
   const session = await sessionOf(request, env).catch(() => null);
   if (!session || !env.DB) return { session, entitlement: null };
   const entitlement = await env.DB
@@ -134,7 +136,8 @@ async function entitlementOf(request, env) {
 // Public allowances per tier, from the approved pricing contract — the same
 // numbers the pricing page states. GET /api/pay/plan lists them for every
 // visitor; buyer identity and private grants stay behind a verified session.
-const PLAN_LIMITS = {
+// Also read by the transcription meter (backend/transcribe.mjs).
+export const PLAN_LIMITS = {
   free: { usage_per_month: 300, videos_per_batch: 1, playlists_per_month: 0, transcription_minutes_per_month: 0 },
   pro: { usage_per_month: 2000, videos_per_batch: 50, playlists_per_month: 20, transcription_minutes_per_month: 150 },
   "pro-annual": { usage_per_month: 2000, videos_per_batch: 50, playlists_per_month: 20, transcription_minutes_per_month: 150 },
