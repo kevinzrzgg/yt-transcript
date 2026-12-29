@@ -47,14 +47,16 @@ export default function HomePage({ route, content, config }: Props) {
             </figure>
           ) : null}
           {section.id === "text-only" ? (
-            <figure className="home-example" aria-label="The same example transcript with the Timestamps switch off">
+            <figure className="home-example" aria-label="A plain-text read with the Timestamps switch off">
               <figcaption>
-                The same “Me at the zoo” lines with the Timestamps switch off — plain text, no clock:
+                A read of{" "}
+                <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" rel="noopener noreferrer">“Never Gonna Give You Up”</a>
+                {" "}with the Timestamps switch off — plain text, no clock. A shortened example:
               </figcaption>
               <div className="example-cues example-plain">
-                <p><span>all right, so here we are in front of the elephants</span></p>
-                <p><span>the cool thing about these guys is that they have really, really long trunks</span></p>
-                <p><span>and that's pretty much all there is to say</span></p>
+                <p><span>We're no strangers to love</span></p>
+                <p><span>You know the rules and so do I</span></p>
+                <p><span>Never gonna give you up, never gonna let you down</span></p>
               </div>
             </figure>
           ) : null}
