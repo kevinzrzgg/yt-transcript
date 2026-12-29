@@ -10,6 +10,11 @@
       "body": "To get a YouTube transcript, paste the video link into the free youtube transcript generator on this page. It returns the caption track as timestamped lines you can read without leaving the page. The same generator is also on the [home tool](/). When the file matters more than the on-screen text, the [download guide](/download-youtube-transcript/) walks through TXT, SRT and VTT. And for the shortest path — the text itself, ready to search and copy — the dedicated [YouTube transcript extractor](/youtube-transcript-extractor/) runs the same tool preset for that job."
     },
     {
+      "id": "free-transcript",
+      "title": "Get a YouTube transcript for free",
+      "body": "Getting a YouTube transcript for free is what the tool on this page does. There is no account to create and nothing to install: paste the video's link into the box above, and the transcript is on screen in about three seconds, ready to read, search and copy. That is the whole trade — the caption track YouTube already publishes on the video, handed back as text you can keep."
+    },
+    {
       "id": "three-steps",
       "title": "Three steps on this page",
       "steps": [
@@ -200,6 +205,10 @@
     {
       "question": "How do I get a transcript of a YouTube video?",
       "answer": "The quickest free way is to paste the video's link into the [free tool](/) on the home page: it reads the video's own caption track and returns it as timestamped text you can copy or [download as a TXT, SRT or VTT file](/download-youtube-transcript/). On a desktop browser you can also do it without leaving YouTube: open the video, expand the description and click Show transcript. If the video has no caption track, there is nothing written to read on either path — see the troubleshooting section below."
+    },
+    {
+      "question": "Can I get a YouTube transcript for free?",
+      "answer": "Yes. Paste the video's link into the tool on this page, press Get transcript, and then copy the text or download it as a TXT, SRT or VTT file. That is the whole process — it needs no account and costs nothing."
     },
     {
       "question": "Is there a free YouTube transcript generator?",
