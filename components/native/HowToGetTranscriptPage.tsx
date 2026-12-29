@@ -36,6 +36,7 @@ export default function HowToGetTranscriptPage({ route, content, config }: Props
   const sections = content.sections ?? [];
   const faq = content.faq ?? [];
   const hint = content.heroText?.split(/(?<=\.)\s/)[0] ?? "";
+  const updated = config.routes.find((r) => r.path === route.path)?.lastModified;
   useEffect(() => {
     document.body.classList.add("page-how-to");
     return () => document.body.classList.remove("page-how-to");
@@ -48,6 +49,7 @@ export default function HowToGetTranscriptPage({ route, content, config }: Props
       >
         <YtTranscriptTool ui={ui} />
       </HeroTool>
+      {updated ? <p className="policy-updated">{ui.lastUpdated} <time dateTime={updated}>{updated}</time></p> : null}
       {sections.map((section) => (
         <Section key={section.id} id={section.id} title={section.title}>
           {section.body ? <Prose text={section.body} /> : null}
