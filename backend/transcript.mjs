@@ -53,6 +53,15 @@ export function findJson(text, key) {
 }
 
 const trackCacheKey = (videoId) => new Request(`https://www.youtube.com/.track-cache/${videoId}`);
+
+// The app clients the player endpoint (InnerTube) is tried with, in order.
+// Shared by the caption relay (loadTracksInner below) and the transcription
+// jobs (backend/transcribe.mjs), so a client version changes once.
+export const PLAYER_CLIENTS = [
+  { client: { clientName: "ANDROID", clientVersion: "20.10.38", androidSdkVersion: 35, osName: "Android", osVersion: "15", hl: "en", gl: "US" }, ua: "com.google.android.youtube/20.10.38 (Linux; U; Android 15; US) gzip", nameHeader: "3" },
+  { client: { clientName: "IOS", clientVersion: "20.10.4", deviceMake: "Apple", deviceModel: "iPhone16,2", osName: "iPhone", osVersion: "18.3.2.22D82", hl: "en", gl: "US" }, ua: "com.google.ios.youtube/20.10.4 (iPhone16,2; U; CPU iOS 18_3_2 like Mac OS X)", nameHeader: "5" },
+  { client: { clientName: "ANDROID_VR", clientVersion: "1.57.29", deviceModel: "Quest 3", hl: "en", gl: "US" }, ua: "com.google.android.apps.youtube.vr.oculus/1.60.19 (Linux; U; Android 12; en_US; Quest 3 Build/SQ3A.220605.009.A1) gzip" },
+];
 // The caption-track meta is cached for 7 days: it is stable for a published
 // video, and a long TTL keeps a warmed row alive across a YouTube block window.
 // The signed caption URLs inside the meta do expire — when a cue fetch fails on
@@ -96,11 +105,7 @@ async function loadTracksInner(videoId, signal) {
   // player endpoint (InnerTube) with an app client answers them for public videos.
   // YouTube blocks client versions over time, so try them in order and stop at the
   // first one that returns caption tracks.
-  const CLIENTS = [
-    { client: { clientName: "ANDROID", clientVersion: "20.10.38", androidSdkVersion: 35, osName: "Android", osVersion: "15", hl: "en", gl: "US" }, ua: "com.google.android.youtube/20.10.38 (Linux; U; Android 15; US) gzip", nameHeader: "3" },
-    { client: { clientName: "IOS", clientVersion: "20.10.4", deviceMake: "Apple", deviceModel: "iPhone16,2", osName: "iPhone", osVersion: "18.3.2.22D82", hl: "en", gl: "US" }, ua: "com.google.ios.youtube/20.10.4 (iPhone16,2; U; CPU iOS 18_3_2 like Mac OS X)", nameHeader: "5" },
-    { client: { clientName: "ANDROID_VR", clientVersion: "1.57.29", deviceModel: "Quest 3", hl: "en", gl: "US" }, ua: "com.google.android.apps.youtube.vr.oculus/1.60.19 (Linux; U; Android 12; en_US; Quest 3 Build/SQ3A.220605.009.A1) gzip" },
-  ];
+  const CLIENTS = PLAYER_CLIENTS;
   let html = "";
   let playability = null;
   let title = "";
