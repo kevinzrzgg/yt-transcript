@@ -9,6 +9,7 @@ const en = {
   urlPlaceholder: "Paste a YouTube link",
   useFreeTitle: "Use the free transcript tool",
   useFreeLine: "Paste a YouTube link and read the transcript with timestamps, no sign-in.",
+  downloadClosingLine: "Shorts links and bare video IDs work here too — the tool takes every link form YouTube produces.",
   salesPausedNote: "Buying is paused right now. The free tool needs no plan; check back here when plans open.",
   contactMessage: "Your message",
   contactEmail: "Email for the reply",

@@ -89,13 +89,15 @@ const VERIFY_TTL_SECONDS = 3600;
 // Signed store verification: query the store this site sells from (Waffo
 // /v1/graphql, signed with the same merchant key checkout uses) and confirm
 // every tier's product id really exists in that store. Cached in D1 for one
-// hour. On any failure the result is verified:false — never a guess.
-async function verifyStoreProducts(env) {
+// hour for status; checkout always passes { fresh: true } so its gate reads
+// the store now, never a cached answer. On any failure the result is
+// verified:false — never a guess.
+async function verifyStoreProducts(env, { fresh = false } = {}) {
   const storeInfo = storeOf(env);
   const mode = env.SHIPSITE_ENVIRONMENT === "preview" ? "test" : "live";
   if (!storeInfo || !waffoCredentials(env)) return null;
   const cacheKey = `${mode}:${storeInfo.store}`;
-  if (env.DB) {
+  if (!fresh && env.DB) {
     const row = await env.DB
       .prepare("SELECT payload, verified_at FROM pay_store_verify WHERE cache_key = ?")
       .bind(cacheKey)
@@ -291,23 +293,57 @@ function trackCheckout(env, ctx, name, path, props) {
 
 export async function payCheckout(request, env, ctx) {
   const url = new URL(request.url);
+  const mode = env.SHIPSITE_ENVIRONMENT === "preview" ? "test" : "live";
+  const checkoutHost = CHECKOUT_HOSTS[mode] ?? null;
+  // Diagnosable checkout failures (P34): every checkout_error body names the
+  // store, project, mode, product and checkout host this route was about to
+  // charge, and whether the bound store verified — never a bare error.
+  const payDiag = (productId = null, over = {}) => ({
+    store: env.WAFFO_STORE_ID ?? null,
+    project: env.SHIPSITE_PROJECT_ID ?? null,
+    mode,
+    productId,
+    checkoutHost,
+    ...over,
+  });
   const planId = String(url.searchParams.get("plan") ?? "");
   const tier = TIERS[planId];
   if (!tier) {
     trackCheckout(env, ctx, "checkout_error", refPathOf(request), { reason: "invalid_plan", plan: planId });
-    return json(400, { error: "invalid_plan" });
+    return json(400, { error: "invalid_plan", ...payDiag(), storeVerified: false });
   }
   const site = storeOf(env);
   if (!site || !waffoCredentials(env)) {
-    trackCheckout(env, ctx, "checkout_error", refPathOf(request), { reason: "not_connected", plan: planId });
-    return json(503, { error: "not_connected", message: "Plans are not connected on this site yet." });
+    trackCheckout(env, ctx, "checkout_error", refPathOf(request), { reason: "not_connected", plan: planId, mode });
+    return json(503, { error: "not_connected", message: "Plans are not connected on this site yet.", ...payDiag(), storeVerified: false });
   }
   const productId = productOf(env, tier);
   if (!productId) {
-    trackCheckout(env, ctx, "checkout_error", refPathOf(request), { reason: "not_connected", plan: planId });
-    return json(503, { error: "not_connected", message: "Plans are not connected on this site yet." });
+    trackCheckout(env, ctx, "checkout_error", refPathOf(request), { reason: "not_connected", plan: planId, mode });
+    return json(503, { error: "not_connected", message: "Plans are not connected on this site yet.", ...payDiag(productId), storeVerified: false });
   }
   const coupon = tier.couponVar && typeof env[tier.couponVar] === "string" && env[tier.couponVar].startsWith("CPN_") ? env[tier.couponVar] : null;
+
+  // commerce:site-payment-redirect gate: before any hosted session, prove
+  // with a FRESH signed store verification (never the 1-hour cached answer
+  // /api/pay/status may hold) that this tier's product really exists in the
+  // store checkout is about to charge, under the project and mode this
+  // environment runs. A cached or failed verification refuses the redirect.
+  const verification = await verifyStoreProducts(env, { fresh: true });
+  if (!verification || verification.verified !== true || verification.tiers?.[planId] !== true) {
+    trackCheckout(env, ctx, "checkout_error", refPathOf(request), {
+      plan: planId, mode, reason: "store_unverified",
+      providerDetail: verification?.error ?? "product_not_in_store",
+    });
+    return json(503, {
+      error: "store_unverified",
+      message: "Plans are not connected on this site yet.",
+      verified: false,
+      ...payDiag(productId),
+      storeVerified: false,
+      ...(verification?.error ? { detail: verification.error } : {}),
+    });
+  }
 
   const session = await sessionOf(request, env).catch(() => null);
   const ref = `ord_${crypto.randomUUID().replace(/-/g, "").slice(0, 24)}`;
@@ -328,7 +364,7 @@ export async function payCheckout(request, env, ctx) {
     shipsite_project_id: site.project,
     shipsite_tier_id: String(url.searchParams.get("plan")),
     shipsite_period: tier.period,
-    shipsite_mode: env.SHIPSITE_ENVIRONMENT === "preview" ? "test" : "live",
+    shipsite_mode: mode,
   };
   for (const key of ["ref", "offer", "variant", "moment"]) {
     const value = url.searchParams.get(key);
@@ -369,8 +405,8 @@ export async function payCheckout(request, env, ctx) {
   }
   if (typeof checkoutUrl !== "string" || !/^https:\/\//i.test(checkoutUrl)) {
     const detail = providerFailed ? String(providerDetail ?? "unknown") : "no_checkout_url";
-    trackCheckout(env, ctx, "checkout_error", refPathOf(request), { plan: planId, mode: metadata.shipsite_mode, reason: providerFailed ? "provider_error" : "not_connected", providerDetail: detail });
-    return json(503, { error: "not_connected", message: "Plans are not connected on this site yet.", detail });
+    trackCheckout(env, ctx, "checkout_error", refPathOf(request), { plan: planId, mode: mode, reason: providerFailed ? "provider_error" : "not_connected", providerDetail: detail });
+    return json(503, { error: "not_connected", message: "Plans are not connected on this site yet.", detail, ...payDiag(productId), storeVerified: true });
   }
 
   // Funnel: the hosted checkout page opened — the step between the buy CTA and
@@ -378,7 +414,7 @@ export async function payCheckout(request, env, ctx) {
   // join; refPathOf says which page the visitor bought from.
   trackCheckout(env, ctx, "checkout_open", refPathOf(request), {
     order_id: digestOf(sessionId ?? checkoutUrl), tier: planId, period: tier.period,
-    provider: "waffo", mode: metadata.shipsite_mode, amount_usd: Number(tier.amount), intro: Boolean(tier.intro),
+    provider: "waffo", mode: mode, amount_usd: Number(tier.amount), intro: Boolean(tier.intro),
   });
 
   // The hosted session's own expiry window, recorded once here at creation
@@ -390,12 +426,12 @@ export async function payCheckout(request, env, ctx) {
   if (env.DB) {
     await ctx.waitUntil(env.DB
       .prepare("INSERT INTO shipsite_pay_orders (ref, project_id, store_id, mode, tier_id, kind, period, product_id, currency, amount, regular_amount, intro, user_sub, user_email, guest_key, status, waffo_session_id, created_at, expires_at, reminder_consent, reminder_email) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
-      .bind(ref, site.project, site.store, metadata.shipsite_mode, String(url.searchParams.get("plan")), tier.kind, tier.period, productId, "USD", tier.amount, tier.regularAmount ?? null, tier.intro ? 1 : 0, session?.user_sub ?? null, session?.user_email ?? null, guest, "pending", sessionId, Date.now(), expiresAt, remindOk ? 1 : 0, remindOk ? remindEmail : null)
+      .bind(ref, site.project, site.store, mode, String(url.searchParams.get("plan")), tier.kind, tier.period, productId, "USD", tier.amount, tier.regularAmount ?? null, tier.intro ? 1 : 0, session?.user_sub ?? null, session?.user_email ?? null, guest, "pending", sessionId, Date.now(), expiresAt, remindOk ? 1 : 0, remindOk ? remindEmail : null)
       .run()
       .then(() => env.DB.prepare("INSERT INTO shipsite_events (id,name,path,props,occurred_at,sid,created_at) VALUES (?,?,?,?,?,?,?)")
         .bind(`evt_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`, "checkout_started", "/pricing/", JSON.stringify({
           order_id: digestOf(sessionId ?? checkoutUrl), tier: String(url.searchParams.get("plan")), period: tier.period,
-          provider: "waffo", mode: metadata.shipsite_mode, amount_usd: Number(tier.amount), intro: Boolean(tier.intro),
+          provider: "waffo", mode: mode, amount_usd: Number(tier.amount), intro: Boolean(tier.intro),
         }), Date.now(), null, Date.now()).run())
       .catch(() => null));
   }
@@ -404,6 +440,17 @@ export async function payCheckout(request, env, ctx) {
   if (!/(?:^|;\s*)yt_guest=/.test(cookies)) {
     headers["Set-Cookie"] = `${GUEST_COOKIE}=${guest}; Path=/; Max-Age=31536000; Secure; SameSite=Lax`;
   }
+  // commerce:site-payment-redirect: the redirect itself names the integration
+  // this checkout belongs to, so a checker (or the owner) can confirm provider,
+  // mode, store, project, product and checkout host from the response alone —
+  // and that the store was freshly verified before the session was created.
+  headers["X-Pay-Provider"] = "waffo";
+  headers["X-Pay-Mode"] = mode;
+  headers["X-Pay-Store"] = site.store;
+  headers["X-Pay-Project"] = site.project;
+  headers["X-Pay-Checkout-Host"] = new URL(checkoutUrl).host;
+  headers["X-Pay-Product"] = productId;
+  headers["X-Pay-Store-Verified"] = "true";
   return redirect(checkoutUrl, headers);
 }
 

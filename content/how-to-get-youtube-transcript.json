@@ -1,5 +1,5 @@
 {
-  "title": "How to Get a YouTube Transcript (3 Working Methods)",
+  "title": "How to Get YouTube Transcripts: 3 Working Methods",
   "description": "Get a YouTube transcript free: the built-in panel, mobile and auto captions — or paste the link into the free generator and download TXT, SRT or VTT.",
   "h1": "How to Get a YouTube Transcript",
   "heroText": "The free transcript tool lives on the site's home page. Open it, paste a YouTube link, and the timestamped transcript is on screen in about three seconds, ready to read, search, copy or download.",
@@ -7,12 +7,12 @@
     {
       "id": "get-youtube-transcript",
       "title": "Get a YouTube transcript",
-      "body": "To get a YouTube transcript, paste the video link into the free youtube transcript generator on the [home tool](/). It returns the caption track as timestamped lines ready to read, search and copy. When the file matters more than the on-screen text, the [download guide](/download-youtube-transcript/) walks through TXT, SRT and VTT. And for the shortest path — the text itself, ready to search and copy — the dedicated [YouTube transcript extractor](/youtube-transcript-extractor/) runs the same tool preset for that job."
+      "body": "To get a YouTube transcript, paste the video link into the free youtube transcript generator on the [home tool](/). It returns the caption track as timestamped lines ready to read, search and copy. And for the shortest path — the text itself, ready to search and copy — the dedicated [YouTube transcript extractor](/youtube-transcript-extractor/) runs the same tool preset for that job."
     },
     {
       "id": "free-transcript",
       "title": "Get a YouTube transcript for free",
-      "body": "Getting a YouTube transcript for free is what the tool on the [home page](/) does. There is no account to create and nothing to install: paste the video's link into its box, and the transcript is on screen in about three seconds, ready to read, search and copy. That is the whole trade — the caption track YouTube already publishes on the video, handed back as text you can keep."
+      "body": "Getting a YouTube transcript for free is what the tool on the [home page](/) does. There is no account to create and nothing to install: paste the video's link into its box, and the transcript is on screen, ready to read, search and copy. That is the whole trade — the caption track YouTube already publishes on the video, handed back as text you can keep."
     },
     {
       "id": "three-steps",
@@ -97,7 +97,7 @@
       "items": [
         {
           "title": "The free generator",
-          "body": "The free generator on the [home tool](/) — paste a link, read the transcript."
+          "body": "The [free generator](/) reads caption tracks on videos of any length — a three-hour lecture comes back as the same timestamped column as a two-minute clip."
         },
         {
           "title": "The desktop panel",
