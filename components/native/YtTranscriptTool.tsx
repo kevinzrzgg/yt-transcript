@@ -73,6 +73,7 @@ export default function YtTranscriptTool({ ui }: Props) {
   const [query, setQuery] = useState("");
   const [timestamps, setTimestamps] = useState(true);
   const [copied, setCopied] = useState(false);
+  const [elapsed, setElapsed] = useState(0);
   const [isSample, setIsSample] = useState(false);
   const resultRef = useRef<HTMLDivElement>(null);
   const live = useRef(false);
@@ -85,6 +86,8 @@ export default function YtTranscriptTool({ ui }: Props) {
     setState("working");
     setError(null);
     live.current = true;
+    setElapsed(0);
+    const timer = setInterval(() => { if (live.current) setElapsed((s) => s + 1); }, 1000);
     const ask = () =>
       fetch(`/api/transcript?url=${encodeURIComponent(value.trim())}${track !== undefined ? `&lang=${encodeURIComponent((data?.tracks ?? [])[t]?.language ?? "")}&kind=${encodeURIComponent((data?.tracks ?? [])[t]?.kind ?? "")}` : ""}`, { signal: AbortSignal.timeout(30000) });
     try {
@@ -108,7 +111,7 @@ export default function YtTranscriptTool({ ui }: Props) {
       requestAnimationFrame(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }));
     } catch {
       if (live.current) { setError("network"); setState("error"); }
-    } finally { live.current = false; }
+    } finally { clearInterval(timer); live.current = false; }
   };
 
   useEffect(() => () => { live.current = false; }, []);
@@ -170,11 +173,11 @@ export default function YtTranscriptTool({ ui }: Props) {
           ) : null}
           {state === "working" ? (
             <div className="tool-working" role="status">
-              <p><b>{ui.working}</b> <span>{data ? fill(ui.workingTrack, { name: trackName(data.tracks[trackIndex]) }) : ""}</span></p>
+              <p><b>{ui.working}</b> <span>{data ? fill(ui.workingTrack, { name: trackName(data.tracks[trackIndex]) }) : ""}</span><span className="meta"> · {elapsed}s</span></p>
               <div className="bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={50}><i /></div>
             </div>
           ) : null}
-          {data ? (
+          {data && state !== "working" ? (
             <p className="meta" data-product-demo="public-sample">
               <button type="button" className="link-button" data-demo-sample onClick={loadSample}>Try an example video</button>
             </p>
@@ -183,7 +186,7 @@ export default function YtTranscriptTool({ ui }: Props) {
       }
       result={
         data ? (
-          <div className="result" ref={resultRef} data-tool-output data-state={data ? "success" : state} data-demo-result={isSample ? "" : undefined}>
+          <div className={`result${state === "working" ? " result-loading" : ""}`} aria-busy={state === "working" ? true : undefined} ref={resultRef} data-tool-output data-state={data ? "success" : state} data-demo-result={isSample ? "" : undefined}>
             <div className="result-bar">
               <h2 className="title">{data.title || "Transcript"}{isSample ? <span className="meta"> · example</span> : null}</h2>
               <span className="meta">{fmtMinutes(data.duration_seconds)} · {data.cues.length === 1 ? ui.cueOne : fill(ui.cueCount, { n: data.cues.length.toLocaleString("en-US") })} · {trackName(data.track)}</span>
@@ -208,7 +211,7 @@ export default function YtTranscriptTool({ ui }: Props) {
             </div>
           </div>
         ) : (
-          <div className="result" data-tool-output data-state="empty" data-product-demo="public-sample">
+          <div className={`result${state === "working" ? " result-loading" : ""}`} aria-busy={state === "working" ? true : undefined} data-tool-output data-state="empty" data-product-demo="public-sample">
             <p className="meta">Paste a YouTube link to read its timestamped transcript here. Or load the example and edit the URL.</p>
             <button type="button" className="link-button" data-demo-sample data-shipsite-sample onClick={loadSample}>Try an example video</button>
           </div>
