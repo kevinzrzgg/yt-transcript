@@ -55,10 +55,17 @@ body.page-how-to .ss-hero-tool .ss-tool { min-height: 0; justify-content: flex-s
 .ss-action .ss-primary:where(:disabled,[aria-disabled="true"]){opacity:1;background:var(--surface-alt);border-color:var(--line);color:var(--muted);cursor:not-allowed}
 .tool-error{margin:0;padding:12px 14px;border-radius:10px;background:#f6e4e1;color:#6b1f17}
 .tool-working{display:grid;gap:8px}
+/* the loading status stays in flow: it never covers the example-video link,
+   which is hidden while a run is in flight and returns after it */
+.ss-tool .tool-working{position:static;min-height:0}
+.tool-working .meta{color:var(--muted);font-size:14px}
 .bar{height:8px;border-radius:4px;background:var(--surface-alt);overflow:hidden}
 .bar i{display:block;height:100%;width:50%;background:var(--accent);animation:slide 1.1s ease-in-out infinite alternate}
 @keyframes slide{from{margin-left:0}to{margin-left:50%}}
 .result{display:flex;flex-direction:column;gap:14px}
+/* while a fresh run is in flight the previous result is shown dimmed and
+   non-interactive, so the old transcript is never mistaken for the new one */
+.result.result-loading{opacity:.45;pointer-events:none}
 .result-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .result-bar .title{font-size:20px;margin:0;flex:1 1 100%}
 .result-bar .meta{color:var(--muted);font-size:14px}
