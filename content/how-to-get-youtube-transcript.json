@@ -1,9 +1,28 @@
 {
-  "title": "How to Get a YouTube Transcript (3 Working Methods)",
-  "description": "Get a YouTube transcript free: the built-in panel, mobile and auto captions — or paste the link into the free generator and download TXT, SRT or VTT.",
+  "title": "Get a YouTube Transcript: 3 Working Methods (Free, No Sign-In)",
+  "description": "Get the transcript of any YouTube video free and instantly: paste the link, press Get transcript, then copy the timestamped text or download TXT, SRT or VTT.",
   "h1": "How to Get a YouTube Transcript",
   "heroText": "The free transcript tool lives on the site's home page. Open it, paste a YouTube link, and the timestamped transcript is on screen in about three seconds, ready to read, search, copy or download.",
   "sections": [
+    {
+      "id": "how-do-i-get",
+      "title": "How do I get the transcript of a YouTube video?",
+      "body": "In three moves: paste the video's link into the [free tool on the home page](/), press Get transcript, and copy or download what comes back. The tool reads the caption track YouTube already publishes on the video and lays it out as timestamped lines you can read and search.",
+      "steps": [
+        {
+          "title": "Paste the video's link",
+          "body": "Copy the link from YouTube's Share button or your browser's address bar — a watch, Shorts or youtu.be link all work — and drop it into the box on the [home tool](/)."
+        },
+        {
+          "title": "Press Get transcript",
+          "body": "The video's caption track comes back as timestamped lines on screen, ready to read and search."
+        },
+        {
+          "title": "Copy it or download it",
+          "body": "Copy the text with or without timestamps, or save a TXT, SRT or VTT file — the [download guide](/download-youtube-transcript/) shows which file fits which job. If you only want the plain words, the [YouTube transcript extractor](/youtube-transcript-extractor/) is preset for exactly that."
+        }
+      ]
+    },
     {
       "id": "get-youtube-transcript",
       "title": "Get a YouTube transcript",
@@ -205,6 +224,10 @@
     {
       "question": "How do I get a transcript of a YouTube video?",
       "answer": "The quickest free way is to paste the video's link into the [free tool](/) on the home page: it reads the video's own caption track and returns it as timestamped text you can copy or [download as a TXT, SRT or VTT file](/download-youtube-transcript/). On a desktop browser you can also do it without leaving YouTube: open the video, expand the description and click Show transcript. If the video has no caption track, there is nothing written to read on either path — see the troubleshooting section below."
+    },
+    {
+      "question": "How do I get a transcript of a YouTube video for free?",
+      "answer": "Paste the video's link into the [free tool](/), press Get transcript, and the caption track YouTube already publishes on the video comes back as timestamped text you can read, search and copy — or [download as TXT, SRT or VTT](/download-youtube-transcript/). If you only want the plain words, the [YouTube transcript extractor](/youtube-transcript-extractor/) gives you just the text. A video with no caption track has no transcript to get."
     },
     {
       "question": "Can I get a YouTube transcript for free?",
