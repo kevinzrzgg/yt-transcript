@@ -76,20 +76,29 @@ export default function YtTranscriptTool({ ui }: Props) {
   const [elapsed, setElapsed] = useState(0);
   const [isSample, setIsSample] = useState(false);
   const resultRef = useRef<HTMLDivElement>(null);
-  const live = useRef(false);
+  // One run at a time: every Get transcript (or track switch) takes a new run
+  // id and aborts the previous request, so an older, slower run can never
+  // overwrite the newer one's result or error — the stale-output bug from the
+  // inspection (retries kept showing the old transcript while loading).
+  const runIdRef = useRef(0);
+  const abortRef = useRef<AbortController | null>(null);
 
   const looksValid = /^(https?:\/\/)?([\w-]+\.)*(youtu\.be|youtube(-nocookie)?\.com|youtube\.com)\/\S+$/.test(url.trim()) || /^[\w-]{11}$/.test(url.trim());
   const ready = looksValid;
 
   const run = async (value: string, track?: number) => {
+    const my = ++runIdRef.current;
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
     const t = track ?? trackIndex;
     setState("working");
     setError(null);
-    live.current = true;
     setElapsed(0);
-    const timer = setInterval(() => { if (live.current) setElapsed((s) => s + 1); }, 1000);
+    const timer = setInterval(() => { if (runIdRef.current === my) setElapsed((s) => s + 1); }, 1000);
+    const timeout = setTimeout(() => controller.abort(new DOMException("Timed out", "TimeoutError")), 30000);
     const ask = () =>
-      fetch(`/api/transcript?url=${encodeURIComponent(value.trim())}${track !== undefined ? `&lang=${encodeURIComponent((data?.tracks ?? [])[t]?.language ?? "")}&kind=${encodeURIComponent((data?.tracks ?? [])[t]?.kind ?? "")}` : ""}`, { signal: AbortSignal.timeout(30000) });
+      fetch(`/api/transcript?url=${encodeURIComponent(value.trim())}${track !== undefined ? `&lang=${encodeURIComponent((data?.tracks ?? [])[t]?.language ?? "")}&kind=${encodeURIComponent((data?.tracks ?? [])[t]?.kind ?? "")}` : ""}`, { signal: controller.signal });
     try {
       let res = await ask();
       let body = await res.json().catch(() => ({}));
@@ -97,24 +106,35 @@ export default function YtTranscriptTool({ ui }: Props) {
       // message says "Try again"), so retry once automatically before showing
       // an error, so an intermittent miss does not leave the visitor with no
       // result.
-      if (res.status === 502 && body?.error === "provider_error" && live.current) {
+      if (res.status === 502 && body?.error === "provider_error" && runIdRef.current === my) {
         await new Promise((r) => setTimeout(r, 1500));
-        if (!live.current) return;
+        if (runIdRef.current !== my) return;
         res = await ask();
         body = await res.json().catch(() => ({}));
-        if (!live.current) return;
+        if (runIdRef.current !== my) return;
       }
+      if (runIdRef.current !== my) return;
       if (!res.ok) { setError(body.error || "network"); setState("error"); return; }
       setData(body);
       setTrackIndex(body.tracks.findIndex((x: Track) => x.language === body.track.language && x.kind === body.track.kind));
       setState("success");
       requestAnimationFrame(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }));
-    } catch {
-      if (live.current) { setError("network"); setState("error"); }
-    } finally { clearInterval(timer); live.current = false; }
+    } catch (err) {
+      // A superseded run (a newer Get transcript, a track switch or unmount)
+      // stays silent — the newer run owns the result area. A real stall or
+      // drop surfaces as an error on the run still in charge.
+      if (runIdRef.current === my && !(err instanceof DOMException && err.name === "AbortError")) {
+        setError(err instanceof DOMException && err.name === "TimeoutError" ? "provider_error" : "network");
+        setState("error");
+      }
+    } finally {
+      clearInterval(timer);
+      clearTimeout(timeout);
+      if (abortRef.current === controller) abortRef.current = null;
+    }
   };
 
-  useEffect(() => () => { live.current = false; }, []);
+  useEffect(() => () => { runIdRef.current++; abortRef.current?.abort(); }, []);
 
   const shown = useMemo(() => {
     if (!data) return [];
@@ -135,7 +155,9 @@ export default function YtTranscriptTool({ ui }: Props) {
   // canned public transcript directly, with no network, so a result is always
   // visible to verify.
   const loadSample = () => {
-    live.current = false;
+    runIdRef.current++;
+    abortRef.current?.abort();
+    abortRef.current = null;
     setUrl(SAMPLE_URL);
     setError(null);
     setQuery("");
@@ -173,14 +195,9 @@ export default function YtTranscriptTool({ ui }: Props) {
           ) : null}
           {state === "working" ? (
             <div className="tool-working" role="status">
-              <p><b>{ui.working}</b> <span>{data ? fill(ui.workingTrack, { name: trackName(data.tracks[trackIndex]) }) : ""}</span><span className="meta"> · {elapsed}s</span></p>
+              <p><b>{ui.working}</b> <span>{data ? fill(ui.workingTrack, { name: trackName(data.tracks[trackIndex] ?? data.track) }) : ""}</span><span className="meta"> · {elapsed}s</span></p>
               <div className="bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={50}><i /></div>
             </div>
-          ) : null}
-          {data && state !== "working" ? (
-            <p className="meta" data-product-demo="public-sample">
-              <button type="button" className="link-button" data-demo-sample onClick={loadSample}>Try an example video</button>
-            </p>
           ) : null}
         </Fields>
       }
@@ -213,7 +230,18 @@ export default function YtTranscriptTool({ ui }: Props) {
         ) : (
           <div className={`result${state === "working" ? " result-loading" : ""}`} aria-busy={state === "working" ? true : undefined} data-tool-output data-state="empty" data-product-demo="public-sample">
             <p className="meta">Paste a YouTube link to read its timestamped transcript here. Or load the example and edit the URL.</p>
-            <button type="button" className="link-button" data-demo-sample data-shipsite-sample onClick={loadSample}>Try an example video</button>
+            <div className="demo-sample">
+              <button type="button" className="link-button" data-demo-sample data-shipsite-sample onClick={loadSample}>Try an example video</button>
+              <ol className="cues" data-demo-result aria-label="Example transcript preview: Me at the zoo">
+                {SAMPLE_TRANSCRIPT.cues.map((c) => (
+                  <li className="cue" key={c.start_ms}>
+                    <time>{stamp(c.start_ms)}</time>
+                    <span>{c.text}</span>
+                  </li>
+                ))}
+              </ol>
+              <p className="meta">Example: “{SAMPLE_TRANSCRIPT.title}” · {fmtMinutes(SAMPLE_TRANSCRIPT.duration_seconds)} · {SAMPLE_TRANSCRIPT.cues.length} cues · {trackName(SAMPLE_TRANSCRIPT.track)}</p>
+            </div>
           </div>
         )
       }

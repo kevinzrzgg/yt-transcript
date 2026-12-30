@@ -3,7 +3,7 @@ import type { PageContent } from "../../lib/content";
 import type { Route, SiteConfig } from "../../lib/site-config";
 import { HeroTool, Cards, Faq, Section, Closing } from "../Layout";
 import { PageShell } from "../site/SiteChrome";
-import { RichText } from "../site/PolicyParts";
+import { DataTable, RichText } from "../site/PolicyParts";
 import { uiStringsFor } from "../../lib/ui-strings";
 import YtTranscriptTool from "./YtTranscriptTool";
 
@@ -55,6 +55,7 @@ export default function DownloadTranscriptPage({ route, content, config }: Props
       {sections.map((section) => (
         <Section key={section.id} id={section.id} title={section.title}>
           {section.body ? <Prose text={section.body} /> : null}
+          {section.table ? <DataTable table={section.table} /> : null}
           {section.steps?.length ? (
             <ol className="home-steps">
               {section.steps.map((step) => (

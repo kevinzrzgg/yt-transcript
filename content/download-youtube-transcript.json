@@ -37,7 +37,38 @@
     {
       "id": "downloader-no-install",
       "title": "A transcript downloader, without installing anything",
-      "body": "This page is a youtube transcript downloader that runs in your browser — no extension to add, no app to install, no account to create. You paste the link to the video, press Get transcript, and the transcript appears on the page; the TXT, SRT and VTT download buttons sit right under it, one click each, with the timestamps kept or dropped by the switch before the file is written. That is the whole job. Compared with an extension or a desktop program there is nothing to trust with your browser's permissions and nothing to keep updated — when you want to download yt transcript files, the tool is already on the page you are reading, and the yt transcript download takes seconds from paste to file. If what you need first is the text itself — to read, search and copy before you pick a file format — the [YouTube transcript extractor](/youtube-transcript-extractor/) is the same tool preset for exactly that."
+      "body": "This page is a youtube transcript downloader that runs in your browser — no extension to add, no app to install, no account to create.\n\nYou paste the link to the video, press Get transcript, and the transcript appears on the page; the TXT, SRT and VTT download buttons sit right under it, one click each, with the timestamps kept or dropped by the switch before the file is written. That is the whole job.\n\nCompared with an extension or a desktop program there is nothing to trust with your browser's permissions and nothing to keep updated — when you want to download yt transcript files, the tool is already on the page you are reading, and the yt transcript download takes seconds from paste to file.\n\nIf what you need first is the text itself — to read, search and copy before you pick a file format — the [YouTube transcript extractor](/youtube-transcript-extractor/) is the same tool preset for exactly that.",
+      "table": {
+        "caption": "What running in the browser saves you",
+        "columns": [
+          "",
+          "This page",
+          "An extension or a desktop program"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "To install",
+              "Nothing — the tool is already on the page",
+              "An extension to add, or an app to install"
+            ]
+          },
+          {
+            "cells": [
+              "To keep updated",
+              "Nothing — it is the page you are reading",
+              "The extension or program itself"
+            ]
+          },
+          {
+            "cells": [
+              "Browser permissions",
+              "None to hand over",
+              "Granted to the extension"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "sample-output",
@@ -86,7 +117,38 @@
     {
       "id": "which-format",
       "title": "Which format for which job",
-      "body": "Pick by where the file is going. **TXT** is the format for notes and for pasting into an AI assistant — plain text, no cue structure in the way. **SRT and VTT** are subtitle files, for putting captions onto a video or loading them into a player that reads timed cues.\n\nIf you would rather take the transcript straight from YouTube itself, [how to get a YouTube transcript](/how-to-get-youtube-transcript/) walks through the built-in panel and the mobile workaround."
+      "body": "Pick by where the file is going.\n\nIf you would rather take the transcript straight from YouTube itself, [how to get a YouTube transcript](/how-to-get-youtube-transcript/) walks through the built-in panel and the mobile workaround.",
+      "table": {
+        "caption": "Which format for which job",
+        "columns": [
+          "Format",
+          "What it is",
+          "Take it when the file is for"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "TXT",
+              "Plain text, no cue structure in the way",
+              "Notes, or pasting into an AI assistant"
+            ]
+          },
+          {
+            "cells": [
+              "SRT",
+              "Numbered cues with timed ranges",
+              "Putting captions onto a video"
+            ]
+          },
+          {
+            "cells": [
+              "VTT",
+              "The same timed cues, written the way web video players expect",
+              "A player that reads timed cues"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "download-yours",
