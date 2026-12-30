@@ -98,6 +98,69 @@ function productOf(env, tier) {
   return typeof id === "string" && id.startsWith("PROD_") ? id : null;
 }
 
+// The hosted checkout host by mode: Waffo's sandbox storefront in test mode,
+// the live one in production. /api/pay/status reports it together with the
+// store verification below, so the checkout↔integration linkage is explicit
+// and verifiable rather than assumed.
+const CHECKOUT_HOSTS = { test: "checkout-sandbox.waffo.ai", live: "checkout.waffo.ai" };
+// A successful store verification is cached for one hour to keep status cheap.
+const VERIFY_TTL_SECONDS = 3600;
+
+// Signed store verification: query the store this site sells from (Waffo
+// /v1/graphql, signed with the same merchant key checkout uses) and confirm
+// every tier's product id really exists in that store. Cached in D1 for one
+// hour. On any failure the result is verified:false — never a guess.
+async function verifyStoreProducts(env) {
+  const storeInfo = storeOf(env);
+  const mode = env.SHIPSITE_ENVIRONMENT === "preview" ? "test" : "live";
+  if (!storeInfo || !waffoCredentials(env)) return null;
+  const cacheKey = `${mode}:${storeInfo.store}`;
+  if (env.DB) {
+    const row = await env.DB
+      .prepare("SELECT payload, verified_at FROM pay_store_verify WHERE cache_key = ?")
+      .bind(cacheKey)
+      .first()
+      .catch(() => null);
+    if (row?.payload && Date.now() / 1000 - Number(row.verified_at ?? 0) < VERIFY_TTL_SECONDS) {
+      try { return JSON.parse(String(row.payload)); } catch { /* unreadable cache row: verify again */ }
+    }
+  }
+  let result;
+  try {
+    // Waffo's schema: store(id: String!), and Store carries plain onetimeProducts
+    // / subscriptionProducts lists (no first/nodes args — introspected live).
+    const answer = await waffo(env, "/v1/graphql", {
+      query: "query($store: String!) { store(id: $store) { id onetimeProducts { id } subscriptionProducts { id } } }",
+      variables: { store: storeInfo.store },
+    });
+    const listed = [
+      ...((answer?.store?.onetimeProducts ?? answer?.data?.store?.onetimeProducts) ?? []),
+      ...((answer?.store?.subscriptionProducts ?? answer?.data?.store?.subscriptionProducts) ?? []),
+    ];
+    const nodes = listed.map((p) => (typeof p === "string" ? { id: p } : p)).filter(Boolean);
+    const known = new Set(nodes.map((n) => n?.id).filter(Boolean));
+    const tiers = {};
+    let verified = true;
+    for (const [tier, cfg] of Object.entries(TIERS)) {
+      const pid = productOf(env, cfg);
+      const ok = Boolean(pid) && known.has(pid);
+      tiers[tier] = ok;
+      if (!ok) verified = false;
+    }
+    result = { verified, checkoutHost: CHECKOUT_HOSTS[mode] ?? null, store: storeInfo.store, project: storeInfo.project, mode, tiers };
+  } catch {
+    result = { verified: false, checkoutHost: CHECKOUT_HOSTS[mode] ?? null, store: storeInfo.store, project: storeInfo.project, mode, tiers: {}, error: "store_verify_failed" };
+  }
+  if (env.DB && result.verified) {
+    await env.DB
+      .prepare("INSERT INTO pay_store_verify (cache_key, payload, verified_at) VALUES (?, ?, ?) ON CONFLICT(cache_key) DO UPDATE SET payload = excluded.payload, verified_at = excluded.verified_at")
+      .bind(cacheKey, JSON.stringify(result), Math.floor(Date.now() / 1000))
+      .run()
+      .catch(() => null);
+  }
+  return result;
+}
+
 // The free plan a signed-out or paying-later visitor has. The paid tiers'
 // allowances are the entitlement's; free stays at the page's numbers.
 const FREE_PLAN = { tier: "free", videos_per_month: 300, videos_remaining: null, transcription_minutes_per_month: 0, transcription_minutes_remaining: 0, playlists_per_month: 0, renews_at: null };
@@ -115,7 +178,21 @@ export async function payStatus(request, env) {
   }
   const ready = keysBound && Boolean(storeOf(env)) && Object.keys(products).length === Object.keys(TIERS).length;
   const mode = !credentials ? "setup" : env.SHIPSITE_ENVIRONMENT === "preview" ? "test" : "live";
-  return json(200, { keysBound, mode, ready, project: env.SHIPSITE_PROJECT_ID ?? null, store: env.WAFFO_STORE_ID ?? null, products });
+  // Signed store verification: does every tier's product id exist in the
+  // store checkout charges? verified:false on failure — never a guess.
+  const verification = keysBound ? await verifyStoreProducts(env) : null;
+  const tierVerified = {};
+  for (const tier of Object.keys(TIERS)) tierVerified[tier] = verification?.tiers?.[tier] === true;
+  return json(200, {
+    keysBound, mode, ready,
+    project: env.SHIPSITE_PROJECT_ID ?? null,
+    store: env.WAFFO_STORE_ID ?? null,
+    products,
+    checkoutHost: mode === "test" ? CHECKOUT_HOSTS.test : mode === "live" ? CHECKOUT_HOSTS.live : null,
+    verified: verification?.verified === true,
+    tierVerified,
+    ...(verification?.error ? { verifyError: verification.error } : {}),
+  });
 }
 
 // Also read by the transcription meter (backend/transcribe.mjs): the session
