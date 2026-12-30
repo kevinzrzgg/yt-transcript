@@ -3,8 +3,8 @@
 // the billing portal. The preview takes test payments (PAYMENT_TEST_*), the
 // production Worker real ones (PAYMENT_*), picked by the environment the
 // Worker runs in — never by which keys it happens to find.
-import { createHash, createSign, createPrivateKey } from "node:crypto";
-import { verifyWebhook } from "@waffo/pancake-ts";
+import { createHash } from "node:crypto";
+import { WaffoPancake, verifyWebhook } from "@waffo/pancake-ts";
 import { readSession as sessionOf } from "./auth.mjs";
 
 const redirect = (location, headers = {}) =>
@@ -42,49 +42,29 @@ export function publicBase(request, env) {
 // the Worker runs in: the test pair on the preview, the live pair on
 // production (owner-accounts.md). The key arrives as PEM or as bare base64
 // DER (pkcs8, falling back to pkcs1).
-function privateKeyOf(pem) {
-  if (pem.includes("-----")) return createPrivateKey(pem);
-  const der = Buffer.from(pem.replace(/\s+/g, ""), "base64");
-  try { return createPrivateKey({ key: der, format: "der", type: "pkcs8" }); }
-  catch { return createPrivateKey({ key: der, format: "der", type: "pkcs1" }); }
-}
-
+// The merchant id and key for this environment, picked strictly by the
+// environment the Worker runs in: the test pair on the preview, the live pair
+// on production (owner-accounts.md) — never a fallback across modes. The key
+// arrives as PEM or as bare base64 DER (pkcs8), normalised to PEM for the SDK.
 export function waffoCredentials(env) {
   const test = env.SHIPSITE_ENVIRONMENT === "preview";
-  const merchant = (test ? env.PAYMENT_TEST_MERCHANT_ID : env.PAYMENT_MERCHANT_ID) || env.PAYMENT_MERCHANT_ID || env.PAYMENT_TEST_MERCHANT_ID;
-  const raw = (test ? env.PAYMENT_TEST_PRIVATE_KEY : env.PAYMENT_PRIVATE_KEY) || env.PAYMENT_PRIVATE_KEY || env.PAYMENT_TEST_PRIVATE_KEY;
+  const merchant = test ? env.PAYMENT_TEST_MERCHANT_ID : env.PAYMENT_MERCHANT_ID;
+  const raw = test ? env.PAYMENT_TEST_PRIVATE_KEY : env.PAYMENT_PRIVATE_KEY;
   if (!merchant || !raw) return null;
-  try {
-    return { merchant, key: privateKeyOf(String(raw).replace(/\\n/g, "\n").trim()) };
-  } catch { return null; }
+  let pem = String(raw).replace(/\\n/g, "\n").trim();
+  if (!pem.includes("-----")) {
+    pem = `-----BEGIN PRIVATE KEY-----\n${pem.replace(/\s+/g, "").replace(/(.{64})/g, "$1\n").replace(/\n$/, "")}\n-----END PRIVATE KEY-----\n`;
+  }
+  return { merchant, pem };
 }
 
-// A signed Waffo call: body sha256, merchant id, timestamp and an RSA-SHA256
-// signature over "POST\n<path>\n<timestamp>\n<digest>". Throws on any
-// non-answer so the caller can fall back.
-export async function waffo(env, path, payload) {
+// The official Waffo client for this environment's work — checkout sessions,
+// store verification and order lookups all sign through it (owner-accounts.md:
+// never hand-sign a Waffo REST call). null when this environment has no pair.
+function waffoClient(env) {
   const credentials = waffoCredentials(env);
-  if (!credentials) throw new Error("waffo_not_configured");
-  const body = JSON.stringify(payload);
-  const timestamp = String(Math.floor(Date.now() / 1000));
-  const digest = createHash("sha256").update(body).digest("base64");
-  const response = await fetch(`https://api.waffo.ai${path}`, {
-    method: "POST",
-    headers: {
-      "content-type": "application/json",
-      "x-merchant-id": credentials.merchant,
-      "x-timestamp": timestamp,
-      "x-signature": createSign("RSA-SHA256")
-        .update(`POST\n${path}\n${timestamp}\n${digest}`)
-        .sign(credentials.key, "base64"),
-    },
-    body,
-  });
-  const answer = await response.json().catch(() => ({}));
-  if (!response.ok || (Array.isArray(answer.errors) && answer.errors.length)) {
-    throw new Error(`waffo_${response.status}`);
-  }
-  return answer.data ?? {};
+  if (!credentials) return null;
+  return new WaffoPancake({ merchantId: credentials.merchant, privateKey: credentials.pem });
 }
 
 function storeOf(env) {
@@ -129,13 +109,15 @@ async function verifyStoreProducts(env) {
   try {
     // Waffo's schema: store(id: String!), and Store carries plain onetimeProducts
     // / subscriptionProducts lists (no first/nodes args — introspected live).
-    const answer = await waffo(env, "/v1/graphql", {
-      query: "query($store: String!) { store(id: $store) { id onetimeProducts { id } subscriptionProducts { id } } }",
+    const client = waffoClient(env);
+    const answer = await client.graphql.query({
+      query: "query($store: String!) { store(id: $store) { id slug onetimeProducts { id } subscriptionProducts { id } } }",
       variables: { store: storeInfo.store },
     });
+    const storeNode = answer?.data?.store ?? answer?.store ?? null;
     const listed = [
-      ...((answer?.store?.onetimeProducts ?? answer?.data?.store?.onetimeProducts) ?? []),
-      ...((answer?.store?.subscriptionProducts ?? answer?.data?.store?.subscriptionProducts) ?? []),
+      ...(storeNode?.onetimeProducts ?? []),
+      ...(storeNode?.subscriptionProducts ?? []),
     ];
     const nodes = listed.map((p) => (typeof p === "string" ? { id: p } : p)).filter(Boolean);
     const known = new Set(nodes.map((n) => n?.id).filter(Boolean));
@@ -147,7 +129,7 @@ async function verifyStoreProducts(env) {
       tiers[tier] = ok;
       if (!ok) verified = false;
     }
-    result = { verified, checkoutHost: CHECKOUT_HOSTS[mode] ?? null, store: storeInfo.store, project: storeInfo.project, mode, tiers };
+    result = { verified, checkoutHost: CHECKOUT_HOSTS[mode] ?? null, store: storeInfo.store, storeSlug: storeNode?.slug ?? null, project: storeInfo.project, mode, tiers };
   } catch {
     result = { verified: false, checkoutHost: CHECKOUT_HOSTS[mode] ?? null, store: storeInfo.store, project: storeInfo.project, mode, tiers: {}, error: "store_verify_failed" };
   }
@@ -367,7 +349,7 @@ export async function payCheckout(request, env, ctx) {
 
   let checkoutUrl = null, sessionId = null, providerFailed = false, providerDetail = null;
   try {
-    const answer = await waffo(env, "/v1/actions/checkout/create-session", {
+    const answer = await waffoClient(env).checkout.anonymous.create({
       productId,
       currency: "USD",
       successUrl: `${base}/api/pay/return?ref=${ref}`,
@@ -375,7 +357,7 @@ export async function payCheckout(request, env, ctx) {
       orderMerchantExternalId: ref,
       ...(coupon ? { couponId: coupon } : {}),
     });
-    checkoutUrl = answer?.checkoutUrl ?? answer?.url ?? null;
+    checkoutUrl = answer?.checkoutUrl ?? null;
     sessionId = answer?.sessionId ?? null;
   } catch (err) {
     // The provider's own error name (e.g. waffo_401) — never the payload,
@@ -469,7 +451,7 @@ export async function payReturn(request, env, ctx) {
   // The provider's own answer for this exact checkout, retrieved with this
   // Worker's credentials — never from the browser's claim.
   try {
-    const answer = await waffo(env, "/v1/graphql", {
+    const answer = await waffoClient(env).graphql.query({
       query: "query($store: ID!, $ref: String!) { store(id: $store) { orders(orderMerchantExternalId: $ref, first: 1) { nodes { id status total amount currency metadata { key value } } } } }",
       variables: { store: order.store_id, ref: order.ref },
     });
@@ -571,11 +553,11 @@ export async function payPortal(request, env, ctx) {
       && String(entitlement.status) === "active"
       && new Date(String(entitlement.period_end)).getTime() > Date.now();
     if (!active || !waffoCredentials(env)) return fallback();
-    const answer = await waffo(env, "/v1/actions/billing-portal/create-session", {
-      returnUrl: `${base}/pricing/?checkout=manage`,
-      email: String(entitlement.buyer_email || session.user_email || ""),
+    const link = await waffoClient(env).auth.createCustomerPortalLink({
+      storeId: storeOf(env).store,
+      buyerIdentity: String(session.user_sub || entitlement.buyer_email || session.user_email || ""),
     });
-    const url = answer?.url || answer?.checkoutUrl || answer?.portalUrl;
+    const url = link?.portalUrl;
     if (typeof url === "string" && /^https:\/\//i.test(url)) return redirect(url);
   } catch { /* any failure lands on the contact page */ }
   return fallback();
@@ -609,7 +591,7 @@ export async function runCheckoutRecovery(env) {
     let paidOrder = null;
     let confirmedUnpaid = false;
     try {
-      const answer = await waffo(env, "/v1/graphql", {
+      const answer = await waffoClient(env).graphql.query({
         query: "query($store: ID!, $ref: String!) { store(id: $store) { orders(orderMerchantExternalId: $ref, first: 1) { nodes { id status total amount buyerEmail orderId } } } }",
         variables: { store: order.store_id, ref: order.ref },
       });

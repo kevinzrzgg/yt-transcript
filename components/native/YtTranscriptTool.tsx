@@ -199,11 +199,6 @@ export default function YtTranscriptTool({ ui }: Props) {
               <div className="bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={50}><i /></div>
             </div>
           ) : null}
-          {data && state !== "working" ? (
-            <p className="meta" data-product-demo="public-sample">
-              <button type="button" className="link-button" data-demo-sample onClick={loadSample}>Try an example video</button>
-            </p>
-          ) : null}
         </Fields>
       }
       result={
@@ -235,7 +230,18 @@ export default function YtTranscriptTool({ ui }: Props) {
         ) : (
           <div className={`result${state === "working" ? " result-loading" : ""}`} aria-busy={state === "working" ? true : undefined} data-tool-output data-state="empty" data-product-demo="public-sample">
             <p className="meta">Paste a YouTube link to read its timestamped transcript here. Or load the example and edit the URL.</p>
-            <button type="button" className="link-button" data-demo-sample data-shipsite-sample onClick={loadSample}>Try an example video</button>
+            <div className="demo-sample">
+              <button type="button" className="link-button" data-demo-sample data-shipsite-sample onClick={loadSample}>Try an example video</button>
+              <ol className="cues" data-demo-result aria-label="Example transcript preview: Me at the zoo">
+                {SAMPLE_TRANSCRIPT.cues.map((c) => (
+                  <li className="cue" key={c.start_ms}>
+                    <time>{stamp(c.start_ms)}</time>
+                    <span>{c.text}</span>
+                  </li>
+                ))}
+              </ol>
+              <p className="meta">Example: “{SAMPLE_TRANSCRIPT.title}” · {fmtMinutes(SAMPLE_TRANSCRIPT.duration_seconds)} · {SAMPLE_TRANSCRIPT.cues.length} cues · {trackName(SAMPLE_TRANSCRIPT.track)}</p>
+            </div>
           </div>
         )
       }
