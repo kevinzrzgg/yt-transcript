@@ -79,7 +79,7 @@ export default function DownloadTranscriptPage({ route, content, config }: Props
         </Section>
       ))}
       {faq.length ? <Faq items={faq} /> : null}
-      <Closing id="use" title={ui.backToTool} line={ui.useFreeLine}
+      <Closing id="use" title={ui.backToTool} line={ui.downloadClosingLine}
         action={<a className="button-primary" href="#tool">{ui.go}</a>} />
     </PageShell>
   );

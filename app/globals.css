@@ -182,7 +182,9 @@ main :where(.ss-small,.ss-hint){font-size:16px}
 h1,h2,h3{text-wrap:balance}
 p,li{text-wrap:pretty}
 /* the closing lead balances its lines instead of stranding a short last one */
-.ss-lead{text-wrap:balance;max-inline-size:55rem}
+.ss-lead{text-wrap:balance;max-inline-size:var(--reading-measure)}
+/* the small note under the plan cards is reading text too: full measure, not shrink-to-fit */
+.reminder-optin .ss-small{inline-size:100%}
 /* reading width: the page's one measure */
 .ss-flow :is(p,li),.ss-faq :is(p,li),.policy-checked{max-inline-size:var(--reading-measure)}
 /* checkout reminder opt-in: one unticked checkbox with its own email box,
