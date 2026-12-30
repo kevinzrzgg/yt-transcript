@@ -7,7 +7,6 @@ import { Closing, Cards, Faq, HeroTool, Points, Section } from "../Layout";
 import { PageShell } from "../site/SiteChrome";
 import { DataTable, RichText } from "../site/PolicyParts";
 import { uiStringsFor } from "../../lib/ui-strings";
-import YtTranscriptTool from "./YtTranscriptTool";
 
 type Props = { route: Route; content: PageContent; config: SiteConfig };
 
@@ -36,6 +35,7 @@ export default function HowToGetTranscriptPage({ route, content, config }: Props
   const sections = content.sections ?? [];
   const faq = content.faq ?? [];
   const hint = content.heroText?.split(/(?<=\.)\s/)[0] ?? "";
+  const toolCta = content.heroText?.split(/(?<=\.)\s/).slice(1).join(" ") ?? "";
   const updated = config.routes.find((r) => r.path === route.path)?.lastModified;
   useEffect(() => {
     document.body.classList.add("page-how-to");
@@ -47,7 +47,10 @@ export default function HowToGetTranscriptPage({ route, content, config }: Props
         id="tool"
         title={<>{content.h1}<span className="guide-tool-hint">{hint}</span></>}
       >
-        <YtTranscriptTool ui={ui} />
+        <div className="ss-tool guide-tool-cta">
+          <p>{toolCta}</p>
+          <a className="button-primary" href="/">{ui.backToTool}</a>
+        </div>
       </HeroTool>
       {updated ? <p className="policy-updated">{ui.lastUpdated} <time dateTime={updated}>{updated}</time></p> : null}
       {sections.map((section) => (
@@ -74,7 +77,7 @@ export default function HowToGetTranscriptPage({ route, content, config }: Props
       ))}
       {faq.length ? <Faq items={faq} /> : null}
       <Closing id="use" title={ui.useFreeTitle} line={ui.useFreeLine}
-        action={<a className="button-primary" href="#tool">{ui.backToTool}</a>} />
+        action={<a className="button-primary" href="/">{ui.backToTool}</a>} />
     </PageShell>
   );
 }
