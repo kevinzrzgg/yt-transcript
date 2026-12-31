@@ -363,6 +363,7 @@ export async function payCheckout(request, env, ctx) {
   const metadata = {
     shipsite_project_id: site.project,
     shipsite_tier_id: String(url.searchParams.get("plan")),
+    order_id: ref,
     shipsite_period: tier.period,
     shipsite_mode: mode,
   };
@@ -482,7 +483,7 @@ async function grantOrder(env, order, paidOrder) {
       .bind(`evt_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`, "purchase", "/pricing/", JSON.stringify({
         order_id: digestOf(waffoOrderId), tier: order.tier_id, period: order.period, provider: "waffo", mode: order.mode, amount_usd: Number.isFinite(paid) ? paid : Number(order.amount),
       }), now, null, now),
-  ]).catch(() => null);
+  ]);
   return true;
 }
 
@@ -517,9 +518,11 @@ export async function payReturn(request, env, ctx) {
 }
 
 // POST /api/pay/webhook — Waffo's signed events. Verified with Waffo's own
-// key; deduplicated by provider order and event kind; every binding (project,
-// store, mode, tier) matched before anything is granted. Unrelated
-// notifications are acknowledged without side effects.
+// key, then handed to the shared fulfillment every settled-payment path uses
+// (the signed webhook and the platform relay's already-verified events). A
+// failed fulfillment answers 500 so the provider retries; a settled one is
+// granted exactly once, deduplicated by the order's business effect and by
+// provider event id. Unrelated notifications are acknowledged untouched.
 export async function payWebhook(request, env, ctx) {
   if (!env.DB || !storeOf(env)) return json(200, { ok: true });
   let raw;
@@ -527,24 +530,57 @@ export async function payWebhook(request, env, ctx) {
   let event;
   try { event = verifyWebhook(raw, request.headers.get("x-waffo-signature")); }
   catch { return json(401, { error: "invalid_signature" }); }
-  const type = String(event?.eventType ?? event?.type ?? "").toLowerCase();
-  const data = event?.data ?? {};
-  const orderId = String(data.orderId ?? data.order_id ?? "");
-  const meta = typeof data.metadata === "object" && data.metadata !== null ? data.metadata : {};
-  const ref = String(data.orderMerchantExternalId ?? data.order_merchant_external_id ?? meta.shipsite_ref ?? "");
+  try {
+    return json(200, await fulfillStripeEvent(event, env));
+  } catch (err) {
+    console.warn(`webhook_fulfillment_failed:${String(err?.message ?? err).slice(0, 120)}`);
+    return json(500, { error: "fulfillment_failed" });
+  }
+}
 
-  // Only this project's orders, on this site's store: anything else is
-  // acknowledged untouched.
-  if (meta.shipsite_project_id && meta.shipsite_project_id !== env.SHIPSITE_PROJECT_ID) return json(200, { ok: true });
+// The shared fulfillment. It receives an ALREADY VERIFIED event — no
+// Stripe-Signature or relay-secret check lives here — from either the signed
+// webhook or handleShipsiteRelay, normalizes both event shapes (the
+// platform's Stripe events and the store's own), and returns {received:true}
+// only after the database writes have committed. Any database failure throws
+// so the caller (the webhook answers 500; the relay answers 503) retries.
+export async function fulfillStripeEvent(event, env) {
+  if (!env.DB) throw new Error("relay_db_missing");
+  const type = String(event?.type ?? event?.eventType ?? "").toLowerCase();
+  const data = event?.data?.object ?? event?.data ?? {};
+  const meta = Array.isArray(data.metadata)
+    ? Object.fromEntries(data.metadata.map((m) => [String(m.key), String(m.value)]))
+    : (typeof data.metadata === "object" && data.metadata !== null ? data.metadata : {});
+
+  // A checkout that has not settled stays pending: acknowledged without
+  // granting and without consuming its later successful event.
+  if (type.startsWith("checkout.session") && String(data.payment_status ?? "paid") !== "paid") {
+    return { received: true, pending: true };
+  }
+
+  const orderId = String(data.orderId ?? data.order_id ?? data.sessionId ?? data.subscription ?? data.id ?? "");
+  const ref = String(data.orderMerchantExternalId ?? data.order_merchant_external_id
+    ?? meta.shipsite_ref ?? meta.order_id ?? data.client_reference_id ?? "");
+
+  // Only this project's orders: anything else is acknowledged untouched.
+  const projectTag = String(meta.shipsite_project_id ?? "");
+  if (projectTag && projectTag !== env.SHIPSITE_PROJECT_ID) return { received: true };
+
   const order = ref
-    ? await env.DB.prepare("SELECT * FROM shipsite_pay_orders WHERE ref = ?").bind(ref).first().catch(() => null)
+    ? await env.DB.prepare("SELECT * FROM shipsite_pay_orders WHERE ref = ?").bind(ref).first()
     : orderId
-      ? await env.DB.prepare("SELECT * FROM shipsite_pay_orders WHERE waffo_order_id = ?").bind(orderId).first().catch(() => null)
+      ? await env.DB.prepare("SELECT * FROM shipsite_pay_orders WHERE waffo_order_id = ?").bind(orderId).first()
       : null;
-  if (!order || order.store_id !== env.WAFFO_STORE_ID) return json(200, { ok: true });
+  if (!order) return { received: true };
+  if (order.project_id && String(order.project_id) !== env.SHIPSITE_PROJECT_ID) return { received: true };
+  // The store guard belongs to this site's own checkout events; a relayed
+  // Stripe event carries no store id and must not be dropped by it.
+  const relayedShape = type.startsWith("checkout.session") || type.startsWith("customer.subscription") || type.startsWith("invoice.");
+  if (!relayedShape && order.store_id !== env.WAFFO_STORE_ID) return { received: true };
 
   const now = Date.now();
   if (type.includes("refund")) {
+    if (order.status === "refunded") return { received: true, duplicate: true };
     const refunded = Number(data.amount ?? data.refundAmount ?? NaN);
     await env.DB.batch([
       env.DB.prepare("UPDATE shipsite_pay_orders SET status = 'refunded' WHERE ref = ?").bind(order.ref),
@@ -554,29 +590,51 @@ export async function payWebhook(request, env, ctx) {
           order_id: digestOf(orderId || order.ref), tier: order.tier_id, provider: "waffo", mode: order.mode,
           amount_usd: Number.isFinite(refunded) ? refunded : Number(order.amount),
         }), now, null, now),
-    ]).catch(() => null);
-    return json(200, { ok: true });
+    ]);
+    await claimEvent(env, event?.id ?? event?.eventId, type).catch(() => {});
+    return { received: true };
   }
   if (type.includes("cancel") && !type.includes("renewal")) {
+    const entitlement = await env.DB.prepare("SELECT status FROM shipsite_entitlements WHERE waffo_order_id = ?")
+      .bind(orderId || (order.waffo_order_id ?? "")).first();
+    if (entitlement?.status === "canceled") return { received: true, duplicate: true };
     await env.DB.prepare("UPDATE shipsite_entitlements SET status = 'canceled', updated_at = ? WHERE waffo_order_id = ?")
-      .bind(now, orderId || (order.waffo_order_id ?? "")).run().catch(() => null);
-    return json(200, { ok: true });
+      .bind(now, orderId || (order.waffo_order_id ?? "")).run();
+    await claimEvent(env, event?.id ?? event?.eventId, type).catch(() => {});
+    return { received: true };
   }
   if (type.includes("complete") || type.includes("succeed") || type.includes("activate") || type.includes("paid") || type.includes("renew")) {
     if (order.status === "paid") {
       // A renewal or duplicate callback: extend the period, never re-grant.
       const ms = order.period === "year" ? 365 * 864e5 : 31 * 864e5;
       await env.DB.prepare("UPDATE shipsite_entitlements SET status = 'active', period_end = ?, updated_at = ? WHERE waffo_order_id = ? AND period_end < ?")
-        .bind(new Date(now + ms).toISOString(), now, orderId || (order.waffo_order_id ?? ""), new Date(now).toISOString()).run().catch(() => null);
-      return json(200, { ok: true });
+        .bind(new Date(now + ms).toISOString(), now, orderId || (order.waffo_order_id ?? ""), new Date(now).toISOString()).run();
+      await claimEvent(env, event?.id ?? event?.eventId, type).catch(() => {});
+      return { received: true };
     }
     const waffoOrderId = orderId || order.ref;
     await env.DB.prepare("UPDATE shipsite_pay_orders SET waffo_order_id = ? WHERE ref = ? AND waffo_order_id IS NULL")
-      .bind(waffoOrderId, order.ref).run().catch(() => null);
-    await grantOrder(env, order, { orderId: waffoOrderId, amount: data.amount ?? data.total ?? null, buyerEmail: data.buyerEmail ?? null });
-    return json(200, { ok: true });
+      .bind(waffoOrderId, order.ref).run();
+    await grantOrder(env, order, {
+      orderId: waffoOrderId,
+      amount: data.amount ?? data.total ?? data.amount_total ?? null,
+      buyerEmail: data.buyerEmail ?? data.customer_details?.email ?? data.customer_email ?? null,
+    });
+    await claimEvent(env, event?.id ?? event?.eventId, type).catch(() => {});
+    return { received: true };
   }
-  return json(200, { ok: true });
+  return { received: true };
+}
+
+// One provider event id is processed once across both delivery paths: the
+// relay claims the id before fulfillment runs, this claim after the writes
+// commit. Best-effort on purpose — the table may not exist yet, and the
+// business-effect guards above are the authoritative dedupe.
+async function claimEvent(env, eventId, type) {
+  const id = String(eventId ?? "").trim();
+  if (!id || id.length > 120) return;
+  await env.DB.prepare("INSERT OR IGNORE INTO shipsite_relay_events (event_id, event_type, processed_at_ms) VALUES (?,?,?)")
+    .bind(id, String(type ?? "").slice(0, 120), Date.now()).run();
 }
 
 // The billing portal: GET /api/pay/portal. A signed-in subscriber with an

@@ -249,18 +249,30 @@ export async function googleCallback(request, env, ctx) {
   return new Response(null, { status: 303, headers });
 }
 
-// GET /api/auth/me — the signed-in account (plan is the free tier: the site
-// is free-first and selling is not connected).
+// GET /api/auth/me — the signed-in account. The plan is the tier of the
+// account's active entitlement (settled payments only, written by the site's
+// own fulfillment): free when none is active.
 export async function authMe(request, env) {
   const session = await readSession(request, env);
   if (!session) return json(401, { signedIn: false, signed_in: false, email: null, plan: null });
   const account = await env.DB.prepare("SELECT email, name, picture FROM shipsite_accounts WHERE google_sub = ?")
     .bind(session.user_sub).first().catch(() => null);
   const email = String(account?.email ?? session.user_email);
+  let plan = "free";
+  let subscription = false;
+  if (env.DB) {
+    const entitlement = await env.DB.prepare(
+      "SELECT tier_id, kind, period_end FROM shipsite_entitlements WHERE status = 'active' AND (user_sub = ? OR lower(buyer_email) = lower(?)) ORDER BY (period_end IS NULL) DESC, period_end DESC LIMIT 1"
+    ).bind(String(session.user_sub ?? ""), email).first().catch(() => null);
+    if (entitlement && (!entitlement.period_end || new Date(String(entitlement.period_end)).getTime() > now())) {
+      plan = String(entitlement.tier_id);
+      subscription = String(entitlement.kind) !== "onetime";
+    }
+  }
   return json(200, {
     signedIn: true, signed_in: true, email,
     user: { email, name: account?.name ?? null, picture: account?.picture ?? null },
-    plan: "free", subscription: false,
+    plan, subscription,
   });
 }
 
