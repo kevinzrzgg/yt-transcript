@@ -48,7 +48,7 @@ import { SiteEvents } from "./SiteEvents";
  * Its sections keep the feature line's left at desktop width and PageIndex sits beside them; the same test in
  * app/frame.css and in PageIndex, so the rail is reserved before any script runs.
  */
-export const INDEXED_PAGE = ":has(> .ss-section[data-reading][aria-labelledby] ~ .ss-section[data-reading][aria-labelledby] ~ .ss-section[data-reading][aria-labelledby]):not(:has(.ss-body[data-aside], [data-operation], .ss-tool))";
+export const INDEXED_PAGE = ":is(main, div, article, section):has(> .ss-section[data-reading][aria-labelledby] ~ .ss-section[data-reading][aria-labelledby] ~ .ss-section[data-reading][aria-labelledby]):not(:has(.ss-body[data-aside], [data-operation], .ss-tool))";
 
 const join = (...names: Array<string | false | null | undefined>) => names.filter(Boolean).join(" ");
 
