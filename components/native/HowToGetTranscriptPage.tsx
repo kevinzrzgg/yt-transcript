@@ -76,7 +76,7 @@ export default function HowToGetTranscriptPage({ route, content, config }: Props
         </Section>
       ))}
       {faq.length ? <Faq items={faq} /> : null}
-      <Closing id="use" title={ui.useFreeTitle} line={ui.useFreeLine}
+      <Closing id="use" title={ui.useFreeTitle}
         action={<a className="button-primary" href="/">{ui.backToTool}</a>} />
     </PageShell>
   );
