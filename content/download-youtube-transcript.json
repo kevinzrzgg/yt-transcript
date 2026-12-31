@@ -2,11 +2,11 @@
   "title": "Download YouTube Transcript as TXT, SRT or VTT",
   "description": "Paste a YouTube link and download its transcript as a TXT, SRT or VTT file. Free, no sign-up, no daily limit — keep or drop the timestamps before you download.",
   "h1": "Download a YouTube Transcript as TXT, SRT or VTT",
-  "heroText": "This page is the same free tool you'll find everywhere on this site, set up for the job of taking the transcript away: paste a YouTube link, press Get transcript, then download the file as TXT, SRT or VTT in one click. If you only need to read or copy the transcript, the [tool on the home page](/) shows it in about a second.",
+  "heroText": "This guide walks through taking the transcript away: paste a YouTube link into the [free tool on the home page](/#tool), press Get transcript, then download the file as TXT, SRT or VTT in one click. If you only need to read or copy the transcript, the [tool on the home page](/) shows it in about a second.",
   "ctas": [
     {
       "label": "Download your transcript",
-      "href": "/download-youtube-transcript/#tool",
+      "href": "/#tool",
       "primary": true
     },
     {
@@ -18,15 +18,15 @@
     {
       "id": "how-to-download",
       "title": "How the download works",
-      "body": "The tool on this page is preset for downloading, so there is nothing to configure before your first file. The whole job is three steps.",
+      "body": "The tool needs no configuring before your first file. The whole job is three steps.",
       "items": [
         {
           "title": "Paste the YouTube link",
-          "body": "Drop the video's link into the box above."
+          "body": "Paste the video's link into the tool's URL box."
         },
         {
           "title": "Press Get transcript",
-          "body": "The transcript appears on the page, laid out the same way it will read in your file. Check it's the right video and the right wording before you take it away."
+          "body": "The transcript appears under the box, laid out the same way it will read in your file. Check it's the right video and the right wording before you take it away."
         },
         {
           "title": "Download as TXT, SRT or VTT",
@@ -37,26 +37,26 @@
     {
       "id": "downloader-no-install",
       "title": "A transcript downloader, without installing anything",
-      "body": "This page is a youtube transcript downloader that runs in your browser — no extension to add, no app to install, no account to create.\n\nYou paste the link to the video, press Get transcript, and the transcript appears on the page; the TXT, SRT and VTT download buttons sit right under it, one click each, with the timestamps kept or dropped by the switch before the file is written. That is the whole job.\n\nCompared with an extension or a desktop program there is nothing to trust with your browser's permissions and nothing to keep updated — when you want to download yt transcript files, the tool is already on the page you are reading, and the yt transcript download takes seconds from paste to file.\n\nIf what you need first is the text itself — to read, search and copy before you pick a file format — the [YouTube transcript extractor](/youtube-transcript-extractor/) is the same tool preset for exactly that.",
+      "body": "A youtube transcript downloader runs in your browser — no extension to add, no app to install, no account to create.\n\nYou paste the link to the video, press Get transcript, and the transcript appears; the TXT, SRT and VTT download buttons sit right under it, one click each, with the timestamps kept or dropped by the switch before the file is written. That is the whole job.\n\nCompared with an extension or a desktop program there is nothing to trust with your browser's permissions and nothing to keep updated — when you want to download yt transcript files, the free [tool](/#tool) is one click away, and the yt transcript download takes seconds from paste to file.\n\nIf what you need first is the text itself — to read, search and copy before you pick a file format — the [YouTube transcript extractor](/youtube-transcript-extractor/) covers exactly that.",
       "table": {
         "caption": "What running in the browser saves you",
         "columns": [
           "",
-          "This page",
+          "The free tool",
           "An extension or a desktop program"
         ],
         "rows": [
           {
             "cells": [
               "To install",
-              "Nothing — the tool is already on the page",
+              "Nothing — the tool runs in the browser",
               "An extension to add, or an app to install"
             ]
           },
           {
             "cells": [
               "To keep updated",
-              "Nothing — it is the page you are reading",
+              "Nothing — the tool is part of the site",
               "The extension or program itself"
             ]
           },
@@ -153,11 +153,11 @@
     {
       "id": "download-yours",
       "title": "Take the transcript with you",
-      "body": "Your link, one press of Get transcript, and the yt transcript download is done — TXT for the notes, SRT or VTT for the subtitles, saved straight to your computer. The tool is at the top of this page, ready when you are.",
+      "body": "Your link, one press of Get transcript, and the yt transcript download is done — TXT for the notes, SRT or VTT for the subtitles, saved straight to your computer. The [tool](/#tool) is one click away on the home page, ready when you are.",
       "items": [
         {
           "title": "Go take it",
-          "body": "Scroll to the tool above, paste your link, and press Download TXT — or SRT, or VTT, whichever the job needs."
+          "body": "Open the [tool](/#tool) on the home page, paste your link, and press Download TXT — or SRT, or VTT, whichever the job needs."
         }
       ]
     }
