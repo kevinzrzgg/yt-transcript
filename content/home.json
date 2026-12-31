@@ -72,7 +72,7 @@
     {
       "id": "text-only",
       "title": "Extract the text only (no timestamps)",
-      "body": "Some jobs want the words without the clock. Switch the Timestamps toggle off and this yt transcript extractor strips every cue time from the read: “Me at the zoo” stops being a run of 0:00 and 0:04 marks and becomes three plain sentences you can paste straight into a document. Copy grabs the clean text, or save it as a TXT file. When you need the times again — for a citation, or to find a moment in a long talk — one switch brings them back. Try it on your own video: [extract the text only](#url)."
+      "body": "Some jobs want the words without the clock. Switch the Timestamps toggle off and this [yt transcript extractor](/youtube-transcript-extractor/) strips every cue time from the read: “Me at the zoo” stops being a run of 0:00 and 0:04 marks and becomes three plain sentences you can paste straight into a document. Copy grabs the clean text, or save it as a TXT file. When you need the times again — for a citation, or to find a moment in a long talk — one switch brings them back. Try it on your own video: [extract the text only](#url)."
     },
     {
       "id": "which-videos",

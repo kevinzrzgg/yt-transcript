@@ -2,7 +2,7 @@
   "title": "YouTube Transcript Extractor – Free, No Sign-Up",
   "description": "Paste a YouTube link and extract its transcript in seconds — timestamped, searchable, copyable, downloadable as TXT, SRT or VTT. Free, no sign-up, no daily count.",
   "h1": "YouTube Transcript Extractor",
-  "heroText": "Paste a youtube.com/watch link, a youtu.be short link or a bare video ID, press Get transcript, and the video's transcript is extracted on the spot — searchable, with a match count, ready to copy or download. This is the same tool that runs on the [home page](/), preset here as its extractor: nothing to configure before your first extract.",
+  "heroText": "Paste a youtube.com/watch link, a youtu.be short link or a bare video ID, press Get transcript, and the video's transcript is extracted on the spot — searchable, with a match count, ready to copy or download. This is the same tool that runs on the [home page](/), preset here as its extractor: nothing to configure before your first extract. This youtube transcript extractor hands you the video's own words — with the timestamps when you need them, without them when you don't.",
   "ctas": [
     {
       "label": "Extract your transcript",
@@ -18,13 +18,177 @@
     {
       "id": "what-extraction-means",
       "title": "What you're extracting",
-      "body": "The extractor hands back the video's own caption track, word for word — not a summary, and not a cleaned-up re-typing. When a video has manual captions, those are the words you get; when it only has automatic captions, the extractor falls back to those. It is the same track YouTube plays under the video, laid out to read and search. If you'd rather see the transcript inside YouTube itself first, [how to get a YouTube transcript](/how-to-get-youtube-transcript/) walks through the built-in panel and the mobile workaround — for getting the text out, the extractor here is the fastest method.",
+      "body": "The extractor hands back the video's own caption track, word for word — not a summary, and not a cleaned-up re-typing. When a video has manual captions, those are the words you get; when it only has automatic captions, the extractor falls back to those. It is the same track YouTube plays under the video, laid out to read and search. If you'd rather see the transcript inside YouTube itself first, [how to get a YouTube transcript](/how-to-get-youtube-transcript/) walks through the built-in panel and the mobile workaround — for getting the text out, the extractor here is the fastest method.\n\nBecause the words come from the caption track rather than from speech recognition run on this site's servers, an extract can never drift from what the video actually says: whatever the creator uploaded, or whatever YouTube's automatic captions heard, is exactly what appears on the page.\n\nBecause every line arrives with its position in the video, an extract is also a map: skim it, decide which minute deserves playback, and jump there with the timestamp instead of scrubbing blind. Reporters, students, editors and lawyers all converge on the same youtube transcript extractor habit for that reason — the words first, the video only where the words point.",
       "items": [
         {
           "title": "What an extract looks like",
           "body": "With the Timestamps switch on, the transcript renders as timed lines:\n\n0:12 So today we're going to look at why margins slip in the second quarter.\n0:19 The short version is that shipping costs don't scale the way people assume.\n0:26 And once you see the numbers, the fix is fairly obvious.\n\nType in the search box and the match count tells you how many lines hit before you scroll to them."
+        },
+        {
+          "title": "Word for word, in order",
+          "body": "The extract is not rearranged, polished or shortened. If the speaker repeats themselves, the repeat is in the text; if a caption line is a fragment, so is the extract. That fidelity is the point: quotes stay quotable, counts stay honest, and timings stay usable downstream."
+        },
+        {
+          "title": "Manual captions come first",
+          "body": "A video whose creator uploaded captions arrives with the human-made track: punctuation where the writer put it, capitalisation, speaker names when the video credits them. Only when no manual track exists does the extractor take YouTube's automatic captions, which are generated from the audio and usually arrive without punctuation. Knowing which kind you have tells you how much tidying the text needs before you reuse it."
+        },
+        {
+          "title": "Every link form it accepts",
+          "body": "Paste a full youtube.com/watch?v=… address, a youtu.be short link, or a bare eleven-character video ID on its own — the extractor recognises all three, so whatever the share sheet or the browser bar handed you goes straight into the box without trimming."
         }
       ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked extract, checked end to end",
+      "body": "The quickest way to see what this youtube transcript extractor does is to follow one extract from paste to file. Here are the five moves, with what you should see at each one; if a step looks different on your screen, the troubleshooting section further down explains the usual reasons.\n\nFive moves, start to finish — that is the whole workflow this youtube transcript extractor asks of you.",
+      "steps": [
+        {
+          "title": "Paste the link",
+          "body": "Drop the video's address into the box at the top of the page. Any of the three accepted forms works — there is no setting to choose first."
+        },
+        {
+          "title": "Press Get transcript",
+          "body": "Within a few seconds the video's title appears above the extracted lines, so you can confirm you got the video you meant before you read a word of the transcript."
+        },
+        {
+          "title": "Check the caption track",
+          "body": "If the video carries more than one track, a select appears and names each one — the manual English captions, an automatic fallback, any uploaded translations. The lines on screen come from the track you selected; the wording differs between them, so glance at the name before reading on."
+        },
+        {
+          "title": "Search for a word",
+          "body": "Type into the search box. The match count updates as you type — three hits, seven, none — and every matching line is where you land when you scroll. This is the check most people skip and later wish they hadn't: a quick count tells you whether the video actually covers the topic before you commit to reading it."
+        },
+        {
+          "title": "Take the text away",
+          "body": "Copy puts the transcript on your clipboard; the TXT, SRT and VTT buttons save a file. Toggle the Timestamps switch first if you want the cue times left out."
+        }
+      ],
+      "items": [
+        {
+          "title": "The extract itself",
+          "body": "For a video that opens with:\n\n0:12 So today we're going to look at why margins slip in the second quarter.\n0:19 The short version is that shipping costs don't scale the way people assume.\n0:26 And once you see the numbers, the fix is fairly obvious.\n\nthe page shows exactly those lines with exactly those times. If what you see disagrees with the moments in the player, you are probably reading a different track than you meant to — check the select."
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "title": "How the extraction works",
+      "body": "Under the hood the job is small, and knowing its shape explains both the speed and the limits. The page sends your link to the server; the server asks YouTube for the video's caption tracks; the track you are set to receive comes back as a list of cues, each carrying a time and a line of text; and the page renders those cues as the transcript you read. Nothing on this end listens to the audio and nothing invents words — which is why an extract returns in a few seconds even for an hour-long video, and why a video with no track returns nothing to extract.",
+      "items": [
+        {
+          "title": "Why it is fast",
+          "body": "Reading an existing caption track is a lookup, not a transcription job. The heavy work — hearing the words — was already done when the captions were made, by the creator or by YouTube's system. The youtube transcript extractor only fetches what already exists and lays it out."
+        }
+      ]
+    },
+    {
+      "id": "find-a-word",
+      "title": "Find any word in the extract",
+      "body": "Reading a transcript page by page is one thing; finding the ten seconds that matter is another. The search box above the extracted text does the second job: type a word or a short phrase and the match count tells you how many caption lines contain it before you scroll anywhere.\n\nThat count is more useful than it looks. Search a forty-minute talk for \"pricing\" and four hits tells you the topic gets one short passage; twenty-six hits tells you the whole back half is about it. The timestamps beside each hit take you to the moment in the player, so the extract doubles as an index for the video.\n\nIt is the reason a youtube transcript extractor beats scrubbing: half an hour of speech becomes a page you can search the way you search an article.",
+      "items": [
+        {
+          "title": "Quotes you can check",
+          "body": "Because every line keeps its cue time, a quotation lifted from the extract can be verified in seconds: paste the timestamp into the player's address, or scrub to the minute shown, and hear the original wording. Writers and editors lean on this to keep quotes honest without re-watching whole videos."
+        }
+      ]
+    },
+    {
+      "id": "timestamps-on-or-off",
+      "title": "Timestamps on or off, by where the text is going",
+      "body": "The Timestamps switch decides whether every line carries its cue time. Neither setting is universally better — the right one depends on the destination, and the youtube transcript extractor keeps the choice one click away so you can flip between them while you work.\n\nThe switch is one tap above the text on this youtube transcript extractor page, so you can flip it, watch the times vanish and return, and only then copy or save.",
+      "table": {
+        "caption": "Keep or drop the times, by destination",
+        "columns": [
+          "Where the extract is going",
+          "Timestamps",
+          "Why"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Notes app",
+              "Keep",
+              "A time on each line means you can jump back to the moment the note came from."
+            ]
+          },
+          {
+            "cells": [
+              "Drafting an article",
+              "Keep",
+              "Quotes stay checkable against the video while you edit."
+            ]
+          },
+          {
+            "cells": [
+              "Pasting into a document or an AI assistant",
+              "Drop",
+              "Cue times interrupt the prose; strip them and the text reads as one continuous piece."
+            ]
+          },
+          {
+            "cells": [
+              "Cutting the video into clips",
+              "Keep",
+              "The cue times are your edit list, already measured in seconds."
+            ]
+          },
+          {
+            "cells": [
+              "Reading for gist",
+              "Drop",
+              "The clock adds nothing when nobody will return to the source."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "caption-tracks",
+      "title": "More than one caption track",
+      "body": "Plenty of videos carry several tracks: captions written by the creator, captions YouTube generated from the audio, and translations uploaded for other languages. When the extractor finds more than one, a select appears and lists them by name, so you choose which version of the words you get.\n\nPick deliberately. A human-written track is the closest thing to a faithful transcript; an automatic track runs close behind but usually without punctuation; a translation track is in a language the creator may never have spoken. For most work the track named as the original is the right pick.\n\nWhich version of the words you get is always your choice on a youtube transcript extractor that surfaces the track list — never a silent default.",
+      "items": [
+        {
+          "title": "Mixed-language videos",
+          "body": "A video that switches languages mid-way can hold separate tracks per language. Extract each one and you have both texts; the select stays available while you work, so switching costs nothing."
+        }
+      ]
+    },
+    {
+      "id": "extract-formats",
+      "title": "The three files the extractor can save",
+      "body": "Copy gets the text onto the clipboard, but some jobs want a file. The three buttons under the transcript save exactly what the page shows — same track, same timestamps setting — in the format the destination needs. [Downloading a YouTube transcript](/download-youtube-transcript/) goes deeper on each file with a full sample; the short version follows.\n\nThe files carry exactly what the page shows, so a youtube transcript extractor download never disagrees with the transcript you just read.",
+      "table": {
+        "caption": "Which file for which destination",
+        "columns": [
+          "File",
+          "What is inside",
+          "Take it when"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "TXT",
+              "The transcript as plain text, timestamps included or left out by the switch",
+              "Notes, articles, and anything that only wants words"
+            ]
+          },
+          {
+            "cells": [
+              "SRT",
+              "Numbered cues, each with its start and end time",
+              "Editing software that will re-time the captions"
+            ]
+          },
+          {
+            "cells": [
+              "VTT",
+              "The same timed cues in the web standard's shape",
+              "Web players, and pipelines that read the web standard"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "copy-the-text",
@@ -53,13 +217,281 @@
       "body": "Most people extract a transcript in order to use it elsewhere. Paste the full text or a timestamped quote into your notes, or hand the whole transcript to an AI assistant with the source link kept alongside — the timestamps make any quote checkable against the video, and the link keeps the origin with the text."
     },
     {
+      "id": "pipeline",
+      "title": "From extract to finished document",
+      "body": "An extract is a starting copy, and most of the jobs above follow the same short routine once the words are on the page. Do it twice and it becomes automatic:",
+      "steps": [
+        {
+          "title": "Extract and verify",
+          "body": "Paste the link, confirm the title, pick the track. Thirty seconds, and you know exactly what you are holding."
+        },
+        {
+          "title": "Search to scope",
+          "body": "Run the search box over the words that matter to the job; the match count tells you how much of the video is actually about your subject before you read any of it."
+        },
+        {
+          "title": "Select the lines that matter",
+          "body": "Jump between hits using the timestamps. Everything outside the hits can wait, or never be read at all."
+        },
+        {
+          "title": "Copy with the times you need",
+          "body": "Leave the Timestamps switch on for citations and edit lists; turn it off for prose that has to read continuously."
+        },
+        {
+          "title": "Keep the source",
+          "body": "Paste the link next to the text, or keep the TXT file, so any quote can be checked later without hunting for the video again."
+        }
+      ]
+    },
+    {
+      "id": "who-uses",
+      "title": "Who extracts transcripts, and for what",
+      "body": "A page like this gets used by more kinds of people than its name suggests. These are the jobs visitors describe most often — each one starts from the same paste, and each one leans on a different part of the output.\n\nDifferent jobs, one shared habit: run the extract first, because a youtube transcript extractor makes the words cheap to obtain, and the timestamps keep every later use of them honest.",
+      "items": [
+        {
+          "title": "Students and lecture viewers",
+          "body": "A recorded lecture becomes searchable once it is text: search the extract for the term the exam list names, land on the minute it was explained, and skip the forty minutes around it."
+        },
+        {
+          "title": "Journalists and researchers",
+          "body": "Interviews, committee hearings, press conferences — extracting the transcript turns hours of footage into a document that can be skimmed, quoted and checked line by line."
+        },
+        {
+          "title": "Writers and editors",
+          "body": "Pull the source video's words into the draft, verify each quotation against its timestamp, then keep the clean text as the reference copy for the whole piece."
+        },
+        {
+          "title": "Creators and clip cutters",
+          "body": "The cue times double as an edit list: the lines that read well are the ones worth cutting, and the timestamps say exactly where they sit in the recording."
+        },
+        {
+          "title": "Accessibility and second-language readers",
+          "body": "Reading along with the audio — or reading instead of wrestling with fast, heavily accented speech — is easier from a page of plain text than from the player's small caption box."
+        },
+        {
+          "title": "Podcast and webinar teams",
+          "body": "Shownotes, highlight passages and pull quotes all start from the same extract; the timestamps keep every excerpt traceable to its minute of the episode."
+        },
+        {
+          "title": "Language learners",
+          "body": "Extract a video in the language you're studying, read it against the audio, and search for the words you missed — the match count tells you how often each one recurs."
+        }
+      ]
+    },
+    {
+      "id": "video-types",
+      "title": "What to expect from different kinds of video",
+      "body": "Caption habits differ by genre, and a youtube transcript extractor passes those habits straight through to you. The table sets fair expectations before you paste, so a loose line in a vlog extract reads as what it is rather than as a fault of the tool.\n\nThe pattern underneath the rows is simple: whoever paid attention to the captions decides how clean the text is. Creators who write their own tracks give you punctuated, careful copy; videos left to automatic captioning give you the raw transcription of the audio, filler words and all.",
+      "table": {
+        "caption": "Video types and their usual tracks",
+        "columns": [
+          "Video",
+          "Track you will usually get",
+          "What to expect"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Lectures and talks",
+              "Manual captions from the institution, or carefully checked automatic ones",
+              "Clean text; technical terms mostly spelled right"
+            ]
+          },
+          {
+            "cells": [
+              "Podcasts",
+              "Automatic captions generated from audio",
+              "No punctuation; speaker names absent; long unbroken lines"
+            ]
+          },
+          {
+            "cells": [
+              "Interviews and press conferences",
+              "Manual or newsroom captions when an outlet publishes them",
+              "Punctuated, sometimes carrying speaker labels"
+            ]
+          },
+          {
+            "cells": [
+              "Vlogs and tutorials",
+              "Automatic captions",
+              "Casual speech transcribed loosely; skim the filler when you reuse the text"
+            ]
+          },
+          {
+            "cells": [
+              "Music videos",
+              "Lyric captions, when the channel uploaded them",
+              "Timed lyric lines rather than prose"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "browser-not-app",
+      "title": "In the browser, not in an app",
+      "body": "The extractor runs entirely on the page you are reading. There is no installer, no extension to grant permissions, and no program to keep current — which is also why it behaves the same on a work laptop, a school machine and a phone: anything with a modern browser can run it.\n\nThat is the practical case for a page over an install: a youtube transcript extractor in the browser is already wherever you are.",
+      "table": {
+        "caption": "A page against an install",
+        "columns": [
+          "",
+          "This page",
+          "An installed extractor"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Setup",
+              "None — open the page and paste",
+              "Download, install, then trust it"
+            ]
+          },
+          {
+            "cells": [
+              "Updates",
+              "Always the version you are reading",
+              "Whatever the vendor last shipped"
+            ]
+          },
+          {
+            "cells": [
+              "Permissions asked of your device",
+              "None",
+              "Clipboard, storage, sometimes notifications"
+            ]
+          },
+          {
+            "cells": [
+              "Where it works",
+              "Any modern browser, desktop or mobile",
+              "Only where it is installed"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "phone",
+      "title": "Extracting on a phone",
+      "body": "Nothing about the job changes on a small screen. Copy the link from the YouTube app with its share button, switch to the browser, and paste it into the box — the same youtube transcript extractor, no separate mobile version to find and no app-store round trip. The extracted lines stack in one readable column, the search box sits directly above them, and the buttons keep their order from top to bottom.\n\nA phone is, in fact, where an extractor earns its keep more often than anywhere else. You are usually away from the video when you want its words: on a train, in a queue, half-listening to a lecture recording you meant to study properly. The extract loads in a few seconds, the timestamps keep you honest about where each line came from, and Copy hands the text to any notes app on the device.",
+      "items": [
+        {
+          "title": "Mobile data",
+          "body": "The request sends a link and receives text: even a feature-length transcript is a few hundred kilobytes. Extracting on cellular data costs roughly what loading an ordinary page costs."
+        }
+      ]
+    },
+    {
+      "id": "privacy",
+      "title": "What happens to the link you paste",
+      "body": "One request leaves your browser: the link itself, sent to the site's server, which reads the caption track of that one public video for that one request and nothing else. No account is involved, no extract is stored, and the copy and download happen on your machine. The free tier needs no sign-up because there is nothing to sign in to.\n\nThe whole exchange is one link out and text back — a youtube transcript extractor can be this light because it invents nothing and stores nothing."
+    },
+    {
+      "id": "reusing-extracts",
+      "title": "What an extract is good for afterwards",
+      "body": "A plain-text extract is the most portable thing a transcript can be. It carries no DRM, no account and no expiry, so whatever software you already own can open it: paste it into a document, feed it to a summariser, index it alongside your notes, or drop it into a spreadsheet one row per timestamp. The paragraphs below walk through the four uses that come up most, but the pattern is always the same — the extractor turns spoken audio into ordinary text, and ordinary text goes anywhere.",
+      "items": [
+        {
+          "title": "Writing and research",
+          "body": "Quote a line with its timestamp as the citation, then keep the full extract open in a second window so every paraphrase can be checked against what was actually said."
+        },
+        {
+          "title": "Accessibility",
+          "body": "Hand the text to a deaf or hard-of-hearing colleague before any caption file is produced; reading the extract costs nothing and often settles whether the full SRT is even needed."
+        },
+        {
+          "title": "Localization",
+          "body": "Translators start from the timestamped extract so the translated subtitle stays aligned with the original speech, even when the target language runs longer than the source."
+        },
+        {
+          "title": "Analytics",
+          "body": "Word frequency, keyword coverage, topic comparison across episodes — all of it becomes trivial once the speech is rows of text rather than audio buried in a player."
+        }
+      ]
+    },
+    {
+      "id": "accuracy",
+      "title": "How accurate an extract is, and where it slips",
+      "body": "The extractor returns whatever caption track the video carries, so its accuracy is the uploader's accuracy. Manually written captions are usually word-perfect, including names and technical terms. Automatic captions, which YouTube generates for most videos, are strong on everyday speech and weaker on jargon, overlapping speakers, heavy accents and music — the extract faithfully mirrors those errors, which is worth knowing before you quote a line. Two habits catch almost every problem: read the first dozen lines against the first minute of audio, and treat any word that looks impossible in context as a signal to check that moment in the player. Neither takes longer than the extract itself.",
+      "items": [
+        {
+          "title": "Check the track kind",
+          "body": "If the tool lists several tracks, a manually authored one will beat the automatic default for anything you intend to quote."
+        },
+        {
+          "title": "Anchor spot checks",
+          "body": "Pick three timestamps spread across the video, play those seconds, and compare; agreement there makes the rest of the extract safe to trust."
+        },
+        {
+          "title": "Keep the original",
+          "body": "Save the extract before you edit it, so the machine-readable record of what was said stays separate from your working copy."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What the extractor does not do",
+      "body": "Being clear about the edges saves everyone a failed paste. These are the boundaries of this page's tool, stated before you spend time on a job it cannot carry.\n\nSaid plainly, the edges of this youtube transcript extractor are the edges of YouTube's caption system itself.",
+      "items": [
+        {
+          "title": "No private or unlisted videos",
+          "body": "The tool reads caption tracks of public videos only. It never gets past sign-in walls, age checks or region blocks, and it does not try."
+        },
+        {
+          "title": "No playlists in one pass",
+          "body": "The free extractor takes one video at a time, by design. Batch runs — whole playlists, whole channels — belong to [the paid plans](/pricing/)."
+        },
+        {
+          "title": "No summarising",
+          "body": "You get the video's words, all of them, in order — not a digest. If a summary is what you need, extract the text first and condense it where you control the result."
+        },
+        {
+          "title": "No captions from silence",
+          "body": "A video with no captions at all has nothing to extract; see the troubleshooting section for what the page shows then, and for the paid route that transcribes from the audio."
+        },
+        {
+          "title": "Not a subtitle editor",
+          "body": "SRT and VTT files carry timing so players can use them, but this page does not re-time, merge or restyle cues."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "When the extract does not come back",
+      "body": "Almost every failed extract is one of four things, and the page tells you which rather than failing silently.\n\nNone of these failures are silent: a youtube transcript extractor that cannot produce text should say why, and this page does.",
+      "items": [
+        {
+          "title": "\"This video has no captions\"",
+          "body": "You'll see the video's title with an empty track list. The track does not exist on YouTube, so no extractor can produce it; the page points to the paid transcription that can generate a transcript from the audio itself."
+        },
+        {
+          "title": "The video does not load",
+          "body": "A deleted, private, age-restricted or region-blocked video has no public track to read. Check the link in a normal browser window first — if YouTube plays it for you while signed in, the extractor still cannot reach it."
+        },
+        {
+          "title": "The wording looks wrong",
+          "body": "Automatic captions are generated from audio and commonly miss names, jargon and punctuation. Switch to the manual track in the select if there is one, or tidy the text afterwards — the extract is the starting copy, not the final draft."
+        },
+        {
+          "title": "The wrong language arrives",
+          "body": "The track list decides. Open the select, find the language you need, and extract again; a translation track's wording comes from whoever uploaded that translation."
+        }
+      ]
+    },
+    {
+      "id": "beyond-one-video",
+      "title": "Beyond one video at a time",
+      "body": "Everything above covers the free tool on this page, and for a single video it is all you need. The moment the job becomes many videos — a course playlist, a channel archive, recordings with no captions at all — the paid plans take over: batch export, and transcription from audio where no track exists. [The pricing page](/pricing/) lists what each plan includes.\n\nFor one video, the youtube transcript extractor above is free and complete; for many, the plans are the upgrade.\n\nThe same rhythm scales to a folder of links. Extract each one, save its file under the video's title, and by the end of an afternoon a whole channel's spoken archive sits on your disk as plain text that any editor, notebook or search index can read."
+    },
+    {
       "id": "extract-yours",
       "title": "Extract yours now",
       "body": "The tool is at the top of this page, ready when you are.",
       "items": [
         {
           "title": "Go extract it",
-          "body": "Scroll up, paste your link, and press Get transcript — then copy it, download it, or both."
+          "body": "Scroll up, paste your link, and press Get transcript — then read it, search it, copy it, or download whichever file the job needs."
         }
       ]
     }
@@ -72,6 +504,46 @@
     {
       "question": "What happens to the link I paste?",
       "answer": "Only the link travels to the site's server, which reads that video's caption track for that one request and nothing else — the transcript itself is rendered and copied in your browser."
+    },
+    {
+      "question": "Why does the extractor ask for no account?",
+      "answer": "Because a free extract has nothing attached to it: no saved history, no quota to track, no personalisation. Sign-in exists on this site for the paid plans, where an account is what carries your subscription and allowances."
+    },
+    {
+      "question": "Is there a daily limit?",
+      "answer": "No. The tool keeps no quota and asks for no account — a heavy day of extracting looks exactly like a light one, on the tenth video the same as on the first."
+    },
+    {
+      "question": "Are the timestamps exact?",
+      "answer": "They are the cue times from the caption track itself — the same ones the player uses to display captions — so a line marked 4:31 belongs at 4:31 in the video. Automatic captions can be a little coarse around fast speech, but the times are the track's own."
+    },
+    {
+      "question": "Can I extract only the words, without the times?",
+      "answer": "Yes. Turn the Timestamps switch off before you copy or download, and the cue times are left out; turn it back on and they return. The switch affects the copy and all three saved files alike."
+    },
+    {
+      "question": "Does the extractor keep a copy of my transcript?",
+      "answer": "No. The server reads the caption track for the request and nothing else; the transcript you see is rendered in your browser and saved only where you put it — the clipboard or a file on your device."
+    },
+    {
+      "question": "Why is the punctuation missing?",
+      "answer": "Punctuation is missing when the extract came from automatic captions, which are transcribed from audio without it. A manual track keeps whatever punctuation its writer used, so prefer that track when the video has one."
+    },
+    {
+      "question": "Can I use the extracted text in my own work?",
+      "answer": "The words belong to whoever made the video, and the caption track is part of that work. Quoting with attribution and a timestamp is ordinary practice; republishing a whole transcript as your own is not. The extract gives you the text — the rights question stays between you and the creator."
+    },
+    {
+      "question": "Does it work for videos in other languages?",
+      "answer": "Yes, as far as YouTube's tracks go: if a video carries captions in Spanish, German, Japanese or any other language, the extractor returns that track's words, and uploaded translations appear in the Caption track select too. The page around the tool stays in English."
+    },
+    {
+      "question": "Can I extract transcripts from several videos in one session?",
+      "answer": "Yes, one after another. There is no batch queue — paste a link, extract, copy or download, then paste the next link — but the page keeps working across as many videos as you need, with no counter and no cooldown between extracts."
+    },
+    {
+      "question": "Does the extractor change the wording of the captions?",
+      "answer": "Never. What the caption track says is what the extract shows, character for character, including the uploader's own spelling and punctuation. That fidelity is deliberate: an extract that silently 'improved' the captions would be useless as evidence of what the video actually said."
     }
   ]
 }
