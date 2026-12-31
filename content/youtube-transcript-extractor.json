@@ -2,11 +2,11 @@
   "title": "YouTube Transcript Extractor – Free, No Sign-Up",
   "description": "Paste a YouTube link and extract its transcript in seconds — timestamped, searchable, copyable, downloadable as TXT, SRT or VTT. Free, no sign-up, no daily count.",
   "h1": "YouTube Transcript Extractor",
-  "heroText": "Paste a youtube.com/watch link, a youtu.be short link or a bare video ID, press Get transcript, and the video's transcript is extracted on the spot — searchable, with a match count, ready to copy or download. This is the same tool that runs on the [home page](/), preset here as its extractor: nothing to configure before your first extract.",
+  "heroText": "Paste a youtube.com/watch link, a youtu.be short link or a bare video ID, press Get transcript, and the video's transcript is extracted on the spot — searchable, with a match count, ready to copy or download. The [free tool on the home page](/#tool) is the extractor: paste the link there, press Get transcript, and nothing needs configuring before your first extract.",
   "ctas": [
     {
       "label": "Extract your transcript",
-      "href": "/youtube-transcript-extractor/#tool",
+      "href": "/#tool",
       "primary": true
     },
     {
@@ -63,14 +63,14 @@
       "items": [
         {
           "title": "A check you can repeat",
-          "body": "Paste the link, wait for the transcript to render, toggle Timestamps off, press Copy, and paste anywhere — what lands is the same transcript you saw on the page, minus the timestamps."
+          "body": "Paste the link, wait for the transcript to render, toggle Timestamps off, press Copy, and paste anywhere — what lands is the same transcript the tool showed you, minus the timestamps."
         }
       ]
     },
     {
       "id": "download-the-extract",
       "title": "Download what you extracted",
-      "body": "Under the transcript, the TXT, SRT and VTT buttons save the file straight from your browser — no extra screen between the press and the file. What each format contains, and which one suits which job, [downloading a YouTube transcript](/download-youtube-transcript/) covers in detail with a sample of each file; the buttons here produce those same three."
+      "body": "Under the transcript, the TXT, SRT and VTT buttons save the file straight from your browser — no extra screen between the press and the file. What each format contains, and which one suits which job, [downloading a YouTube transcript](/download-youtube-transcript/) covers in detail with a sample of each file; the tool's buttons produce those same three."
     },
     {
       "id": "inside-the-result",
@@ -182,11 +182,11 @@
     {
       "id": "extract-yours",
       "title": "Extract yours now",
-      "body": "The tool is at the top of this page, ready when you are.",
+      "body": "The [tool](/#tool) is one click away on the home page, ready when you are.",
       "items": [
         {
           "title": "Go extract it",
-          "body": "Scroll up, paste your link, and press Get transcript — then copy it, download it, or both."
+          "body": "Open the [tool](/#tool), paste your link, and press Get transcript — then copy it, download it, or both."
         }
       ]
     }

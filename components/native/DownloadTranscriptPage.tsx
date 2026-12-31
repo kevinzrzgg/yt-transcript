@@ -5,7 +5,6 @@ import { HeroTool, Cards, Faq, Section, Closing } from "../Layout";
 import { PageShell } from "../site/SiteChrome";
 import { DataTable, RichText } from "../site/PolicyParts";
 import { uiStringsFor } from "../../lib/ui-strings";
-import YtTranscriptTool from "./YtTranscriptTool";
 
 type Props = { route: Route; content: PageContent; config: SiteConfig };
 
@@ -29,7 +28,7 @@ function Prose({ text }: { text: string }) {
   );
 }
 
-/** The download page: the home tool embedded for the takeaway job, the format examples after, questions last. */
+/** The download guide: it explains the takeaway job and hands the reader to the tool's own page; the format examples after, questions last. */
 export default function DownloadTranscriptPage({ route, content, config }: Props) {
   const language = config.language || "en";
   const ui = uiStringsFor(language);
@@ -40,7 +39,10 @@ export default function DownloadTranscriptPage({ route, content, config }: Props
   return (
     <PageShell config={config} path={route.path} language={language}>
       <HeroTool id="tool" title={content.h1} lead={content.heroText}>
-        <YtTranscriptTool ui={ui} />
+        <div className="ss-tool guide-tool-cta">
+          <p>{ui.useFreeLine}</p>
+          <a className="button-primary" href="/#tool">{ui.backToTool}</a>
+        </div>
       </HeroTool>
       {updated ? <p className="policy-updated">{ui.lastUpdated} <time dateTime={updated}>{updated}</time></p> : null}
       {ctas.length ? (
@@ -80,7 +82,7 @@ export default function DownloadTranscriptPage({ route, content, config }: Props
       ))}
       {faq.length ? <Faq items={faq} /> : null}
       <Closing id="use" title={ui.backToTool} line={ui.downloadClosingLine}
-        action={<a className="button-primary" href="#tool">{ui.go}</a>} />
+        action={<a className="button-primary" href="/#tool">{ui.go}</a>} />
     </PageShell>
   );
 }
