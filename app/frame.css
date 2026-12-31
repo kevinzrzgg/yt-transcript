@@ -295,6 +295,8 @@
   ol.ss-points { counter-reset: ss-point; }
   ol.ss-points > li { counter-increment: ss-point; grid-template-columns: 1.75em minmax(0, 1fr); }
   ol.ss-points > li::before { content: counter(ss-point) "."; }
+  ol.ss-points[data-numbered] > li { grid-template-columns: minmax(0, 1fr); }
+  ol.ss-points[data-numbered] > li::before { content: none; }
   /* A site may write a title and paragraphs directly in the list item.
      Only the marker belongs in the narrow first track, even on later rows. */
   .ss-points > li:has(> :is(h2, h3, h4, p)) {
@@ -635,7 +637,7 @@
   /* A field label needs its native chooser even when styled. Only the kit
      controls, explicit upload actions and legacy drop/pick labels replace it. */
   :where(label) :where(input[type="file"]) { box-sizing: border-box; min-inline-size: 0; max-inline-size: 100%; }
-  :where(label:is(.ss-file, .ss-primary, .ss-secondary, .drop, .pick), label[data-primary-upload], label[role="button"], .ss-drop:has(label, button)) :where(input[type="file"]) {
+  :where(label:is(.ss-file, .ss-primary, .ss-secondary, .drop, .pick), label[data-primary-upload], label[role="button"], .ss-drop:not([data-native-file]):has(label, button)) :where(input[type="file"]) {
     position: absolute;
     inline-size: 1px;
     max-inline-size: 1px;
@@ -652,6 +654,9 @@
     outline: 2px solid var(--accent, currentColor);
     outline-offset: 2px;
   }
+  /* A demo button or another field in the same drop area is not a file trigger. */
+  .ss-drop[data-native-file] > input[type="file"] { box-sizing: border-box; min-inline-size: 0; max-inline-size: 100%; font: inherit; }
+  .ss-drop[data-native-file] > input[type="file"]::file-selector-button { min-block-size: var(--ss-control); font: inherit; }
   .ss-file { position: relative; }
   .ss-tool .ss-cluster:has(> .ss-file) { min-inline-size: 0; overflow-wrap: anywhere; }
   .ss-brand { display: inline-flex; align-items: center; gap: var(--space-2xs); min-inline-size: 0; color: inherit; font-weight: 700; text-decoration: none; white-space: nowrap; }
