@@ -174,7 +174,14 @@ export function publicHostRedirect(request, env) {
 // Keep only public content-addressed styles at the edge. Never substitute a
 // different version for a replay, or cache the HTML of a missing asset.
 import { apiRoute } from "./backend/site-api.mjs";
-import { runCheckoutRecovery } from "./backend/pay.mjs";
+import { runCheckoutRecovery, fulfillStripeEvent } from "./backend/pay.mjs";
+// Platform kit (read-only, rewritten on build): the unified sign-in bridge
+// and the payment relay. Mounted before this site's own /api handlers and
+// the static fallback; each returns null when it has nothing to answer
+// (auth: broker not bound; relay: not /api/pay/relay), so the site's own
+// Google sign-in and payment routes still run.
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
 
 async function retainedStyle(request, response, env, ctx) {
   const url = new URL(request.url);
@@ -205,6 +212,13 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    // Platform kit mounts (owner-accounts.md). The unified sign-in broker and
+    // the payment relay answer first when the platform has bound them and fall
+    // through (null) when it has not, leaving every route below to this site's
+    // own handlers. The relay's already-verified events land in the same
+    // fulfillment the signed webhook uses.
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID }); if (authResponse) return authResponse;
+    const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) }); if (relayResponse) return relayResponse;
     // /refund-policy/ is the canonical refund page; /refund/ serves the same
     // page for the plan's compliance path (both are real routes, no redirect).
     if (new URL(request.url).pathname.startsWith("/api/")) return apiRoute(request, env, ctx);
