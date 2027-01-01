@@ -254,49 +254,46 @@
         ]
       },
       {
-        "@type": "Product",
-        "@id": "https://site.example/#product",
+        "@type": "SoftwareApplication",
         "name": "Yt Transcript",
         "description": "YouTube transcript tool with playlist export and transcription of videos with no captions.",
-        "brand": {
-          "@type": "Brand",
-          "name": "Yt Transcript"
-        },
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
         "offers": [
           {
             "@type": "Offer",
             "name": "Pro",
-            "price": "1.39",
+            "price": "7",
             "priceCurrency": "USD",
-            "description": "First month for new customers, then $7 a month. 150 cloud transcription minutes a month."
+            "description": "Monthly plan: $7 a month as the renewal price; the first month is the $1.39 intro price for new customers. 150 cloud transcription minutes a month."
           },
           {
             "@type": "Offer",
             "name": "Pro (yearly)",
             "price": "70",
             "priceCurrency": "USD",
-            "description": "Billed yearly. 150 cloud transcription minutes a month."
+            "description": "Billed yearly: $70 a year. 150 cloud transcription minutes a month."
           },
           {
             "@type": "Offer",
             "name": "Studio",
             "price": "18",
             "priceCurrency": "USD",
-            "description": "Billed monthly. 500 cloud transcription minutes a month."
+            "description": "Billed monthly: $18 a month. 500 cloud transcription minutes a month."
           },
           {
             "@type": "Offer",
             "name": "Studio (yearly)",
             "price": "180",
             "priceCurrency": "USD",
-            "description": "Billed yearly. 500 cloud transcription minutes a month."
+            "description": "Billed yearly: $180 a year. 500 cloud transcription minutes a month."
           },
           {
             "@type": "Offer",
             "name": "31-Day Pass",
             "price": "15",
             "priceCurrency": "USD",
-            "description": "One payment. 300 cloud transcription minutes over 31 days."
+            "description": "One-time payment: $15 for 31 days of access, never renewed. 300 cloud transcription minutes over 31 days."
           }
         ]
       },
