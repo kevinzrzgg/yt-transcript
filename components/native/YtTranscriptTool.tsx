@@ -91,6 +91,10 @@ export default function YtTranscriptTool({ ui }: Props) {
   const [copied, setCopied] = useState(false);
   const [elapsed, setElapsed] = useState(0);
   const [isSample, setIsSample] = useState(false);
+  // A genuine no-captions answer (404 no_captions): remembered so repeated
+  // Get transcript clicks for the same URL are ignored while this result is
+  // showing — retrying the same link cannot create captions.
+  const [noCaptionsUrl, setNoCaptionsUrl] = useState<string | null>(null);
   // Paywall moments (owner request): the intro offer shows once on a real
   // result and, if the visitor dismissed it, once more at the export moment —
   // never on the example, one card per moment per session.
@@ -140,7 +144,14 @@ export default function YtTranscriptTool({ ui }: Props) {
         if (runIdRef.current !== my) return;
       }
       if (runIdRef.current !== my) return;
-      if (!res.ok) { setError(body.error || "network"); setState("error"); return; }
+      if (!res.ok) {
+        // A genuine no-captions answer: remember the URL so repeated Get
+        // transcript clicks for the same link are ignored while this result
+        // shows — the retry cannot create captions (the on-tool state below
+        // explains and offers next steps instead of "Try again").
+        if (body.error === "no_captions") setNoCaptionsUrl(value.trim());
+        setError(body.error || "network"); setState("error"); return;
+      }
       setData(body);
       setTrackIndex(body.tracks.findIndex((x: Track) => x.language === body.track.language && x.kind === body.track.kind));
       setState("success");
@@ -178,6 +189,10 @@ export default function YtTranscriptTool({ ui }: Props) {
   const trackName = (t: Track) => `${t.name || t.language}${t.kind === "auto" ? ui.autoSuffix : ""}`;
 
   const realResult = state === "success" && data !== null && !isSample;
+  // While the no-captions result is showing for this exact URL, repeated Get
+  // transcript clicks (and Enter) are ignored: retrying the same link cannot
+  // create captions, so it must not be offered as the next step.
+  const noCaptionsBlocked = noCaptionsUrl !== null && state === "error" && error === "no_captions" && url.trim() === noCaptionsUrl;
   const dismissOffer = (moment: "result" | "export") => {
     try { window.sessionStorage.setItem(OFFER_DISMISS_KEY(moment), "1"); } catch { /* storage refused */ }
     if (moment === "result") setResultOfferDismissed(true); else setExportOfferDismissed(true);
@@ -196,6 +211,7 @@ export default function YtTranscriptTool({ ui }: Props) {
     abortRef.current?.abort();
     abortRef.current = null;
     setUrl(SAMPLE_URL);
+    setNoCaptionsUrl(null);
     setError(null);
     setQuery("");
     setTrackIndex(0);
@@ -217,13 +233,28 @@ export default function YtTranscriptTool({ ui }: Props) {
           <Field label={ui.urlLabel} htmlFor="url">
             <input id="url" name="url" type="text" inputMode="url" data-tool-input="url" data-tool-field="url" placeholder={ui.urlPlaceholder} value={url} autoComplete="off"
               aria-invalid={state === "error" && error === "invalid_url" ? true : undefined}
-              onChange={(e) => { setUrl(e.target.value); setIsSample(false); if (state === "error") setState("idle"); }}
-              onKeyDown={(e) => { if (e.key === "Enter" && ready && state !== "working") run(url); }} />
-            <PrimaryAction data-jtbd-action="transcript" onClick={() => { if (ready) run(url); else document.getElementById("url")?.focus(); }}>
+              onChange={(e) => {
+      setUrl(e.target.value);
+      setIsSample(false);
+      if (noCaptionsUrl !== null && e.target.value.trim() !== noCaptionsUrl) setNoCaptionsUrl(null);
+      if (state === "error") setState("idle");
+    }}
+              onKeyDown={(e) => { if (e.key === "Enter" && ready && state !== "working" && !noCaptionsBlocked) run(url); }} />
+            <PrimaryAction data-jtbd-action="transcript" disabled={noCaptionsBlocked || undefined} onClick={() => { if (noCaptionsBlocked) return; if (ready) run(url); else document.getElementById("url")?.focus(); }}>
               {state === "working" ? ui.working : ui.go}
             </PrimaryAction>
           </Field>
-          {state === "error" ? (
+          {state === "error" && error === "no_captions" && noCaptionsUrl !== null ? (
+            <div className="tool-error tool-no-captions" role="alert">
+              <p><b>{ui.errorTitle}</b> <span>{ui.errors.no_captions}</span></p>
+              <p>{ui.noCaptionsExplain}</p>
+              <div className="result-bar actions">
+                <button type="button" className="btn-secondary" onClick={() => { const el = document.getElementById("url") as HTMLInputElement | null; if (el) { el.focus(); el.select(); } }}>{ui.tryDifferentLink}</button>
+                <button type="button" className="btn-secondary" data-shipsite-sample onClick={loadSample}>{ui.tryExample}</button>
+                <a className="link-button" href="/how-to-get-youtube-transcript/">{ui.noCaptionsHelp}</a>
+              </div>
+            </div>
+          ) : state === "error" ? (
             <p className="tool-error" role="alert">
               <b>{ui.errorTitle}</b> <span>{ui.errors[error as keyof UiStrings["errors"]] ?? ui.errors.network}</span>{" "}
               {error !== "invalid_url" ? (
