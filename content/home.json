@@ -51,11 +51,33 @@
       "body": "The free tool draws two lines: it reads captions, and it reads one link at a time. For the manual routes — on your phone, through YouTube Studio — see [How to get a YouTube transcript](/how-to-get-youtube-transcript/).",
       "table": {
         "caption": "What the free tool does, and what a plan adds",
-        "columns": ["Case", "Free tool", "Paid plan"],
+        "columns": [
+          "Case",
+          "Free tool",
+          "Paid plan"
+        ],
         "rows": [
-          { "cells": ["One link", "Reads the transcript in full", "Reads the transcript in full"] },
-          { "cells": ["A playlist or a channel", "One link at a time", "Returns a set of transcripts"] },
-          { "cells": ["A video with no captions", "Shows an empty track list", "Cloud transcription reads its speech"] }
+          {
+            "cells": [
+              "One link",
+              "Reads the transcript in full",
+              "Reads the transcript in full"
+            ]
+          },
+          {
+            "cells": [
+              "A playlist or a channel",
+              "One link at a time",
+              "Returns a set of transcripts"
+            ]
+          },
+          {
+            "cells": [
+              "A video with no captions",
+              "Shows an empty track list",
+              "Cloud transcription reads its speech"
+            ]
+          }
         ]
       },
       "items": [
@@ -72,7 +94,7 @@
     {
       "id": "text-only",
       "title": "Extract the text only (no timestamps)",
-      "body": "Some jobs want the words without the clock. Switch the Timestamps toggle off and this yt transcript extractor strips every cue time from the read: “Me at the zoo” stops being a run of 0:00 and 0:04 marks and becomes three plain sentences you can paste straight into a document. Copy grabs the clean text, or save it as a TXT file. When you need the times again — for a citation, or to find a moment in a long talk — one switch brings them back. Try it on your own video: [extract the text only](#url)."
+      "body": "Some jobs want the words without the clock. Switch the Timestamps toggle off and this [yt transcript extractor](/youtube-transcript-extractor/) strips every cue time from the read: “Me at the zoo” stops being a run of 0:00 and 0:04 marks and becomes three plain sentences you can paste straight into a document. Copy grabs the clean text, or save it as a TXT file. When you need the times again — for a citation, or to find a moment in a long talk — one switch brings them back. Try it on your own video: [extract the text only](#url)."
     },
     {
       "id": "which-videos",
