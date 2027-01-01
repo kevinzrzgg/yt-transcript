@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Field, Fields, PrimaryAction, ToolFrame } from "@/components/Layout";
+import { OfferCard, PaywallMoments } from "@/components/Paywall";
 import { uiStringsFor, type UiStrings } from "../../lib/ui-strings";
 
 type Cue = { start_ms: number; end_ms: number; text: string };
@@ -45,6 +46,21 @@ function download(name: string, mime: string, text: string) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+// The paywall moments: one intro offer (the owner's pricing contract, verbatim)
+// shown once when a real transcript succeeds and, if the visitor dismissed it,
+// once more at the export moment. Never on the example video, never gated free
+// use, no countdowns, no invented claims — the bullets come from the pricing
+// page's own comparison table.
+const PRO_OFFER = { id: "pro-intro", tierId: "pro", button: "Get Pro — $1.39 first month", terms: "then $7 a month", href: "/api/pay/checkout?plan=pro" };
+const PRO_OFFER_TITLE = "Working through many videos? Pro reads playlists and no-caption videos.";
+const PRO_OFFER_BULLETS = ["Playlists or channels — 20 a month", "Videos with no captions — transcribed", "Up to 50 videos in one batch"];
+const PRO_OFFER_WORKAROUND = "The free tool keeps working one video at a time, no sign-in.";
+
+const OFFER_DISMISS_KEY = (moment: string) => `shipsite-paywall-dismissed:${moment}`;
+function readOfferDismissed(moment: string) {
+  try { return typeof window !== "undefined" && window.sessionStorage.getItem(OFFER_DISMISS_KEY(moment)) === "1"; } catch { return false; }
+}
+
 const SAMPLE_URL = "https://www.youtube.com/watch?v=jNQXAC9IVRw";
 
 // The public example ("Me at the zoo", YouTube's first video) plays a canned
@@ -75,7 +91,17 @@ export default function YtTranscriptTool({ ui }: Props) {
   const [copied, setCopied] = useState(false);
   const [elapsed, setElapsed] = useState(0);
   const [isSample, setIsSample] = useState(false);
+  // Paywall moments (owner request): the intro offer shows once on a real
+  // result and, if the visitor dismissed it, once more at the export moment —
+  // never on the example, one card per moment per session.
+  const [resultOfferDismissed, setResultOfferDismissed] = useState(false);
+  const [exportOfferShown, setExportOfferShown] = useState(false);
+  const [exportOfferDismissed, setExportOfferDismissed] = useState(false);
   const resultRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    setResultOfferDismissed(readOfferDismissed("result"));
+    setExportOfferDismissed(readOfferDismissed("export"));
+  }, []);
   // One run at a time: every Get transcript (or track switch) takes a new run
   // id and aborts the previous request, so an older, slower run can never
   // overwrite the newer one's result or error — the stale-output bug from the
@@ -151,6 +177,17 @@ export default function YtTranscriptTool({ ui }: Props) {
 
   const trackName = (t: Track) => `${t.name || t.language}${t.kind === "auto" ? ui.autoSuffix : ""}`;
 
+  const realResult = state === "success" && data !== null && !isSample;
+  const dismissOffer = (moment: "result" | "export") => {
+    try { window.sessionStorage.setItem(OFFER_DISMISS_KEY(moment), "1"); } catch { /* storage refused */ }
+    if (moment === "result") setResultOfferDismissed(true); else setExportOfferDismissed(true);
+  };
+  // The export moment opens only after the visitor dismissed the result card,
+  // and the registry keeps it to one card per moment per session.
+  const noteExportMoment = () => {
+    if (realResult && resultOfferDismissed && !exportOfferDismissed) setExportOfferShown(true);
+  };
+
   // The example interaction is separate from the customer's run: it loads a
   // canned public transcript directly, with no network, so a result is always
   // visible to verify.
@@ -168,6 +205,7 @@ export default function YtTranscriptTool({ ui }: Props) {
   };
 
   return (
+    <PaywallMoments>
     <div data-capability="yt-transcript" data-operation="transcript" data-state={state}>
     <ToolFrame
       id="transcript-tool"
@@ -223,9 +261,21 @@ export default function YtTranscriptTool({ ui }: Props) {
             </ol>
             {shown.length > 600 ? <p className="meta">{fill(ui.showingFirst, { n: "600", total: shown.length.toLocaleString("en-US") })}</p> : null}
             <div className="result-bar actions">
-              <button type="button" className="btn-secondary" onClick={copy}>{copied ? ui.copied : ui.copy}</button>
-              <button type="button" className="btn-secondary" data-shipsite-export="txt" data-tool-download="txt" onClick={() => download(`${fileBase}.txt`, "text/plain;charset=utf-8", text)}>{fill(ui.download, { format: "TXT" })}</button>
+              <button type="button" className="btn-secondary" onClick={() => { noteExportMoment(); void copy(); }}>{copied ? ui.copied : ui.copy}</button>
+              <button type="button" className="btn-secondary" data-shipsite-export="txt" data-tool-download="txt" onClick={() => { noteExportMoment(); download(`${fileBase}.txt`, "text/plain;charset=utf-8", text); }}>{fill(ui.download, { format: "TXT" })}</button>
             </div>
+            {realResult && !resultOfferDismissed ? (
+              <div className="paywall-offer" style={{ display: "grid", gap: "8px" }}>
+                <OfferCard moment="result" offer={PRO_OFFER} title={PRO_OFFER_TITLE} bullets={PRO_OFFER_BULLETS} workaround={PRO_OFFER_WORKAROUND} />
+                <button type="button" className="btn-secondary" onClick={() => dismissOffer("result")}>Hide this offer</button>
+              </div>
+            ) : null}
+            {realResult && resultOfferDismissed && exportOfferShown && !exportOfferDismissed ? (
+              <div className="paywall-offer" style={{ display: "grid", gap: "8px" }}>
+                <OfferCard moment="export" offer={PRO_OFFER} title={PRO_OFFER_TITLE} bullets={PRO_OFFER_BULLETS} workaround={PRO_OFFER_WORKAROUND} />
+                <button type="button" className="btn-secondary" onClick={() => dismissOffer("export")}>Hide this offer</button>
+              </div>
+            ) : null}
           </div>
         ) : (
           <div className={`result${state === "working" ? " result-loading" : ""}`} aria-busy={state === "working" ? true : undefined} data-tool-output data-state="empty" data-product-demo="public-sample">
@@ -257,8 +307,8 @@ export default function YtTranscriptTool({ ui }: Props) {
             ) : <p className="meta">{ui.trackLabel}: {trackName(data.track)}</p>}
             <label className="check"><input type="checkbox" checked={timestamps} onChange={(e) => setTimestamps(e.target.checked)} /> {ui.timestamps}</label>
             <div className="result-bar actions">
-              <button type="button" className="btn-secondary" data-shipsite-export="srt" data-tool-download="srt" onClick={() => download(`${fileBase}.srt`, "application/x-subrip;charset=utf-8", toSrt(data.cues))}>{fill(ui.download, { format: "SRT" })}</button>
-              <button type="button" className="btn-secondary" data-shipsite-export="vtt" data-tool-download="vtt" onClick={() => download(`${fileBase}.vtt`, "text/vtt;charset=utf-8", toVtt(data.cues))}>{fill(ui.download, { format: "VTT" })}</button>
+              <button type="button" className="btn-secondary" data-shipsite-export="srt" data-tool-download="srt" onClick={() => { noteExportMoment(); download(`${fileBase}.srt`, "application/x-subrip;charset=utf-8", toSrt(data.cues)); }}>{fill(ui.download, { format: "SRT" })}</button>
+              <button type="button" className="btn-secondary" data-shipsite-export="vtt" data-tool-download="vtt" onClick={() => { noteExportMoment(); download(`${fileBase}.vtt`, "text/vtt;charset=utf-8", toVtt(data.cues)); }}>{fill(ui.download, { format: "VTT" })}</button>
             </div>
           </Fields>
         ) : null
@@ -266,5 +316,6 @@ export default function YtTranscriptTool({ ui }: Props) {
       optionsLabel={ui.moreOptions}
     />
     </div>
+    </PaywallMoments>
   );
 }
