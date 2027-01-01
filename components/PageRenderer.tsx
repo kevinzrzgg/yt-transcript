@@ -116,15 +116,33 @@ function latestCheckedAt(content: PageContent): string | null {
   return candidates.at(-1) ?? null;
 }
 
+// A visible FAQ answer renders as rich text (markdown links become <a>,
+// emphasis becomes bold), but an acceptedAnswer is plain text: the words the
+// visitor sees, with no markdown syntax. Rendering the raw copy string put
+// "[contact page](/contact/)" into the JSON-LD on pricing pages. Convert the
+// link syntax to its label — the same sentences, nothing invented.
+function plainAnswerText(text: string): string {
+  return text
+    .replace(/!\[([^\]]*)\]\(([^)]*)\)/g, "$1")
+    .replace(/\[([^\]]+)\]\(([^)]*)\)/g, "$1")
+    .replace(/(\*\*|__)(.*?)\1/g, "$2")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function faqAnswerSchema(entries: NonNullable<PageContent["faq"]>) {
+  return entries.map((entry) => ({
+    "@type": "Question", name: entry.question,
+    acceptedAnswer: { "@type": "Answer", text: plainAnswerText(entry.answer) },
+  }));
+}
+
 // Copy edits update content.faq independently of the originally authored
 // schema. Keep its FAQ entities current, including @graph/array forms, and
 // retain their IDs so other graph nodes keep resolving to the same entity.
 function synchronizeFaqJsonLd(schema: unknown, entries: PageContent["faq"]) {
   let hasFaq = false;
-  const mainEntity = (entries ?? []).map((entry) => ({
-    "@type": "Question", name: entry.question,
-    acceptedAnswer: { "@type": "Answer", text: entry.answer },
-  }));
+  const mainEntity = faqAnswerSchema(entries ?? []);
   const visit = (value: unknown): unknown => {
     if (Array.isArray(value)) return value.map(visit);
     if (!value || typeof value !== "object") return value;
@@ -307,11 +325,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   const faqSchema = content.faq?.length && !synchronizedSchema.hasFaq ? {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: content.faq.map((entry) => ({
-      "@type": "Question",
-      name: entry.question,
-      acceptedAnswer: { "@type": "Answer", text: entry.answer },
-    })),
+    mainEntity: faqAnswerSchema(content.faq),
   } : null;
   // Answer engines resolve who publishes a page and how it sits in the site
   // from explicit schema, not from layout. Site identity (Organization +

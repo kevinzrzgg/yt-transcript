@@ -265,35 +265,93 @@
             "name": "Pro",
             "price": "7",
             "priceCurrency": "USD",
-            "description": "Monthly plan: $7 a month as the renewal price; the first month is the $1.39 intro price for new customers. 150 cloud transcription minutes a month."
+            "description": "Monthly plan: $7 a month as the renewal price; the first month is the $1.39 intro price for new customers. 150 cloud transcription minutes a month.",
+            "priceSpecification": [
+              {
+                "@type": "UnitPriceSpecification",
+                "name": "Pro monthly renewal price",
+                "price": "7",
+                "priceCurrency": "USD",
+                "unitText": "MONTH",
+                "unitCode": "MON",
+                "billingIncrement": 1
+              },
+              {
+                "@type": "UnitPriceSpecification",
+                "name": "Pro first-month intro price for new customers",
+                "price": "1.39",
+                "priceCurrency": "USD",
+                "unitText": "MONTH",
+                "unitCode": "MON",
+                "billingIncrement": 1
+              }
+            ]
           },
           {
             "@type": "Offer",
             "name": "Pro (yearly)",
             "price": "70",
             "priceCurrency": "USD",
-            "description": "Billed yearly: $70 a year. 150 cloud transcription minutes a month."
+            "description": "Billed yearly: $70 a year. 150 cloud transcription minutes a month.",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "name": "Pro yearly price",
+              "price": "70",
+              "priceCurrency": "USD",
+              "unitText": "YEAR",
+              "unitCode": "ANN",
+              "billingIncrement": 1
+            }
           },
           {
             "@type": "Offer",
             "name": "Studio",
             "price": "18",
             "priceCurrency": "USD",
-            "description": "Billed monthly: $18 a month. 500 cloud transcription minutes a month."
+            "description": "Billed monthly: $18 a month. 500 cloud transcription minutes a month.",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "name": "Studio monthly price",
+              "price": "18",
+              "priceCurrency": "USD",
+              "unitText": "MONTH",
+              "unitCode": "MON",
+              "billingIncrement": 1
+            }
           },
           {
             "@type": "Offer",
             "name": "Studio (yearly)",
             "price": "180",
             "priceCurrency": "USD",
-            "description": "Billed yearly: $180 a year. 500 cloud transcription minutes a month."
+            "description": "Billed yearly: $180 a year. 500 cloud transcription minutes a month.",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "name": "Studio yearly price",
+              "price": "180",
+              "priceCurrency": "USD",
+              "unitText": "YEAR",
+              "unitCode": "ANN",
+              "billingIncrement": 1
+            }
           },
           {
             "@type": "Offer",
             "name": "31-Day Pass",
             "price": "15",
             "priceCurrency": "USD",
-            "description": "One-time payment: $15 for 31 days of access, never renewed. 300 cloud transcription minutes over 31 days."
+            "description": "One-time payment: $15 for 31 days of access, never renewed. 300 cloud transcription minutes over 31 days.",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "name": "31-Day Pass one-time price",
+              "price": "15",
+              "priceCurrency": "USD",
+              "eligibleDuration": {
+                "@type": "QuantitativeValue",
+                "value": 31,
+                "unitCode": "DAY"
+              }
+            }
           }
         ]
       },
