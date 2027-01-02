@@ -7,6 +7,7 @@ import type { SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
 
 import { AccountArea } from "../AccountArea";
+import { ShipsiteHeaderMenu } from "../ShipsiteHeaderMenu";
 
 type Props = { config: SiteConfig; path?: string; currentPath?: string; language?: string };
 
@@ -39,13 +40,27 @@ export function SiteHeader({ config, path, currentPath, language }: Props) {
   const name = (config.brandLogo as {name?: string} | undefined)?.name ?? config.title ?? "Yt Transcript";
   return (
     <header className="site-header">
-      <div className="site-header-row">
+      <div className="site-header-row" style={{ flexWrap: "nowrap" }}>
         <BrandMark name={name} />
-        <nav aria-label="Main" className="site-nav" data-open={open ? "" : undefined}>
+        <nav aria-label="Main" className="site-nav" id="site-menu" data-open={open ? "" : undefined}>
           {config.nav.map((item) => (
             <Link key={item.href} href={item.href} aria-current={path === item.href ? "page" : undefined} onClick={() => setOpen(false)}>
               {item.label}
             </Link>
+          ))}
+          {/* The row keeps the tool and Pricing; every other entry lives in one
+              expandable second-level menu, and each page is also in the footer. */}
+          {(config.navGroups ?? []).map((group) => (
+            <ShipsiteHeaderMenu key={group.label} className="ss-header-group">
+              <summary>{group.label}</summary>
+              <div className="ss-header-drop">
+                {group.items.map((item) => (
+                  <Link key={item.href} href={item.href} aria-current={path === item.href ? "page" : undefined} onClick={() => setOpen(false)}>
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+            </ShipsiteHeaderMenu>
           ))}
         </nav>
         <AccountArea planName={(id) => TIER_NAMES[id] ?? id} />
