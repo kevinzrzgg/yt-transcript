@@ -271,18 +271,6 @@
   ],
   "nav": [
     {
-      "label": "YT Transcript",
-      "href": "/"
-    },
-    {
-      "label": "Get a transcript",
-      "href": "/how-to-get-youtube-transcript/"
-    },
-    {
-      "label": "Download transcript",
-      "href": "/download-youtube-transcript/"
-    },
-    {
       "label": "Transcript Extractor",
       "href": "/youtube-transcript-extractor/"
     },
@@ -291,7 +279,25 @@
       "href": "/pricing/"
     }
   ],
-  "navGroups": [],
+  "navGroups": [
+    {
+      "label": "More",
+      "items": [
+        {
+          "label": "YT Transcript",
+          "href": "/"
+        },
+        {
+          "label": "Get a transcript",
+          "href": "/how-to-get-youtube-transcript/"
+        },
+        {
+          "label": "Download transcript",
+          "href": "/download-youtube-transcript/"
+        }
+      ]
+    }
+  ],
   "navMore": [],
   "design": {
     "background": "#dfe6d8",
@@ -1244,6 +1250,10 @@
         {
           "label": "YT Transcript",
           "href": "/"
+        },
+        {
+          "label": "Get a transcript",
+          "href": "/how-to-get-youtube-transcript/"
         },
         {
           "label": "Download transcript",
