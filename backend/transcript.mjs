@@ -70,12 +70,14 @@ export const PLAYER_CLIENTS = [
 const TRANSCRIPT_CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 const CUES_CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
-export async function loadTracks(videoId, signal, env) {
+export async function loadTracks(videoId, signal, env, { fresh } = {}) {
   // YouTube's answer is intermittent from data-centre addresses and some Cloudflare
   // data centres are blocked outright for a while, so a warmed row in D1 (global,
   // not per-colo like caches.default) makes every later call for the video answer
-  // without touching YouTube at all.
-  if (env?.DB) {
+  // without touching YouTube at all. `fresh` skips that read for the in-request
+  // backup that re-reads the tracks after a cached meta's signed URL failed; it
+  // still rewrites the row below when the fresh read answers.
+  if (!fresh && env?.DB) {
     try {
       const row = await env.DB.prepare("SELECT meta, created_at FROM transcript_cache WHERE video_id = ?").bind(videoId).first();
       if (row && Date.now() - Number(row.created_at) < TRANSCRIPT_CACHE_TTL_MS) {
@@ -219,6 +221,67 @@ export function withTrack(baseUrl, format) {
   return u.toString();
 }
 
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// Automatic retries for the YouTube fetch phases (the track-lookup passes and
+// the timedtext caption requests): up to three attempts per source, the
+// primary attempt plus two retries, with exponential backoff.
+const RETRY_BACKOFF_MS = [300, 900];
+
+// The selection the main flow has always used: the asked language (and kind,
+// when the URL names one), else the asked language, else a manual track, else
+// the first. Shared with the fresh-tracks backup so a rescued run picks the
+// track the main flow would have picked.
+const pickTrack = (tracks, want, kind) =>
+  tracks.find((t) => t.language === want && t.kind === (kind || t.kind)) || tracks.find((t) => t.language === want)
+    || tracks.find((t) => t.kind === "manual") || tracks[0];
+
+// Backup cue endpoint: the unsigned timedtext API for the video and language,
+// a different timedtext parameter combination than the signed per-track URL.
+// It is reached only after the primary signed URL failed.
+const timedtextApiUrl = (videoId, track) =>
+  `https://www.youtube.com/api/timedtext?v=${videoId}&lang=${encodeURIComponent(track.language)}&fmt=json3${track.kind === "auto" ? "&kind=asr" : ""}`;
+
+// One timedtext attempt, classified into the failure kinds the retry policy
+// distinguishes: "timeout" (no answer inside its deadline), "network" (the
+// request never completed), "http" (YouTube answered with a non-200) and
+// "empty" (a 200 whose body carried no usable cues). "ok" carries the cues.
+async function cueAttempt(url, timeoutMs) {
+  try {
+    const res = await fetch(url, { signal: AbortSignal.timeout(Math.max(1000, Math.min(12000, timeoutMs || 12000))) });
+    if (!res.ok) return { kind: "http", status: res.status };
+    const body = await res.json().catch(() => null);
+    const cues = cuesFromJson3(Array.isArray(body?.events) ? body.events : []);
+    return cues.length ? { kind: "ok", cues } : { kind: "empty" };
+  } catch (e) {
+    return { kind: e?.name === "TimeoutError" ? "timeout" : "network" };
+  }
+}
+
+// The sources arrive in order with the main-flow URL first, so the backups
+// only run after the primary failed, and each source gets the retries above
+// before the next one is touched. The deadline caps the whole phase, because
+// these attempts all sit inside the visitor's own request: every attempt gets
+// the smaller of 12s and the time the phase has left. `failures` records
+// "<source>:<kind>" for each failed attempt, which is the classification the
+// route's final error and its logs carry.
+async function fetchCuesFromSources(sources, deadline) {
+  const failures = [];
+  for (const source of sources) {
+    if (Date.now() > deadline) return { cues: [], failures };
+    const url = typeof source.url === "function" ? await source.url().catch(() => null) : source.url;
+    if (!url) { failures.push(`${source.name}:unavailable`); continue; }
+    for (let i = 0; i <= RETRY_BACKOFF_MS.length; i++) {
+      if (i) await sleep(RETRY_BACKOFF_MS[i - 1]);
+      if (Date.now() > deadline) return { cues: [], failures };
+      const attempt = await cueAttempt(url, deadline - Date.now());
+      if (attempt.kind === "ok") return { cues: attempt.cues, failures };
+      failures.push(`${source.name}:${attempt.kind}${attempt.status ? `_${attempt.status}` : ""}`);
+    }
+  }
+  return { cues: [], failures };
+}
+
 // The server's own trial-task settlement: one aggregate row per logical
 // transcript job, written from the server's final decision, never from the
 // browser path (site-api's /api/_site/events already refuses the name there).
@@ -262,7 +325,7 @@ export async function handleTranscript(request, env, ctx, { limited } = { limite
   if (limited) response = err(429, "rate_limited", "Too many requests. Wait a minute and try again.");
   else {
     try { response = await transcriptResponse(request, env, url, videoId); }
-    catch { response = err(502, "provider_error", "YouTube did not answer. Try again."); }
+    catch { response = err(502, "provider_error", "YouTube did not answer. Try again.", { code: "youtube_unreachable", retryable: true }); }
   }
   const settled = settleTrialTask(env, ctx, request, jobId, response.status === 200 ? "ok" : "error");
   if (!ctx?.waitUntil) await settled;
@@ -271,13 +334,32 @@ export async function handleTranscript(request, env, ctx, { limited } = { limite
 
 async function transcriptResponse(request, env, url, videoId) {
   if (!videoId) return err(400, "invalid_url", "Paste a YouTube link");
-  const meta = await loadTracks(videoId, AbortSignal.timeout(12000), env).catch(() => ({ status: "fetch_failed" }));
-  if (meta.status === "no_captions") return err(404, "no_captions", "This video has no captions.", { video_id: videoId, title: meta.title || "" });
-  if (meta.status !== "ok") return err(502, meta.status === "unavailable" ? "video_unavailable" : "provider_error", meta.status === "unavailable" ? "This video is private, age-restricted or gone." : "YouTube did not answer. Try again.");
+  const startedAt = Date.now();
+  let meta = await loadTracks(videoId, AbortSignal.timeout(12000), env).catch(() => ({ status: "fetch_failed" }));
+  // The track lookup already rotates app clients and falls back to the watch
+  // page inside one pass, and YouTube's answers stay intermittent call-to-call
+  // from data-centre addresses, so a pass that came back empty-handed is
+  // retried twice more with the same exponential backoff the timedtext
+  // requests use before the visitor is shown an error. unavailable and
+  // no_captions are definitive answers and are not retried.
+  if (meta.status === "fetch_failed") {
+    for (const backoff of RETRY_BACKOFF_MS) {
+      await sleep(backoff);
+      meta = await loadTracks(videoId, AbortSignal.timeout(8000), env).catch(() => ({ status: "fetch_failed" }));
+      if (meta.status !== "fetch_failed") break;
+    }
+  }
+  if (meta.status === "no_captions") return err(404, "no_captions", "This video has no captions.", { code: "no_captures", retryable: false, video_id: videoId, title: meta.title || "" });
+  if (meta.status !== "ok") {
+    // For the owner's logs: the track lookup exhausted its passes, so an
+    // incident report can be matched against these lines.
+    if (meta.status === "fetch_failed") console.warn(`transcript-tracks-unreachable:${videoId}`);
+    return err(502, meta.status === "unavailable" ? "video_unavailable" : "provider_error", meta.status === "unavailable" ? "This video is private, age-restricted or gone." : "YouTube did not answer. Try again.", meta.status === "unavailable" ? { code: "video_unavailable", retryable: false } : { code: "youtube_unreachable", retryable: true });
+  }
   const want = url.searchParams.get("lang");
-  const track = meta.tracks.find((t) => t.language === want && t.kind === (url.searchParams.get("kind") || t.kind)) || meta.tracks.find((t) => t.language === want)
-    || meta.tracks.find((t) => t.kind === "manual") || meta.tracks[0];
+  const track = pickTrack(meta.tracks, want, url.searchParams.get("kind"));
   let cues = [];
+  let cueFailures = [];
   try {
     const cueUrl = withTrack(track.baseUrl, "json3");
     const cueCache = caches.default;
@@ -303,22 +385,48 @@ async function transcriptResponse(request, env, url, videoId) {
       } catch {}
     }
     if (!cues.length) {
-      const cueFetch = async () => {
-        const res = await fetch(cueUrl, { signal: AbortSignal.timeout(12000) });
-        if (!res.ok) throw new Error(`http${res.status}`);
-        return cuesFromJson3((await res.json()).events);
-      };
-      let events = [];
-      for (let i = 0; i < 2 && !events.length; i++) events = await cueFetch().catch(() => []);
-      cues = events;
-      if (events.length) {
-        await cueCache.put(cueUrl, new Response(JSON.stringify({ events }), {
+      // Cache missed, so the timedtext fetch phase runs. The signed json3 URL
+      // stays the primary source; the backups run in order only after it
+      // failed: the unsigned timedtext API (a different parameter
+      // combination), the same signed path on the other YouTube host, and,
+      // when the meta itself came from cache (its signed URL expiring before
+      // the meta TTL is the usual single point of failure), a fresh re-read of
+      // the tracks. No backup becomes the default source; each is reached only
+      // through the failure of everything before it. Every source gets the
+      // retries with exponential backoff, and the whole phase is capped
+      // against the request's own start, because the visitor's client aborts
+      // at 30s.
+      const deadline = startedAt + 27000;
+      const sources = [
+        { name: "json3", url: cueUrl },
+        { name: "timedtext-api", url: timedtextApiUrl(videoId, track) },
+      ];
+      const nocookie = cueUrl.replace(/^https:\/\/www\.youtube\.com\//, "https://www.youtube-nocookie.com/");
+      if (nocookie !== cueUrl) sources.push({ name: "nocookie", url: nocookie });
+      if (meta.cached) {
+        sources.push({
+          name: "fresh-tracks",
+          url: async () => {
+            // Only a fresh copy of the same track rescues this run: caching
+            // another track's cues under this track's key would mislabel them.
+            const fresh = await loadTracks(videoId, AbortSignal.timeout(12000), env, { fresh: true }).catch(() => null);
+            if (fresh?.status !== "ok") return null;
+            const t = pickTrack(fresh.tracks, want, url.searchParams.get("kind"));
+            return t && t.language === track.language && t.kind === track.kind ? withTrack(t.baseUrl, "json3") : null;
+          },
+        });
+      }
+      const fetched = await fetchCuesFromSources(sources, deadline);
+      cues = fetched.cues;
+      cueFailures = fetched.failures;
+      if (cues.length) {
+        await cueCache.put(cueUrl, new Response(JSON.stringify({ events: cues }), {
           headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=3600" },
         })).catch(() => {});
         if (env?.DB) {
           try {
             await env.DB.prepare("INSERT INTO transcript_cues (video_id, language, kind, cues, created_at) VALUES (?, ?, ?, ?, ?) ON CONFLICT(video_id, language, kind) DO UPDATE SET cues = excluded.cues, created_at = excluded.created_at")
-              .bind(videoId, track.language, track.kind, JSON.stringify(events), Date.now()).run();
+              .bind(videoId, track.language, track.kind, JSON.stringify(cues), Date.now()).run();
           } catch {}
         }
       } else if (meta.cached && env?.DB) {
@@ -328,6 +436,20 @@ async function transcriptResponse(request, env, url, videoId) {
       }
     }
   } catch { cues = []; }
-  if (!cues.length) return err(502, "empty_track", "The caption track came back empty. Try another track.", { video_id: videoId, title: meta.title, tracks: meta.tracks.map(({ baseUrl, ...t }) => t) });
+  if (!cues.length) {
+    // Every source failed. The distinction the route owes its callers: an
+    // answer YouTube never delivered (timeouts, network errors, non-200s, or
+    // the fresh re-read finding nothing to ask) is retryable, because the
+    // same link can succeed on the next attempt; a 200 whose caption track
+    // carried no cues is not. `error` keeps its historical values (the client
+    // and the UI map on them), `code` is the new machine-readable distinction,
+    // and the per-attempt classification goes to the logs for triage.
+    console.warn(`transcript-cues-exhausted:${videoId}:${track.language}/${track.kind}:${cueFailures.join(",") || "deadline_reached"}`);
+    const emptyOnly = cueFailures.length > 0 && cueFailures.every((f) => f.endsWith(":empty"));
+    const detail = { video_id: videoId, title: meta.title, tracks: meta.tracks.map(({ baseUrl, ...t }) => t), attempts: cueFailures };
+    return emptyOnly
+      ? err(502, "empty_track", "The caption track came back empty. Try another track.", { code: "no_captures", retryable: false, ...detail })
+      : err(502, "provider_error", "YouTube did not answer. Try again.", { code: "youtube_unreachable", retryable: true, ...detail });
+  }
   return ok({ video_id: videoId, title: meta.title, duration_seconds: meta.length, tracks: meta.tracks.map(({ baseUrl, ...t }) => t), track: { language: track.language, kind: track.kind, name: track.name }, cues });
 }
